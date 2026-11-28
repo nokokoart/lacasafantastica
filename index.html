@@ -1,0 +1,3961 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081A4B">
+  <meta name="description" content="¡Santa Fe, preparate para festejar! Volvé a festejar como en casa: arcade, pool, metegol, tejos, pichines, pelotero, inflable, escenario y merienda incluida.">
+  <title>La Casa Fantástica · Santa Fe · Volvé a festejar como en casa</title>
+  <link rel="icon" href="assets/primaria/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/ttf" crossorigin href="assets/primaria/archivo-black.ttf">
+  <link rel="preload" as="image" href="assets/primaria/don-chispa.webp">
+  <link rel="preload" as="image" href="assets/primaria/telon.webp">
+  <script defer src="assets/primaria/gsap.min.js"></script>
+  <script defer src="assets/primaria/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "Archivo Black";
+      src: url("assets/primaria/archivo-black.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      /* Paleta oficial Logo La Casa Fantástica + Estética Neon Block Arcade */
+      --blue-deep: #081A4B;
+      --blue: #00AEEF;
+      --blue-sky: #00AEEF;
+      --red: #FF1E1E;
+      --red-dark: #B70C0C;
+      --yellow: #FFD200;
+      --yellow-soft: #FFF2A6;
+      --green: #00C853;
+      --cream: #FFFDF5;
+      --ink: #081A4B;
+      --white: #ffffff;
+
+      --font-heading: "Bungee", "Archivo Black", "Arial Black", sans-serif;
+      --font-body: "Chakra Petch", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-pixel: "Press Start 2P", monospace;
+
+      --ease-energy: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.5, 0, 0.5, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.9, 0.64, 1);
+      --ease-main: cubic-bezier(0.625, 0.05, 0, 1);
+
+      --card-perspective: 62rem;
+      --card-tilt: 4.5deg;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: var(--blue-deep);
+      color: var(--white);
+      font-family: var(--font-body);
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--blue-deep);
+      color: var(--white);
+      overflow-x: clip;
+      min-height: 100svh;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    button, a, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 4px;
+      box-shadow: 0 0 0 6px var(--ink);
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -6rem;
+      left: 1rem;
+      z-index: 9999;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 0.7rem 1.25rem;
+      border-radius: 99rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* ==========================================================================
+       THREE.JS 3D STAGE (Fixed ambient depth of primary floating blocks & stars)
+       ========================================================================== */
+    #webgl-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Soft ambient follow spotlight */
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .spotlight_beam {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 68vw;
+      height: 68vh;
+      margin: -34vh 0 0 -34vw;
+      background: radial-gradient(closest-side, rgba(255, 212, 38, 0.22), rgba(45, 182, 255, 0.1) 55%, transparent 100%);
+      will-change: transform;
+      transform: translate3d(50vw, 50vh, 0);
+    }
+
+    /* ==========================================================================
+       NAVBAR (Minimalist Paaspop style — ONLY the house logo icon, no repetition)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 120;
+      padding: 0.9rem clamp(1rem, 4vw, 2.75rem);
+      pointer-events: none;
+    }
+    .navbar_blur {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(11, 30, 99, 0.72) 0%, rgba(11, 30, 99, 0.25) 68%, transparent 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+    }
+    .navbar_inner {
+      max-width: 96rem;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .navbar_left,
+    .navbar_right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      pointer-events: auto;
+    }
+    .navbar_left { justify-self: start; }
+    .navbar_right { justify-self: end; }
+
+    /* House icon logo — the single brand emblem in the navbar */
+    .brand-mark {
+      pointer-events: auto;
+      display: inline-grid;
+      place-items: center;
+      padding: 0.15rem;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+    .brand-mark img {
+      width: clamp(4.6rem, 7.5vw, 6.4rem);
+      height: auto;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .brand-mark:hover {
+        transform: scale(1.08) rotate(-3deg);
+      }
+    }
+
+    /* Magnetic Pill Buttons (Paaspop tactile style in Primary palette) */
+    .pill {
+      --px: 0px;
+      --py: 0px;
+      --tx: 0px;
+      --ty: 0px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 100rem;
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 850;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 2px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      translate: var(--px) var(--py);
+      transition:
+        scale 0.38s var(--ease-bounce),
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+    .pill.is-yellow {
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .pill.is-red {
+      background: var(--red);
+      color: var(--white);
+    }
+    .pill.is-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .pill.is-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(8px);
+    }
+    .pill_text {
+      translate: var(--tx) var(--ty);
+      white-space: nowrap;
+    }
+    .pill_dot {
+      width: 0.34rem;
+      height: 0.34rem;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .pill:hover {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+      .pill.is-yellow:hover {
+        background: var(--red);
+        color: var(--white);
+      }
+      .pill.is-red:hover {
+        background: var(--yellow);
+        color: var(--ink);
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .pill:hover,
+      .pill:focus-visible {
+        scale: 1.05;
+      }
+      .pill:active {
+        scale: 0.95;
+      }
+    }
+
+    /* FULLSCREEN MENU DRAWER */
+    #site-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 110;
+      background: rgba(11, 30, 99, 0.97);
+      backdrop-filter: blur(18px);
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      padding: 6.5rem clamp(1.5rem, 6vw, 5.5rem) 3rem;
+      gap: 2.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.38s var(--ease-smooth), visibility 0.38s;
+    }
+    #site-menu.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .menu_links {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .menu_link {
+      font-family: var(--font-heading);
+      font-size: clamp(1.85rem, 4.2vw, 3.6rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.58);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.25rem 0;
+      width: fit-content;
+      transition: color 0.22s ease, transform 0.3s var(--ease-energy);
+    }
+    .menu_link:hover,
+    .menu_link:focus-visible,
+    .menu_link.is-active {
+      color: var(--yellow);
+      transform: translateX(0.6rem);
+    }
+    .menu_badge {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.22rem 0.65rem;
+      border-radius: 99rem;
+      background: var(--red);
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+    .menu_preview {
+      position: relative;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      border: 3px solid var(--yellow);
+      background: var(--blue-deep);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .menu_preview img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.78;
+      transition: transform 0.55s var(--ease-energy);
+    }
+    .menu_preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 35%, rgba(11, 30, 99, 0.94) 100%);
+    }
+    .menu_preview-copy {
+      position: relative;
+      z-index: 2;
+    }
+    .menu_preview-copy h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .menu_preview-copy p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 38ch;
+    }
+
+    /* COMMON ELEMENTS */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 100rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      font-weight: 850;
+      font-size: 0.76rem;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+    .kicker::before,
+    .kicker::after {
+      content: "";
+      width: 0.36rem;
+      height: 0.36rem;
+      border-radius: 50%;
+      background: var(--yellow);
+    }
+    .kicker.is-on-light {
+      background: var(--white);
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .kicker.is-on-light::before,
+    .kicker.is-on-light::after {
+      background: var(--red);
+    }
+
+    .display-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.6rem, 6.4vw, 5.8rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO — GRAND VELVET CURTAIN OPENING & DON CHISPA THE MAGICIAN
+       ========================================================================== */
+    .section_hero {
+      position: relative;
+      min-height: 100svh;
+      background:
+        radial-gradient(65% 55% at 50% 42%, #2457f5 0%, var(--blue-deep) 78%);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+    }
+    /* Subtle twinkling backdrop stars */
+    .hero_stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 14% 22%, #fff 60%, transparent),
+        radial-gradient(2.5px 2.5px at 82% 18%, var(--yellow) 60%, transparent),
+        radial-gradient(2px 2px at 26% 74%, var(--yellow-soft) 60%, transparent),
+        radial-gradient(3px 3px at 76% 68%, #fff 60%, transparent),
+        radial-gradient(2px 2px at 48% 15%, var(--yellow) 60%, transparent);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    /* Magical golden spotlight behind Don Chispa */
+    .hero_halo {
+      position: absolute;
+      width: clamp(22rem, 48vw, 44rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 212, 38, 0.36) 0%, rgba(235, 34, 54, 0.14) 48%, transparent 72%);
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Theatrical Velvet Opening Curtains (start closed, sweep open dramatically on load) */
+    .hero_curtains {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .curtain-wing {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 52%;
+      background: url("assets/primaria/telon.webp") center / 200% 100% no-repeat;
+      background-color: var(--red-dark);
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.6));
+      will-change: transform;
+    }
+    .curtain-wing.is-left {
+      left: 0;
+      background-position: left center;
+      transform-origin: left top;
+    }
+    .curtain-wing.is-right {
+      right: 0;
+      background-position: right center;
+      transform-origin: right top;
+    }
+    .curtain-valance {
+      position: absolute;
+      top: -1rem;
+      left: -2%;
+      right: -2%;
+      height: clamp(2.8rem, 6vw, 4.8rem);
+      background:
+        radial-gradient(circle at 50% 0, transparent 42%, rgba(0, 0, 0, 0.25) 100%),
+        url("assets/primaria/telon.webp") center 15% / 120% 420% no-repeat;
+      border-bottom: 4px double var(--yellow);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 21;
+    }
+
+    .hero_stage {
+      position: relative;
+      z-index: 4;
+      width: min(84%, 76rem);
+      margin: 0 auto;
+      padding: 6.4rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: clamp(1.5rem, 4vw, 4rem);
+    }
+    @media (max-width: 880px) {
+      .hero_stage {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 5.8rem 0 3.5rem;
+        gap: 2rem;
+      }
+    }
+
+    .hero_copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    @media (max-width: 880px) {
+      .hero_copy {
+        align-items: center;
+      }
+    }
+    .hero_copy h1 {
+      text-shadow: 0 6px 0 rgba(12, 23, 56, 0.5);
+    }
+    .hero_copy h1 em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+    .hero_lead {
+      margin: 0;
+      max-width: 40ch;
+      font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .hero_actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+      margin-top: 0.25rem;
+    }
+    .hero_replay {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--yellow-soft);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      padding: 0.4rem 0.6rem;
+    }
+    .hero_replay:hover {
+      color: var(--white);
+    }
+
+    /* Magician Centerpiece Showcase */
+    .magician_stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: clamp(21rem, 42vw, 35rem);
+    }
+    .magician_btn {
+      position: relative;
+      z-index: 4;
+      width: clamp(16rem, 32vw, 27rem);
+      padding: 0;
+      transform-origin: 50% 88%;
+      will-change: transform;
+    }
+    .magician_btn img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 24px 36px rgba(6, 12, 38, 0.65));
+    }
+    /* Wand sparkle burst point near top-left star wand of Don Chispa */
+    .wand_spark {
+      position: absolute;
+      top: 12%;
+      left: 11%;
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, var(--yellow) 40%, transparent 72%);
+      pointer-events: none;
+      z-index: 5;
+      mix-blend-mode: screen;
+      animation: wandPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes wandPulse {
+      0%, 100% { transform: scale(0.75); opacity: 0.6; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    /* Floating Mini Friends orbiting around Don Chispa */
+    .orbit-toy {
+      position: absolute;
+      z-index: 3;
+      width: clamp(4.8rem, 9vw, 7.6rem);
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+      cursor: pointer;
+      will-change: transform;
+      transition: filter 0.25s ease;
+    }
+    .orbit-toy:hover {
+      filter: drop-shadow(0 0 18px var(--yellow));
+    }
+    .orbit-toy.is-flor { left: -4%; bottom: 10%; }
+    .orbit-toy.is-gota { right: -2%; top: 8%; }
+    .orbit-toy.is-control { right: 4%; bottom: 4%; width: clamp(4.2rem, 7.5vw, 6.2rem); }
+
+    .magician_bubble {
+      position: absolute;
+      bottom: -0.6rem;
+      left: 50%;
+      translate: -50% 0;
+      z-index: 6;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 100rem;
+      padding: 0.5rem 1.15rem;
+      font-weight: 850;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    /* Transparent Overlay SVG Waves: gradients continue ALL the way under the curve with ZERO solid transition bands! */
+    .wave-divider {
+      --wave-h: clamp(3.4rem, 5.8vw, 5.2rem);
+      position: relative;
+      display: block;
+      width: 100%;
+      height: var(--wave-h);
+      background: transparent !important;
+      overflow: hidden;
+      z-index: 9;
+      pointer-events: none;
+    }
+    .wave-divider.is-up {
+      margin-top: calc(var(--wave-h) * -1);
+      margin-bottom: -2px;
+    }
+    .wave-divider.is-down {
+      margin-top: -2px;
+      margin-bottom: calc(var(--wave-h) * -1);
+    }
+    .wave-divider svg {
+      width: 100%;
+      height: calc(100% + 4px);
+      display: block;
+    }
+    .wave-divider.is-down svg {
+      transform: scaleY(-1);
+    }
+
+    /* ==========================================================================
+       SECTION 2: LIVING PARADE — TOYS WALKING, JUMPING & FLOATING ON SCROLL
+       (Clean Primary Yellow canvas with animated walking toys + pause control)
+       ========================================================================== */
+    .section_parade {
+      position: relative;
+      z-index: 4;
+      background: var(--yellow);
+      color: var(--ink);
+      padding: clamp(3.2rem, 5.5vw, 5rem) 0 clamp(2.5rem, 4.5vw, 3.8rem);
+      overflow: hidden;
+    }
+    .parade_header {
+      width: min(92%, 82rem);
+      margin: 0 auto 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .parade_pills {
+      width: min(92%, 82rem);
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .game-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.9rem;
+      border-radius: 99rem;
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 0 3px 0 var(--ink);
+      font-weight: 850;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .game-chip::before {
+      content: "✦";
+      color: var(--red);
+    }
+
+    /* ==========================================================================
+       MANIFESTO / ESSENCE SECTION — "VOLVÉ A FESTEJAR COMO EN CASA"
+       ========================================================================== */
+    .section_story {
+      position: relative;
+      z-index: 4;
+      background:
+        radial-gradient(65% 55% at 50% 58%, rgba(255, 210, 0, 0.2), transparent 72%),
+        var(--cream);
+      color: var(--ink);
+      padding: clamp(4.5rem, 8vw, 7.2rem) clamp(1.25rem, 5vw, 4rem);
+    }
+    .story_wrap {
+      max-width: 78rem;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .story_wrap { grid-template-columns: 1fr; }
+    }
+    .story_copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+    .story_copy h2 span {
+      color: var(--red);
+    }
+    .story_lead {
+      margin: 0;
+      font-size: clamp(1.08rem, 1.5vw, 1.32rem);
+      line-height: 1.52;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .story_body {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: rgba(12, 23, 56, 0.82);
+    }
+    .story_quote {
+      margin: 0.4rem 0 0;
+      padding: 1rem 1.35rem;
+      border-left: 5px solid var(--red);
+      background: var(--white);
+      border-radius: 0 1rem 1rem 0;
+      border-top: 2px solid var(--ink);
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      box-shadow: 0 5px 0 var(--ink);
+      font-family: var(--font-heading);
+      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      text-transform: uppercase;
+      line-height: 1.25;
+      color: var(--blue-deep);
+    }
+    .story_cards {
+      display: grid;
+      gap: 1.1rem;
+    }
+    .perk-card {
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 1.35rem;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 6px 0 var(--ink);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+    .perk-icon {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 0.9rem;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      flex: none;
+    }
+    .perk-card.is-blue .perk-icon { background: var(--blue-sky); }
+    .perk-card.is-red .perk-icon { background: var(--red); color: var(--white); }
+    .perk-card h3 {
+      margin: 0 0 0.25rem;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .perk-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: rgba(12, 23, 56, 0.8);
+    }
+    .parade_header h2 {
+      color: var(--ink);
+    }
+    .parade_header h2 span {
+      color: var(--red);
+    }
+    .parade_controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* Interactive Living Toy Walk Stage (Toys actually walk, bounce & waddle!) */
+    .parade_track-wrap {
+      position: relative;
+      width: min(94%, 86rem);
+      margin: 0 auto;
+      overflow: hidden;
+      padding: 2rem 0 2.25rem;
+      border: 3px solid var(--ink);
+      border-radius: 1.15rem;
+      box-shadow: 6px 6px 0 var(--ink);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.55) 0%, transparent 70%),
+        repeating-linear-gradient(90deg, rgba(12, 23, 56, 0.04) 0 40px, transparent 40px 80px),
+        var(--cream);
+    }
+    .parade_belt {
+      display: flex;
+      align-items: flex-end;
+      gap: clamp(2.5rem, 6vw, 5.5rem);
+      width: max-content;
+      padding: 0 2rem;
+      will-change: transform;
+    }
+    .parade_walker {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      cursor: pointer;
+      position: relative;
+      flex: none;
+    }
+    .walker_figure {
+      width: clamp(7.5rem, 13vw, 11.5rem);
+      height: clamp(7.5rem, 13vw, 11.5rem);
+      display: grid;
+      place-items: center;
+      transform-origin: 50% 92%;
+      will-change: transform;
+    }
+    .walker_figure img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 14px rgba(12, 23, 56, 0.25));
+    }
+    /* Individual charming walk/hop/waddle animations */
+    @media (prefers-reduced-motion: no-preference) {
+      .parade_walker.anim-walk .walker_figure {
+        animation: toyWalk 0.9s ease-in-out infinite;
+      }
+      .parade_walker.anim-hop .walker_figure {
+        animation: toyHop 1.05s cubic-bezier(0.35, 0.05, 0.45, 1) infinite;
+      }
+      .parade_walker.anim-float .walker_figure {
+        animation: toyFloat 2.1s ease-in-out infinite;
+      }
+      .parade_walker.anim-wiggle .walker_figure {
+        animation: toyWiggle 1.2s ease-in-out infinite;
+      }
+      .parade_track-wrap.is-paused .walker_figure {
+        animation-play-state: paused !important;
+      }
+    }
+    @keyframes toyWalk {
+      0%, 100% { transform: translateY(0) rotate(-7deg) scaleY(1); }
+      25% { transform: translateY(-14px) rotate(0deg) scaleY(1.05); }
+      50% { transform: translateY(0) rotate(7deg) scaleY(0.95); }
+      75% { transform: translateY(-14px) rotate(0deg) scaleY(1.05); }
+    }
+    @keyframes toyHop {
+      0%, 100% { transform: translateY(0) scaleX(1.08) scaleY(0.9); }
+      45% { transform: translateY(-28px) rotate(-6deg) scaleX(0.94) scaleY(1.08); }
+      70% { transform: translateY(-18px) rotate(5deg) scaleX(0.98) scaleY(1.02); }
+    }
+    @keyframes toyFloat {
+      0%, 100% { transform: translateY(-4px) rotate(-5deg); }
+      50% { transform: translateY(-22px) rotate(6deg); }
+    }
+    @keyframes toyWiggle {
+      0%, 100% { transform: rotate(-9deg) translateY(0); }
+      50% { transform: rotate(9deg) translateY(-10px); }
+    }
+
+    .walker_shadow {
+      width: 58%;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(12, 23, 56, 0.18);
+      margin-top: -0.65rem;
+    }
+    .walker_tag {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 99rem;
+      padding: 0.3rem 0.85rem;
+      font-family: var(--font-heading);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    /* ==========================================================================
+       SECTION 3: PINNED SCROLLYTELLING — "EL TOBOGÁN DEL MONSTRUO"
+       (Redesigned with 100% kid-friendly Argentine copy, zero awkward phrasing,
+        smooth intact monster scale & tunnel reveal, no broken cut in half)
+       ========================================================================== */
+    .section_slide {
+      position: relative;
+      height: 210svh;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+      z-index: 4;
+    }
+    .slide_sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: 5.5rem clamp(1.25rem, 5vw, 4rem) 2rem;
+    }
+    /* Subtle radial circus beams in background */
+    .slide_beams {
+      position: absolute;
+      inset: -25%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.045) 0deg 15deg,
+        transparent 15deg 30deg
+      );
+      pointer-events: none;
+      will-change: transform;
+    }
+    .slide_grid {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 80rem);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 4.5rem);
+    }
+    @media (max-width: 860px) {
+      .slide_grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1.5rem;
+      }
+    }
+    .slide_copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.15rem;
+    }
+    @media (max-width: 860px) {
+      .slide_copy { align-items: center; }
+    }
+    .slide_copy h2 em {
+      font-style: normal;
+      color: var(--yellow);
+    }
+    .slide_copy p {
+      margin: 0;
+      max-width: 38ch;
+      font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+      line-height: 1.48;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .monster_stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+    .monster_card {
+      position: relative;
+      width: min(88vw, 31rem);
+      padding: 0;
+      cursor: pointer;
+      will-change: transform;
+    }
+    .monster_card img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.55));
+    }
+    /* Floating coins/stars orbiting the slide */
+    .slide_float-item {
+      position: absolute;
+      width: clamp(3.4rem, 6.5vw, 5.4rem);
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
+      will-change: transform;
+    }
+    .sf-1 { top: -8%; left: -4%; }
+    .sf-2 { top: 4%; right: -6%; }
+    .sf-3 { bottom: 6%; left: -8%; }
+    .sf-4 { bottom: -4%; right: -2%; }
+
+    /* ==========================================================================
+       SECTION 4: PAASPOP 3-COLUMN ALTERNATING WALL (Clean Smooth Transition)
+       ========================================================================== */
+    .section_wall {
+      position: relative;
+      height: 360svh;
+      background: var(--cream);
+      color: var(--ink);
+      z-index: 4;
+    }
+    .wall_sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      width: 100%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+    }
+    /* Smooth color crossfade backdrop driven by GSAP (cream -> royal blue) */
+    .wall_bg-morph {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--blue) 0%, var(--blue-deep) 100%);
+      opacity: 0;
+      pointer-events: none;
+      will-change: opacity;
+    }
+    .wall_intro,
+    .wall_outro {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 48rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      will-change: transform, opacity;
+    }
+    .wall_outro {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      justify-content: center;
+      color: var(--white);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .wall_outro.is-ready {
+      pointer-events: auto;
+    }
+
+    /* 3 clean, balanced columns of cards crossing vertically with scroll */
+    .wall_columns {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      translate: -50% 0;
+      z-index: 3;
+      width: min(92%, 76rem);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(1rem, 2.5vw, 2.25rem);
+      pointer-events: none;
+    }
+    @media (max-width: 780px) {
+      .wall_columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wall_col:nth-child(3) {
+        display: none;
+      }
+    }
+    .wall_col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      will-change: transform;
+      transform: translate3d(0, 115vh, 0);
+    }
+    .wall_col[data-dir="-1"] {
+      transform: translate3d(0, -115vh, 0);
+    }
+
+    /* Crisp Carnival Card with 3D Pointer Depth */
+    .show-card {
+      --cx: 0;
+      --cy: 0;
+      pointer-events: auto;
+      position: relative;
+      border-radius: 1.35rem;
+      padding: 0.75rem;
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 0 10px 0 var(--ink), 0 22px 35px rgba(12, 23, 56, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      cursor: pointer;
+      transform:
+        perspective(var(--card-perspective))
+        rotateX(calc(var(--cy) * -1 * var(--card-tilt)))
+        rotateY(calc(var(--cx) * var(--card-tilt)));
+      transition: box-shadow 0.25s ease;
+    }
+    .show-card:hover {
+      box-shadow: 0 12px 0 var(--red), 0 24px 40px rgba(12, 23, 56, 0.35);
+    }
+    .show-card_media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      background: var(--card-tint, #e8f3ff);
+      display: grid;
+      place-items: center;
+    }
+    .show-card_media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--ease-energy);
+    }
+    .show-card_media img.is-toy {
+      object-fit: contain;
+      padding: 0.75rem;
+    }
+    .show-card:hover .show-card_media img {
+      transform: scale(1.06);
+    }
+    .show-card_pill {
+      position: absolute;
+      top: 0.55rem;
+      left: 0.55rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 99rem;
+      background: var(--ink);
+      color: var(--yellow);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .show-card_title {
+      margin: 0;
+      padding: 0.15rem 0.35rem 0.25rem;
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 1.45vw, 1.25rem);
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .show-card_title span.plus {
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       SECTION 5: INTERACTIVE DOLLHOUSE — EXPLORÁ LOS 3 PISOS CON DON CHISPA
+       ========================================================================== */
+    .section_dollhouse {
+      position: relative;
+      z-index: 4;
+      padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3.5rem);
+      background:
+        radial-gradient(60% 50% at 50% 10%, rgba(45, 182, 255, 0.25), transparent 70%),
+        linear-gradient(180deg, var(--blue-deep) 0%, #0f2c8c 100%);
+    }
+    .dollhouse_wrap {
+      max-width: 86rem;
+      margin: 0 auto;
+    }
+    .dollhouse_header {
+      text-align: center;
+      max-width: 52rem;
+      margin: 0 auto 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .dollhouse_header h2 span {
+      color: var(--yellow);
+    }
+
+    /* Paaspop Pill Filter Tabs */
+    .floor-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.4rem;
+      border-radius: 100rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+    }
+    .floor-tab {
+      padding: 0.55rem 1.15rem;
+      border-radius: 100rem;
+      font-weight: 850;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.8);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-bounce);
+    }
+    .floor-tab[aria-pressed="true"] {
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .dollhouse_grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(1.5rem, 3.5vw, 3rem);
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .dollhouse_grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .house_box {
+      position: relative;
+      border-radius: 1.75rem;
+      overflow: hidden;
+      border: 4px solid var(--yellow);
+      background: var(--blue-sky);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .house_box img.cutout {
+      width: 100%;
+      height: auto;
+    }
+    .house_hotspot {
+      position: absolute;
+      z-index: 3;
+      padding: 0.48rem 0.9rem;
+      border-radius: 100rem;
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      transition: transform 0.3s var(--ease-bounce), background-color 0.2s;
+    }
+    .house_hotspot:hover,
+    .house_hotspot.is-active {
+      background: var(--yellow);
+      transform: scale(1.1);
+    }
+    .hs-teatro { top: 20%; right: 6%; }
+    .hs-juegos { top: 52%; left: 6%; }
+    .hs-saltos { bottom: 10%; right: 8%; }
+
+    .house_resident {
+      position: absolute;
+      z-index: 2;
+      width: 10%;
+      min-width: 40px;
+      cursor: pointer;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .house_resident {
+        animation: residentBob 1.7s ease-in-out infinite alternate;
+      }
+      .house_resident.r-flor { animation-delay: 0.4s; }
+      .house_resident.r-gota { animation-delay: 0.8s; }
+    }
+    @keyframes residentBob {
+      from { transform: translateY(0) rotate(-4deg); }
+      to { transform: translateY(-9px) rotate(4deg); }
+    }
+    .r-titere { left: 22%; bottom: 61%; }
+    .r-flor { right: 17%; bottom: 31%; }
+    .r-gota { left: 22%; bottom: 5%; }
+
+    .guide_panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 1.75rem;
+      padding: 1.75rem;
+      backdrop-filter: blur(10px);
+    }
+    .guide_top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .guide_avatar {
+      width: 5.5rem;
+      flex: none;
+      cursor: pointer;
+      transition: transform 0.3s var(--ease-bounce);
+    }
+    .guide_avatar:hover {
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .guide_speech {
+      background: var(--cream);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 1.15rem;
+      padding: 0.85rem 1.05rem;
+      font-weight: 750;
+      font-size: 0.96rem;
+      line-height: 1.38;
+      box-shadow: 0 4px 0 var(--ink);
+      margin: 0;
+    }
+    .guide_preview {
+      border-radius: 1.1rem;
+      overflow: hidden;
+      border: 2.5px solid var(--yellow);
+      aspect-ratio: 16 / 10;
+      background: var(--ink);
+    }
+    .guide_preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .guide_meta h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-heading);
+      font-size: 1.65rem;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+    .guide_meta p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       SECTION 6: AREAS S-CURVE NOTCHED TICKETS (Paaspop Signature Carousel)
+       ========================================================================== */
+    .section_tickets-carousel {
+      position: relative;
+      z-index: 4;
+      padding: clamp(4.5rem, 8vw, 7rem) 0;
+      background: var(--cream);
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .areas_header {
+      text-align: center;
+      max-width: 50rem;
+      margin: 0 auto 2.5rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .areas_header p {
+      margin: 0;
+      color: rgba(12, 23, 56, 0.78);
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .areas_viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 1.75rem 0 2.25rem;
+      perspective: 75rem;
+      cursor: grab;
+      user-select: none;
+    }
+    .areas_viewport:active { cursor: grabbing; }
+    .areas_track {
+      display: flex;
+      align-items: stretch;
+      gap: 1.5rem;
+      width: max-content;
+      padding: 0 calc(50vw - min(22.5rem, 44vw));
+      will-change: transform;
+    }
+    .area-ticket {
+      --t-bg: var(--blue);
+      --t-ink: var(--white);
+      width: min(45rem, 88vw);
+      min-height: 22.5rem;
+      position: relative;
+      flex: none;
+      color: var(--t-ink);
+      transform-style: preserve-3d;
+      transition: transform 0.65s var(--ease-main), opacity 0.45s ease;
+    }
+    .area-ticket[data-tone="red"] { --t-bg: var(--red); }
+    .area-ticket[data-tone="blue"] { --t-bg: var(--blue); }
+    .area-ticket[data-tone="green"] { --t-bg: #0f9d58; }
+    .area-ticket[data-tone="navy"] { --t-bg: var(--blue-deep); }
+
+    .area-ticket_surface {
+      position: absolute;
+      inset: 0;
+      background-color: var(--t-bg);
+      background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.18) 100%);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 423' preserveAspectRatio='none'%3E%3Cpath d='M744 0C744 8.83656 751.163 16 760 16V90C751.163 90 744 97.1634 744 106C744 114.837 751.163 122 760 122V196C751.163 196 744 203.163 744 212C744 220.837 751.163 228 760 228V301C751.163 301 744 308.163 744 317C744 325.837 751.163 333 760 333V407C751.163 407 744 414.163 744 423H16C16 414.163 8.83656 407 0 407L0 333C8.83656 333 16 325.837 16 317C16 308.163 8.83656 301 0 301L0 228C8.83656 228 16 220.837 16 212C16 203.163 8.83656 196 0 196L0 122C8.83656 122 16 114.837 16 106C16 97.1634 8.83656 90 0 90L0 16C8.83656 16 16 8.83656 16 0L744 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 423' preserveAspectRatio='none'%3E%3Cpath d='M744 0C744 8.83656 751.163 16 760 16V90C751.163 90 744 97.1634 744 106C744 114.837 751.163 122 760 122V196C751.163 196 744 203.163 744 212C744 220.837 751.163 228 760 228V301C751.163 301 744 308.163 744 317C744 325.837 751.163 333 760 333V407C751.163 407 744 414.163 744 423H16C16 414.163 8.83656 407 0 407L0 333C8.83656 333 16 325.837 16 317C16 308.163 8.83656 301 0 301L0 228C8.83656 228 16 220.837 16 212C16 203.163 8.83656 196 0 196L0 122C8.83656 122 16 114.837 16 106C16 97.1634 8.83656 90 0 90L0 16C8.83656 16 16 8.83656 16 0L744 0Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+    .area-ticket_inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      display: grid;
+      grid-template-columns: auto 1fr 14.5rem;
+      gap: 1.35rem;
+      padding: 1.75rem 2.1rem;
+      align-items: stretch;
+    }
+    @media (max-width: 720px) {
+      .area-ticket_inner { grid-template-columns: 1fr; padding: 1.5rem; }
+      .area-ticket_stub {
+        flex-direction: row !important;
+        border-right: 0 !important;
+        border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
+        padding-right: 0 !important;
+        padding-bottom: 0.7rem;
+      }
+    }
+    .area-ticket_stub {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      border-right: 2px dashed rgba(255, 255, 255, 0.38);
+      padding-right: 1.1rem;
+    }
+    .area-ticket_code {
+      font-family: var(--font-heading);
+      font-size: 1.3rem;
+      color: var(--yellow);
+    }
+    .area-ticket_barcode {
+      width: 2rem;
+      height: 7.5rem;
+      background: repeating-linear-gradient(180deg, #fff 0 3px, transparent 3px 6px, #fff 6px 8px, transparent 8px 13px);
+      opacity: 0.75;
+    }
+    @media (max-width: 720px) {
+      .area-ticket_barcode {
+        width: 6.5rem;
+        height: 1.35rem;
+        background: repeating-linear-gradient(90deg, #fff 0 3px, transparent 3px 6px, #fff 6px 8px, transparent 8px 13px);
+      }
+    }
+    .area-ticket_info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .area-ticket_info h3 {
+      margin: 0 0 0.4rem;
+      font-family: var(--font-heading);
+      font-size: clamp(1.55rem, 2.7vw, 2.25rem);
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .area-ticket_info p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .area-ticket_tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .area-ticket_tag {
+      background: var(--yellow);
+      color: var(--ink);
+      padding: 0.24rem 0.65rem;
+      border-radius: 99rem;
+      font-weight: 900;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+    .area-ticket_media {
+      border-radius: 1rem;
+      overflow: hidden;
+      border: 3px solid var(--yellow);
+      min-height: 12.5rem;
+    }
+    .area-ticket_media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .areas_controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+    .areas_arrow {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      transition: transform 0.3s var(--ease-bounce), background-color 0.2s;
+    }
+    .areas_arrow:hover {
+      background: var(--yellow);
+      transform: scale(1.1);
+    }
+    .areas_counter {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       SECTION 7: LA JUGUETERÍA & RESERVAS (Kept clean, refined & interactive)
+       ========================================================================== */
+    .section_shop {
+      position: relative;
+      z-index: 4;
+      padding: clamp(4.5rem, 8vw, 7rem) clamp(1rem, 4vw, 3.5rem);
+      background:
+        radial-gradient(65% 45% at 50% 0%, rgba(255, 212, 38, 0.22), transparent 68%),
+        linear-gradient(180deg, #b81529 0%, #6d0b24 55%, var(--blue-deep) 100%);
+    }
+    .shop_container {
+      max-width: 86rem;
+      margin: 0 auto;
+    }
+    .shop_header {
+      text-align: center;
+      max-width: 52rem;
+      margin: 0 auto 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .shop_header h2 span {
+      color: var(--yellow);
+    }
+    .shop_grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+    @media (max-width: 1040px) {
+      .shop_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .shop_grid { grid-template-columns: 1fr; }
+    }
+
+    .toy-card {
+      --cx: 0;
+      --cy: 0;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 1.4rem;
+      padding: 1.1rem;
+      border: 3px solid var(--ink);
+      box-shadow: 0 8px 0 var(--ink), 0 22px 40px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      transform:
+        perspective(var(--card-perspective))
+        rotateX(calc(var(--cy) * -1 * var(--card-tilt)))
+        rotateY(calc(var(--cx) * var(--card-tilt)));
+    }
+    .toy-card_media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 2.5px solid var(--ink);
+      background: radial-gradient(circle, #ffffff 0%, #fff0b3 100%);
+      display: grid;
+      place-items: center;
+    }
+    .toy-card_media img {
+      width: 82%;
+      height: 88%;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 14px rgba(12, 23, 56, 0.22));
+      transition: transform 0.38s var(--ease-bounce);
+    }
+    .toy-card_media img.is-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .toy-card:hover .toy-card_media img {
+      transform: scale(1.1) rotate(-5deg);
+    }
+    .toy-card_badge {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.55rem;
+      background: var(--blue);
+      color: var(--white);
+      padding: 0.22rem 0.65rem;
+      border-radius: 99rem;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .toy-card h3 {
+      margin: 0.8rem 0 0.3rem;
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .toy-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(12, 23, 56, 0.78);
+      line-height: 1.38;
+    }
+    .toy-card_price {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      color: var(--red);
+      margin-top: 0.5rem;
+    }
+    .toy-card .pill {
+      width: 100%;
+    }
+    #shop-status {
+      text-align: center;
+      min-height: 1.5rem;
+      margin: 1.35rem 0 0;
+      font-weight: 850;
+      color: var(--yellow);
+    }
+
+    /* ==========================================================================
+       FOOTER (Minimal, refined — clean logo icon, no repetitive word spam)
+       ========================================================================== */
+    .footer {
+      position: relative;
+      z-index: 4;
+      background: var(--blue-deep);
+      border-top: 0;
+      padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 2.75rem;
+    }
+    .footer_inner {
+      max-width: 86rem;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .footer_brand {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer_brand img {
+      width: 4.5rem;
+      height: auto;
+    }
+    .footer_brand p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 30ch;
+    }
+    .footer_links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .footer_links a:hover {
+      color: var(--yellow);
+    }
+
+    /* ==========================================================================
+       NATIVE MODAL DIALOGS (closedby="any", overscroll-behavior: contain)
+       ========================================================================== */
+    dialog {
+      border: 3.5px solid var(--ink);
+      border-radius: 1.6rem;
+      background: var(--cream);
+      color: var(--ink);
+      padding: 0;
+      width: min(92vw, 42rem);
+      max-height: 90svh;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.7);
+    }
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: rgba(11, 30, 99, 0.82);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+    .dialog_inner {
+      padding: clamp(1.35rem, 4vw, 2.25rem);
+      position: relative;
+    }
+    .dialog_close {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 1.35rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+    .dialog_close:hover {
+      background: var(--red);
+    }
+    .dialog_media {
+      width: 100%;
+      height: clamp(13rem, 32svh, 19rem);
+      background: var(--blue-deep);
+      border-bottom: 3px solid var(--ink);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .dialog_media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .dialog_title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+      text-transform: uppercase;
+      line-height: 1;
+      margin: 0 0 0.7rem;
+      padding-right: 2.5rem;
+    }
+    .cart-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(12, 23, 56, 0.16);
+      font-weight: 750;
+    }
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .qty-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 900;
+    }
+    .booking-form {
+      display: grid;
+      gap: 0.95rem;
+      margin-top: 1rem;
+    }
+    .booking-form label {
+      display: grid;
+      gap: 0.35rem;
+      font-weight: 850;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+    }
+    .booking-form input {
+      padding: 0.72rem 0.85rem;
+      border-radius: 0.65rem;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    @media (max-width: 720px) {
+      #site-menu { grid-template-columns: 1fr; padding-top: 5.5rem; }
+      .menu_preview { display: none; }
+      .navbar_left .pill.is-sound .pill_text { display: none; }
+      .navbar_right .pill.is-cart .pill_label { display: none; }
+    }
+
+    /* ==========================================================================
+       NEW BRAND AESTHETIC LAYER: LOGO LA CASA PALETTE + NEON BLOCK ARCADE
+       ========================================================================== */
+    .display-title {
+      font-family: var(--font-heading);
+      letter-spacing: 0.015em;
+      line-height: 1.04;
+    }
+
+    .section_hero {
+      background:
+        radial-gradient(circle at 20% 24%, rgba(0, 174, 239, 0.24), transparent 46%),
+        radial-gradient(circle at 82% 76%, rgba(255, 210, 0, 0.14), transparent 42%),
+        linear-gradient(180deg, #081A4B 0%, #081A4B 100%) !important;
+    }
+    .section_hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 26px 26px;
+      opacity: 0.55;
+    }
+
+    /* Brutalist-Arcade tactile buttons, kickers & cards */
+    .pill {
+      border-radius: 0.55rem !important;
+      border: 3px solid var(--ink) !important;
+      box-shadow: 4px 4px 0 var(--ink) !important;
+      font-family: var(--font-body);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: transform 0.16s var(--ease-energy), box-shadow 0.16s var(--ease-energy), background-color 0.16s ease !important;
+    }
+    .pill:hover {
+      transform: translate(-2px, -2px) !important;
+      box-shadow: 6px 6px 0 var(--ink) !important;
+    }
+    .pill:active {
+      transform: translate(2px, 2px) !important;
+      box-shadow: 2px 2px 0 var(--ink) !important;
+    }
+    .pill.is-ghost {
+      background: rgba(8, 26, 75, 0.86) !important;
+      color: var(--white) !important;
+      border-color: var(--blue) !important;
+      box-shadow: 4px 4px 0 #040d29 !important;
+    }
+    .pill.is-yellow {
+      background: var(--yellow) !important;
+      color: var(--ink) !important;
+    }
+    .pill.is-red {
+      background: var(--red) !important;
+      color: var(--white) !important;
+    }
+    .pill.is-blue {
+      background: var(--blue) !important;
+      color: var(--ink) !important;
+    }
+
+    .kicker {
+      border-radius: 0.35rem !important;
+      border: 2.5px solid var(--ink) !important;
+      background: var(--yellow) !important;
+      color: var(--ink) !important;
+      box-shadow: 3px 3px 0 var(--ink) !important;
+      font-family: var(--font-body);
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+      text-transform: uppercase;
+    }
+    .kicker.is-on-light {
+      background: var(--ink) !important;
+      color: var(--yellow) !important;
+      border-color: var(--ink) !important;
+      box-shadow: 3px 3px 0 var(--blue) !important;
+    }
+
+    .game-chip {
+      border-radius: 0.35rem !important;
+      border: 2.5px solid var(--ink) !important;
+      background: var(--white) !important;
+      color: var(--ink) !important;
+      box-shadow: 4px 4px 0 var(--ink) !important;
+      font-family: var(--font-heading) !important;
+      font-size: 0.84rem !important;
+      letter-spacing: 0.03em;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .game-chip:nth-child(4n+1):hover { background: var(--blue) !important; color: var(--white) !important; transform: translate(-2px, -2px); }
+    .game-chip:nth-child(4n+2):hover { background: var(--red) !important; color: var(--white) !important; transform: translate(-2px, -2px); }
+    .game-chip:nth-child(4n+3):hover { background: var(--green) !important; color: var(--ink) !important; transform: translate(-2px, -2px); }
+    .game-chip:nth-child(4n+4):hover { background: var(--ink) !important; color: var(--yellow) !important; transform: translate(-2px, -2px); }
+
+    .magician_bubble {
+      border-radius: 0.65rem !important;
+      border: 3px solid var(--ink) !important;
+      background: var(--white) !important;
+      color: var(--ink) !important;
+      box-shadow: 6px 6px 0 var(--yellow) !important;
+      font-family: var(--font-body);
+      font-weight: 700 !important;
+    }
+
+    .perk-card, .show-card, .toy-card, .guide_panel, dialog {
+      border-radius: 0.75rem !important;
+      border: 3px solid var(--ink) !important;
+      box-shadow: 6px 6px 0 var(--ink) !important;
+    }
+    .floor-tab {
+      border-radius: 0.45rem !important;
+      border: 2.5px solid var(--ink) !important;
+      box-shadow: 4px 4px 0 var(--ink) !important;
+      font-family: var(--font-body);
+      font-weight: 700 !important;
+    }
+    .floor-tab[aria-pressed="true"] {
+      background: var(--yellow) !important;
+      color: var(--ink) !important;
+    }
+    .section_dollhouse {
+      background:
+        radial-gradient(circle at 80% 24%, rgba(0, 174, 239, 0.24), transparent 46%),
+        #081A4B !important;
+      padding-top: clamp(6.5rem, 9vw, 8.5rem) !important;
+      padding-bottom: clamp(6.5rem, 9vw, 8.5rem) !important;
+    }
+    .section_shop {
+      background:
+        radial-gradient(circle at 18% 26%, rgba(255, 210, 0, 0.16), transparent 40%),
+        linear-gradient(180deg, #D91414 0%, #9E0A0A 100%) !important;
+      padding-top: clamp(6.5rem, 9vw, 8.5rem) !important;
+      padding-bottom: clamp(6.5rem, 9vw, 8.5rem) !important;
+    }
+
+    /* Ensure zero hard lines compete with smooth SVG wave curves */
+    main > section,
+    .footer {
+      border-top: 0 !important;
+      border-bottom: 0 !important;
+    }
+
+    /* Real Venue Photos Showcase Section */
+    .section_real-gallery {
+      position: relative;
+      z-index: 4;
+      background: var(--blue);
+      color: var(--ink);
+      padding: clamp(3.5rem, 7vw, 5.5rem) clamp(1.1rem, 4vw, 3rem);
+      overflow: hidden;
+    }
+    .real-gallery_inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .real-gallery_head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+    .real-gallery_head h2 {
+      margin: 0.65rem 0 0;
+      color: var(--white);
+      text-shadow: 4px 4px 0 var(--ink);
+    }
+    .real-gallery_head p {
+      margin: 0;
+      max-width: 42ch;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 0.7rem 1rem;
+      border-radius: 0.5rem;
+    }
+    .real-gallery_grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    @media (max-width: 980px) {
+      .real-gallery_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .real-photo-card {
+      padding: 0;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 0.6rem;
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      transition: transform 0.2s var(--ease-energy), box-shadow 0.2s var(--ease-energy);
+    }
+    .real-photo-card:nth-child(4n+1) { box-shadow: 6px 6px 0 var(--ink); }
+    .real-photo-card:nth-child(4n+2) { box-shadow: 6px 6px 0 var(--yellow); }
+    .real-photo-card:nth-child(4n+3) { box-shadow: 6px 6px 0 var(--red); }
+    .real-photo-card:nth-child(4n+4) { box-shadow: 6px 6px 0 var(--green); }
+    .real-photo-card:hover {
+      transform: translate(-3px, -4px) rotate(-0.8deg);
+    }
+    .real-photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 3px solid var(--ink);
+      background: var(--ink);
+    }
+    .real-photo-card span {
+      padding: 0.55rem 0.75rem;
+      font-family: var(--font-heading);
+      font-size: 0.76rem;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .real-photo-card em {
+      font-style: normal;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      background: var(--yellow);
+      border: 2px solid var(--ink);
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.25rem;
+    }
+
+    /* Floating Cutout Arcade Character Stickers (assets/personajes/) — ALWAYS visible & floating */
+    .web-sticker {
+      position: absolute;
+      pointer-events: none;
+      z-index: 12;
+      width: clamp(68px, 9.2vw, 144px);
+      height: auto;
+      filter: drop-shadow(0 12px 16px rgba(8, 26, 75, 0.35));
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .web-sticker {
+        animation: webStickerFloatA 3.6s ease-in-out infinite;
+      }
+      .web-sticker:nth-of-type(even) {
+        animation: webStickerFloatB 4.2s ease-in-out infinite;
+      }
+    }
+    @keyframes webStickerFloatA {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -16px; }
+    }
+    @keyframes webStickerFloatB {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 15px; }
+    }
+    @media (max-width: 720px) {
+      .web-sticker { width: clamp(54px, 14vw, 78px); opacity: 0.92; }
+    }
+
+    /* Crisp Brand Isotipo Emblem in Footer & Menu */
+    .isotipo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 3px solid var(--yellow);
+      box-shadow: 4px 4px 0 #040d29;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#parada">Ir al recorrido</a>
+
+  <!-- AMBIENT SPOTLIGHT & THREE.JS FLOATING PRIMARY WORLD -->
+  <div class="spotlight" aria-hidden="true">
+    <div class="spotlight_beam" id="spotlight-beam"></div>
+  </div>
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+
+  <!-- MINIMAL NAVBAR WITH THE HOUSE LOGO ICON -->
+  <header class="navbar">
+    <div class="navbar_blur" aria-hidden="true"></div>
+    <div class="navbar_inner">
+      <div class="navbar_left">
+        <button type="button" class="pill" id="menu-toggle" aria-expanded="false" aria-controls="site-menu">
+          <span class="pill_text" id="menu-btn-label">☰ Menú</span>
+        </button>
+        <button type="button" class="pill is-ghost is-sound" id="sound-toggle" aria-pressed="true" aria-label="Activar o apagar sonido">
+          <span aria-hidden="true" id="sound-icon">🔊</span>
+          <span class="pill_text" id="sound-label">Sonido</span>
+        </button>
+      </div>
+
+      <a href="#inicio" class="brand-mark" aria-label="Inicio">
+        <img src="assets/primaria/logo.webp" alt="Logo La Casa Fantástica" width="140" height="108">
+      </a>
+
+      <div class="navbar_right">
+        <button type="button" class="pill is-ghost is-cart" id="open-cart-btn">
+          <span aria-hidden="true">🛍️</span>
+          <span class="pill_text"><span class="pill_label">Carrito </span>(<span id="nav-cart-count">0</span>)</span>
+        </button>
+        <button type="button" class="pill is-yellow" id="open-booking-btn">
+          <span class="pill_dot" aria-hidden="true"></span>
+          <span class="pill_text">Reservar</span>
+          <span class="pill_dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN MENU -->
+    <nav id="site-menu" aria-label="Menú principal">
+      <div class="menu_links">
+        <a href="#inicio" class="menu_link is-active" data-preview="assets/primaria/don-chispa.webp" data-title="¡Santa Fe, preparate!" data-desc="Volvemos a festejar como en casa: un espacio cálido, privado y climatizado pensado para vos.">
+          <span>Inicio</span> <span class="menu_badge">Santa Fe</span>
+        </a>
+        <a href="#parada" class="menu_link" data-preview="assets/primaria/flor.webp" data-title="Diversión por Todos Lados" data-desc="Arcade, pool, metegol, tejos, pichines, pelotero, inflable saltarín, sala blanda y plaza privada.">
+          <span>Los Juegos</span>
+        </a>
+        <a href="#tobogan" class="menu_link" data-preview="assets/primaria/boca.webp" data-title="Merienda &amp; Escenario" data-desc="Salón climatizado para 30 chicos con escenario para torta, shows y karaoke + merienda incluida para 20.">
+          <span>Escenario &amp; Merienda</span> <span class="menu_badge">Incluido</span>
+        </a>
+        <a href="#galeria-viva" class="menu_link" data-preview="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" data-title="Festejar Como Antes" data-desc="Guirnaldas, risas y personas queridas reunidas: la misma emoción de siempre, con la comodidad de hoy.">
+          <span>Nuestra Esencia</span>
+        </a>
+        <a href="#pisos" class="menu_link" data-preview="assets/primaria/casa-abierta.webp" data-title="Una Casa Entera" data-desc="Recorré cada espacio: escenario y shows, juegos para todas las edades y sector inflable con comedor infantil.">
+          <span>Los Espacios</span>
+        </a>
+        <a href="#salas" class="menu_link" data-preview="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg" data-title="Todo Incluido" data-desc="Conocé qué incluye tu turno: juegos, escenario, karaoke, comedor infantil y privacidad total.">
+          <span>Qué Incluye</span>
+        </a>
+        <a href="#jugueteria" class="menu_link" data-preview="assets/primaria/gota.webp" data-title="Turnos &amp; Recuerdos" data-desc="Consultá por nuestros turnos y reservá tu fecha, o sumá un recuerdo de la juguetería.">
+          <span>Turnos &amp; Shop</span> <span class="menu_badge">Reservar</span>
+        </a>
+      </div>
+      <div class="menu_preview" aria-hidden="true">
+        <img id="menu-preview-img" src="assets/primaria/don-chispa.webp" alt="">
+        <div class="menu_preview-copy">
+          <h3 id="menu-preview-title">¡Santa Fe, preparate!</h3>
+          <p id="menu-preview-desc">Volvemos a festejar como en casa: un espacio cálido, privado y climatizado pensado para vos.</p>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         1. HERO: GRAND CURTAIN OPENING + DON CHISPA THE MAGICIAN AS STAR
+         ====================================================================== -->
+    <section class="section_hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero_stars" aria-hidden="true"></div>
+      <div class="hero_halo" aria-hidden="true"></div>
+
+      <!-- Red Velvet Curtains (animated open by GSAP on arrival + replayable) -->
+      <div class="hero_curtains" aria-hidden="true">
+        <div class="curtain-valance"></div>
+        <div class="curtain-wing is-left" id="curtain-left"></div>
+        <div class="curtain-wing is-right" id="curtain-right"></div>
+      </div>
+
+      <div class="hero_stage">
+        <div class="hero_copy">
+          <div class="kicker">🎉 ¡Santa Fe, preparate para festejar!</div>
+          <h1 class="display-title" id="hero-title">
+            Volvé a festejar<br>
+            <em>como en casa</em>
+          </h1>
+          <p class="hero_lead">
+            ¿Y si pudieras reunir todo lo que soñás para un cumpleaños en un solo lugar? Un espacio privado, cálido y climatizado con juegos para todas las edades, escenario y merienda incluida.
+          </p>
+          <div class="hero_actions">
+            <button type="button" class="pill is-yellow" id="hero-book-btn">
+              <span class="pill_dot" aria-hidden="true"></span>
+              <span class="pill_text">Consultar turnos y fecha</span>
+              <span class="pill_dot" aria-hidden="true"></span>
+            </button>
+            <a href="#parada" class="pill is-red">
+              <span class="pill_text">Ver todos los juegos ↓</span>
+            </a>
+            <button type="button" class="hero_replay" id="replay-curtain-btn">↻ Repetir apertura</button>
+          </div>
+        </div>
+
+        <!-- Magician Centerpiece with orbiting floating toys -->
+        <div class="magician_stage">
+          <button type="button" class="magician_btn" id="hero-magician" data-voice="chispa" aria-label="Saludar a Don Chispa y hacer magia con su varita">
+            <span class="wand_spark" aria-hidden="true"></span>
+            <img src="assets/primaria/don-chispa.webp" alt="Don Chispa, el mago anfitrión con sombrero de tejado rojo y varita estrella" width="660" height="800">
+          </button>
+
+          <button type="button" class="orbit-toy is-flor" data-voice="flor" aria-label="Mario Saltando">
+            <img data-sticker-img="mario-salto" src="assets/primaria/flor.webp" alt="Mario Saltando" width="240" height="308">
+          </button>
+          <button type="button" class="orbit-toy is-gota" data-voice="gota" aria-label="Estrella 3D">
+            <img data-sticker-img="estrella-3d" src="assets/primaria/gota.webp" alt="Estrella 3D" width="240" height="318">
+          </button>
+          <button type="button" class="orbit-toy is-control" data-open-room="1" aria-label="Bloque sorpresa de juegos">
+            <img data-sticker-img="bloque-3d" src="assets/primaria/control.webp" alt="Bloque Sorpresa" width="220" height="220">
+          </button>
+
+          <div class="magician_bubble" id="hero-bubble" aria-live="polite">
+            ✨ ¡Tu próximo cumpleaños empieza acá!
+          </div>
+        </div>
+      </div>
+      <!-- Floating Cutout Character Stickers (Hero) -->
+      <canvas class="web-sticker" data-sticker="estrella-3d" style="top:14%;right:2.2%;transform:rotate(10deg)" aria-hidden="true"></canvas>
+      <canvas class="web-sticker" data-sticker="nube" style="bottom:3%;right:2.2%;transform:rotate(-6deg)" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- Transparent Overlay Wave: overlaps bottom of Hero gradient -> solid Yellow (#FFD200) -->
+    <div class="wave-divider is-up" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#FFD200" d="M0,48 C260,100 520,6 780,52 C1040,98 1260,18 1440,54 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         2. LIVING TOY PARADE — DIVERSIÓN POR TODOS LADOS (Full Games Roster)
+         ====================================================================== -->
+    <section class="section_parade" id="parada" aria-labelledby="parade-title">
+      <canvas class="web-sticker" data-sticker="mario-salto" style="top:1.4rem;right:1.6%;width:clamp(80px,7.8vw,116px);transform:rotate(-8deg)" aria-hidden="true"></canvas>
+      <div class="parade_header">
+        <div>
+          <div class="kicker is-on-light">🎮 Juegos para Todas las Edades</div>
+          <h2 class="display-title" id="parade-title" style="margin-top:0.65rem">
+            ¡Diversión por <span>todos lados!</span>
+          </h2>
+        </div>
+        <div class="parade_controls">
+          <button type="button" class="pill" id="parade-pause-btn">⏸ Pausar desfile</button>
+        </div>
+      </div>
+
+      <div class="parade_pills" aria-label="Lista completa de juegos incluidos">
+        <span class="game-chip">Arcade</span>
+        <span class="game-chip">Pool</span>
+        <span class="game-chip">Metegol</span>
+        <span class="game-chip">Tejos</span>
+        <span class="game-chip">Pichines</span>
+        <span class="game-chip">Pelotero</span>
+        <span class="game-chip">Inflable saltarín</span>
+        <span class="game-chip">Sala blanda</span>
+        <span class="game-chip">Plaza privada</span>
+      </div>
+
+      <div class="parade_track-wrap" id="parade-wrap">
+        <div class="parade_belt" id="parade-belt">
+          <!-- Set 1: Personajes Arcade de assets/personajes/ caminando, saltando y flotando -->
+          <button type="button" class="parade_walker anim-hop" data-open-room="1">
+            <div class="walker_figure"><img data-sticker-img="mario-salto" src="assets/primaria/control.webp" alt="Mario Saltando · Arcade, pool y metegol"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Arcade · Pool · Tejos</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-walk" data-open-room="2">
+            <div class="walker_figure"><img data-sticker-img="honguito" src="assets/primaria/castillo.webp" alt="Honguito · Inflable saltarín y pelotero"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Inflable · Pelotero</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-float" data-open-room="0">
+            <div class="walker_figure"><img data-sticker-img="estrella-3d" src="assets/primaria/titere.webp" alt="Estrella · Escenario para torta, shows y karaoke"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Escenario · Karaoke</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-float" data-voice="flor">
+            <div class="walker_figure"><img data-sticker-img="rey-boo" src="assets/primaria/flor.webp" alt="Rey Boo · Sala blanda y plaza privada"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Sala Blanda · Plaza</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-wiggle" data-voice="gota">
+            <div class="walker_figure"><img data-sticker-img="bloque-3d" src="assets/primaria/gota.webp" alt="Bloque Sorpresa · Metegol y pichines"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Metegol · Pichines</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-walk" data-voice="chispa">
+            <div class="walker_figure"><img data-sticker-img="bob-omb" src="assets/primaria/don-chispa.webp" alt="Bob-omb · Merienda incluida para 20 chicos"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Merienda Incluida</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: solid Yellow (#FFD200) hangs down over top of Escenario gradient -->
+    <div class="wave-divider is-down" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#FFD200" d="M0,56 C300,8 580,96 900,38 C1140,-4 1320,64 1440,36 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         3. PINNED SCROLLYTELLING: ESCENARIO, MERIENDA & COMODIDADES
+         ====================================================================== -->
+    <section class="section_slide" id="tobogan" aria-labelledby="slide-title">
+      <canvas class="web-sticker" data-sticker="estrella-pop" style="top:5.5rem;right:2.5%;transform:rotate(10deg)" aria-hidden="true"></canvas>
+      <canvas class="web-sticker" data-sticker="bloque-plano" style="bottom:6rem;right:2.5%;transform:rotate(8deg)" aria-hidden="true"></canvas>
+      <div class="slide_sticky">
+        <div class="slide_beams" id="slide-beams" aria-hidden="true"></div>
+
+        <div class="slide_grid">
+          <div class="slide_copy" id="slide-copy">
+            <div class="kicker">🎤 Escenario · 🍔 Merienda Incluida</div>
+            <h2 class="display-title" id="slide-title">
+              ¡Tu fiesta también<br><em>tiene escenario!</em>
+            </h2>
+            <p>
+              Un salón privado y climatizado con escenario para la torta, shows y karaoke (capacidad para 30 chicos) y comedor infantil con panchos, saladitas y bebidas incluidas para 20 chicos.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
+              <button type="button" class="pill is-yellow" id="slide-book-btn">
+                <span class="pill_dot"></span>
+                <span class="pill_text">Consultar por turnos</span>
+                <span class="pill_dot"></span>
+              </button>
+              <button type="button" class="pill is-ghost" id="monster-roar-btn" data-voice="monstruo">♪ Tocar el inflable</button>
+            </div>
+          </div>
+
+          <div class="monster_stage">
+            <button type="button" class="monster_card" id="monster-card" data-voice="monstruo" aria-label="Tocar el inflable gigante para hacerlo rebotar">
+              <img src="assets/primaria/boca.webp" alt="Inflable saltarín verde con tobogán amarillo y rojo" width="893" height="900">
+            </button>
+            <img class="slide_float-item sf-1" src="assets/primaria/flor.webp" alt="" aria-hidden="true">
+            <img class="slide_float-item sf-2" src="assets/primaria/gota.webp" alt="" aria-hidden="true">
+            <img class="slide_float-item sf-3" src="assets/primaria/control.webp" alt="" aria-hidden="true">
+            <img class="slide_float-item sf-4" src="assets/primaria/titere.webp" alt="" aria-hidden="true">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: overlaps bottom of Escenario gradient -> solid Cream (#FFFDF5) -->
+    <div class="wave-divider is-up" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#FFFDF5" d="M0,40 C320,96 640,8 960,54 C1180,86 1340,28 1440,44 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         3B. MANIFESTO / BRAND STORY — "¿TE ACORDÁS DE LOS CUMPLEAÑOS DE ANTES?"
+         ====================================================================== -->
+    <section class="section_story" id="esencia" aria-labelledby="story-title">
+      <canvas class="web-sticker" data-sticker="mario-saludo" style="top:2.2rem;right:2.2%;transform:rotate(6deg)" aria-hidden="true"></canvas>
+      <div class="story_wrap">
+        <div class="story_copy">
+          <div class="kicker is-on-light">✨ Qué Nos Hace Especiales</div>
+          <h2 class="display-title" id="story-title" style="color:var(--ink)">
+            ¿Te acordás de los<br><span>cumpleaños de antes?</span>
+          </h2>
+          <p class="story_lead">
+            De las guirnaldas decorando el living, los globos en las puertas, las mesas preparadas con ilusión, la torta esperando su momento y esa casa llena de familiares y amigos.
+          </p>
+          <p class="story_body">
+            De las risas, los chicos corriendo de un lado al otro y las personas que más queríamos reunidas para celebrar algo tan sencillo y tan importante: estar juntos. Creamos un salón especial, cálido, privado y climatizado donde los chicos se divierten a lo grande y los grandes disfrutan sin preocupaciones.
+          </p>
+          <blockquote class="story_quote">
+            La misma emoción de siempre. La comodidad de hoy.
+          </blockquote>
+        </div>
+
+        <div class="story_cards">
+          <article class="perk-card">
+            <div class="perk-icon" aria-hidden="true">🎤</div>
+            <div>
+              <h3>Escenario para 30 chicos</h3>
+              <p>Salón completamente equipado y climatizado, con escenario propio para el momento de la torta, shows y karaoke.</p>
+            </div>
+          </article>
+
+          <article class="perk-card is-blue">
+            <div class="perk-icon" aria-hidden="true">🍔</div>
+            <div>
+              <h3>Merienda por nuestra cuenta</h3>
+              <p>Comedor infantil especialmente preparado, con panchos, saladitas y bebidas incluidas para 20 chicos.</p>
+            </div>
+          </article>
+
+          <article class="perk-card is-red">
+            <div class="perk-icon" aria-hidden="true">🏡</div>
+            <div>
+              <h3>Privado, cálido y sin apuros</h3>
+              <p>Una propuesta pensada para que cada cumpleaños quede guardado para siempre en el corazón de tu familia.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PAASPOP 3-COLUMN ALTERNATING WALL (Seamless Cream -> Blue Morph)
+         ====================================================================== -->
+    <section class="section_wall" id="galeria-viva" aria-labelledby="wall-title">
+      <div class="wall_sticky">
+        <div class="wall_bg-morph" id="wall-bg-morph" aria-hidden="true"></div>
+
+        <div class="wall_intro" id="wall-intro">
+          <div class="kicker is-on-light">❤️ Recuerdos Para Siempre</div>
+          <h2 class="display-title" id="wall-title" style="color:var(--ink)">
+            Un lugar entero<br><span style="color:var(--blue)">para celebrar</span>
+          </h2>
+          <p style="margin:0;max-width:44ch;font-size:1.1rem;font-weight:650;color:rgba(12,23,56,0.78)">
+            Donde la tradición de festejar con tus seres queridos se encuentra con todos los espacios y juegos que hoy necesitás.
+          </p>
+        </div>
+
+        <div class="wall_columns" id="wall-columns">
+          <!-- Column 1 (moves down) -->
+          <div class="wall_col" data-dir="1">
+            <article class="show-card" data-open-room="0">
+              <div class="show-card_media" style="--card-tint:#ffe0df">
+                <span class="show-card_pill">Shows &amp; Torta</span>
+                <img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt="Escenario para torta, shows y karaoke" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Escenario &amp; Karaoke <span class="plus">+</span></h3>
+            </article>
+
+            <article class="show-card" data-open-photo="0">
+              <div class="show-card_media" style="--card-tint:#fff4c2">
+                <span class="show-card_pill">Sala Blanda</span>
+                <img src="assets/primaria/casa-1.jpg" alt="Sala blanda con casita, abejas y frutillas" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Sala Blanda <span class="plus">+</span></h3>
+            </article>
+
+            <article class="show-card" data-voice="flor">
+              <div class="show-card_media" style="--card-tint:#ffe6e8">
+                <span class="show-card_pill">Climatizado</span>
+                <img class="is-toy" src="assets/primaria/flor.webp" alt="Espacio cálido y privado" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Espacio Privado <span class="plus">♪</span></h3>
+            </article>
+          </div>
+
+          <!-- Column 2 (moves up) -->
+          <div class="wall_col" data-dir="-1">
+            <article class="show-card" data-open-room="1">
+              <div class="show-card_media" style="--card-tint:#d9ecff">
+                <span class="show-card_pill">Todas las Edades</span>
+                <img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.39%20PM%20(1).jpeg" alt="Arcade, pool, metegol y tejos" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Arcade, Pool &amp; Metegol <span class="plus">+</span></h3>
+            </article>
+
+            <article class="show-card" data-open-photo="1">
+              <div class="show-card_media" style="--card-tint:#ffe3ec">
+                <span class="show-card_pill">Plaza Privada</span>
+                <img src="assets/primaria/casa-2.jpg" alt="Plaza privada y rincón de trepa" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Plaza &amp; Trepa <span class="plus">+</span></h3>
+            </article>
+
+            <article class="show-card" data-voice="gota">
+              <div class="show-card_media" style="--card-tint:#fff7cc">
+                <span class="show-card_pill">Para 20 Chicos</span>
+                <img class="is-toy" src="assets/primaria/gota.webp" alt="Comedor infantil con merienda incluida" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Merienda Incluida <span class="plus">♪</span></h3>
+            </article>
+          </div>
+
+          <!-- Column 3 (moves down) -->
+          <div class="wall_col" data-dir="1">
+            <article class="show-card" data-open-room="2">
+              <div class="show-card_media" style="--card-tint:#d7f7e6">
+                <span class="show-card_pill">Pura Energía</span>
+                <img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg" alt="Pelotero e inflable saltarín" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Pelotero &amp; Inflable <span class="plus">+</span></h3>
+            </article>
+
+            <article class="show-card" data-open-photo="2">
+              <div class="show-card_media" style="--card-tint:#eadbff">
+                <span class="show-card_pill">Detalles</span>
+                <img src="assets/primaria/casa-3.jpg" alt="Vitrina mágica iluminada" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Vitrina Mágica <span class="plus">+</span></h3>
+            </article>
+
+            <article class="show-card" data-voice="titere">
+              <div class="show-card_media" style="--card-tint:#ffe4e1">
+                <span class="show-card_pill">Capacidad 30</span>
+                <img class="is-toy" src="assets/primaria/titere.webp" alt="Shows y animación" loading="lazy">
+              </div>
+              <h3 class="show-card_title">Shows &amp; Risas <span class="plus">♪</span></h3>
+            </article>
+          </div>
+        </div>
+
+        <div class="wall_outro" id="wall-outro">
+          <div class="kicker">Recorrido Interactivo</div>
+          <h2 class="display-title">
+            Conocé cada espacio<br><span style="color:var(--yellow)">por dentro</span>
+          </h2>
+          <div>
+            <a href="#pisos" class="pill is-yellow">
+              <span class="pill_dot"></span>
+              <span class="pill_text">Recorrer los ambientes ↓</span>
+              <span class="pill_dot"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: overlaps bottom of Galería Viva gradient -> solid Sky Blue (#00AEEF) -->
+    <div class="wave-divider is-up" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#00AEEF" d="M0,52 C300,6 620,96 960,42 C1180,8 1340,62 1440,40 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         4B. GALERÍA REAL DEL SALÓN (FOTOS REALES DE assets/fotos/)
+         ====================================================================== -->
+    <section class="section_real-gallery" id="fotos-reales" aria-labelledby="real-gallery-title">
+      <canvas class="web-sticker" data-sticker="bloque-3d" style="top:3.8rem;right:12.5%;transform:rotate(8deg)" aria-hidden="true"></canvas>
+      <canvas class="web-sticker" data-sticker="rey-boo" style="top:4.8rem;right:2.5%;transform:rotate(-9deg)" aria-hidden="true"></canvas>
+
+      <div class="real-gallery_inner">
+        <div class="real-gallery_head">
+          <div>
+            <div class="kicker is-on-light">📸 Fotos Reales · Santa Fe</div>
+            <h2 class="display-title" id="real-gallery-title">
+              Conocé el salón<br>por dentro
+            </h2>
+          </div>
+          <p>Cada rincón listo para jugar, festejar y sacar las mejores fotos del cumple. Tocá cualquier foto para ampliarla.</p>
+        </div>
+
+        <div class="real-gallery_grid" id="real-gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: solid Sky Blue (#00AEEF) hangs down over top of Dollhouse radial gradient! -->
+    <div class="wave-divider is-down" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#00AEEF" d="M0,44 C340,98 680,4 1020,54 C1220,84 1360,30 1440,48 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         5. INTERACTIVE DOLLHOUSE — EXPLORÁ LOS AMBIENTES
+         ====================================================================== -->
+    <section class="section_dollhouse" id="pisos" aria-labelledby="pisos-title">
+      <canvas class="web-sticker" data-sticker="bob-omb" style="top:6.5rem;left:2.2%;transform:rotate(-10deg)" aria-hidden="true"></canvas>
+      <canvas class="web-sticker" data-sticker="mario-hongo" style="top:6.5rem;right:2.2%;transform:rotate(7deg)" aria-hidden="true"></canvas>
+      <div class="dollhouse_wrap">
+        <div class="dollhouse_header">
+          <div class="kicker">Un Salón Especial · Pensado Para Vos</div>
+          <h2 class="display-title" id="pisos-title">
+            Explorá los espacios<span>.</span>
+          </h2>
+
+          <div class="floor-tabs" role="group" aria-label="Elegir espacio">
+            <button type="button" class="floor-tab" data-select-floor="0" aria-pressed="true">🎤 Escenario &amp; Karaoke</button>
+            <button type="button" class="floor-tab" data-select-floor="1" aria-pressed="false">🎮 Arcade, Pool &amp; Metegol</button>
+            <button type="button" class="floor-tab" data-select-floor="2" aria-pressed="false">🎈 Pelotero, Inflable &amp; Plaza</button>
+          </div>
+        </div>
+
+        <div class="dollhouse_grid">
+          <div class="house_box">
+            <img class="cutout" src="assets/primaria/casa-abierta.webp" alt="Corte abierto con escenario, juegos arcade y zona de pelotero e inflable">
+
+            <button type="button" class="house_resident r-titere" data-voice="titere" aria-label="Saludar al títere del escenario">
+              <img src="assets/primaria/titere.webp" alt="">
+            </button>
+            <button type="button" class="house_resident r-flor" data-voice="flor" aria-label="Saludar a Flor en el sector de juegos">
+              <img src="assets/primaria/flor.webp" alt="">
+            </button>
+            <button type="button" class="house_resident r-gota" data-voice="gota" aria-label="Saludar a Gota en el pelotero">
+              <img src="assets/primaria/gota.webp" alt="">
+            </button>
+
+            <button type="button" class="house_hotspot hs-teatro is-active" data-select-floor="0">🎤 Escenario</button>
+            <button type="button" class="house_hotspot hs-juegos" data-select-floor="1">🎮 Juegos</button>
+            <button type="button" class="house_hotspot hs-saltos" data-select-floor="2">🎈 Pelotero</button>
+          </div>
+
+          <div class="guide_panel">
+            <div class="guide_top">
+              <button type="button" class="guide_avatar" data-voice="chispa" aria-label="Escuchar a Don Chispa">
+                <img src="assets/primaria/don-chispa.webp" alt="Don Chispa">
+              </button>
+              <p class="guide_speech" id="chispa-speech" aria-live="polite">
+                ¡Bienvenido a Santa Fe! Tocá cada sector para descubrir todo lo que incluye tu cumpleaños.
+              </p>
+            </div>
+
+            <div class="guide_preview">
+              <img id="floor-preview-img" src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt="Vista del espacio elegido">
+            </div>
+
+            <div class="guide_meta">
+              <h3 id="floor-preview-title">Escenario, Shows &amp; Karaoke</h3>
+              <p id="floor-preview-desc">Salón climatizado y equipado con escenario para el gran momento de la torta, shows en vivo y karaoke, con capacidad para 30 chicos.</p>
+            </div>
+
+            <div>
+              <button type="button" class="pill is-yellow" id="floor-open-modal-btn" style="width:100%">
+                <span class="pill_dot"></span>
+                <span class="pill_text">Ver qué incluye este sector</span>
+                <span class="pill_dot"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: overlaps bottom of Dollhouse gradient -> solid Cream (#FFFDF5) -->
+    <div class="wave-divider is-up" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#FFFDF5" d="M0,45 C360,96 720,0 1080,55 C1260,82 1380,35 1440,48 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         6. PAASPOP S-CURVE NOTCHED TICKETS CAROUSEL — QUÉ INCLUYE TU CUMPLE
+         ====================================================================== -->
+    <section class="section_tickets-carousel" id="salas" aria-labelledby="salas-title">
+      <canvas class="web-sticker" data-sticker="mario-estrella" style="top:2.8rem;right:2.5%;transform:rotate(8deg)" aria-hidden="true"></canvas>
+      <div class="areas_header">
+        <div class="kicker is-on-light">Todo en Un Solo Lugar</div>
+        <h2 class="display-title" id="salas-title" style="color:var(--ink)">
+          Tu cumpleaños incluye
+        </h2>
+        <p>Deslizá los tickets para ver cada detalle pensado para que los chicos jueguen y los grandes disfruten tranquilos.</p>
+      </div>
+
+      <div class="areas_viewport" id="areas-viewport" tabindex="0" role="region" aria-label="Carrusel de comodidades incluidas">
+        <div class="areas_track" id="areas-track">
+          <article class="area-ticket" data-tone="red">
+            <div class="area-ticket_surface" aria-hidden="true"></div>
+            <div class="area-ticket_inner">
+              <div class="area-ticket_stub">
+                <span class="area-ticket_code">01</span>
+                <div class="area-ticket_barcode" aria-hidden="true"></div>
+              </div>
+              <div class="area-ticket_info">
+                <div>
+                  <h3>Escenario &amp; Karaoke</h3>
+                  <p>Salón climatizado, completamente equipado, con escenario para la torta, shows y karaoke, con capacidad para 30 chicos.</p>
+                </div>
+                <div class="area-ticket_tags">
+                  <span class="area-ticket_tag">30 Chicos</span>
+                  <span class="area-ticket_tag">Shows</span>
+                  <span class="area-ticket_tag">Karaoke</span>
+                </div>
+                <div>
+                  <button type="button" class="pill is-yellow" data-open-room="0">Ver detalle</button>
+                </div>
+              </div>
+              <div class="area-ticket_media"><img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt="Escenario para torta y shows"></div>
+            </div>
+          </article>
+
+          <article class="area-ticket" data-tone="blue">
+            <div class="area-ticket_surface" aria-hidden="true"></div>
+            <div class="area-ticket_inner">
+              <div class="area-ticket_stub">
+                <span class="area-ticket_code">02</span>
+                <div class="area-ticket_barcode" aria-hidden="true"></div>
+              </div>
+              <div class="area-ticket_info">
+                <div>
+                  <h3>Juegos Para Todos</h3>
+                  <p>Arcade, pool, metegol, tejos y pichines para que chicos y grandes compartan partidas inolvidables.</p>
+                </div>
+                <div class="area-ticket_tags">
+                  <span class="area-ticket_tag">Arcade</span>
+                  <span class="area-ticket_tag">Pool &amp; Metegol</span>
+                  <span class="area-ticket_tag">Tejos &amp; Pichines</span>
+                </div>
+                <div>
+                  <button type="button" class="pill is-yellow" data-open-room="1">Ver detalle</button>
+                </div>
+              </div>
+              <div class="area-ticket_media"><img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.39%20PM%20(1).jpeg" alt="Zona arcade y juegos"></div>
+            </div>
+          </article>
+
+          <article class="area-ticket" data-tone="green">
+            <div class="area-ticket_surface" aria-hidden="true"></div>
+            <div class="area-ticket_inner">
+              <div class="area-ticket_stub">
+                <span class="area-ticket_code">03</span>
+                <div class="area-ticket_barcode" aria-hidden="true"></div>
+              </div>
+              <div class="area-ticket_info">
+                <div>
+                  <h3>Pelotero, Inflable &amp; Plaza</h3>
+                  <p>Pelotero multicolor, inflable saltarín, sala blanda segura para los más peques y plaza privada.</p>
+                </div>
+                <div class="area-ticket_tags">
+                  <span class="area-ticket_tag">Pelotero</span>
+                  <span class="area-ticket_tag">Inflable</span>
+                  <span class="area-ticket_tag">Sala Blanda</span>
+                </div>
+                <div>
+                  <button type="button" class="pill is-yellow" data-open-room="2">Ver detalle</button>
+                </div>
+              </div>
+              <div class="area-ticket_media"><img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg" alt="Pelotero e inflable saltarín"></div>
+            </div>
+          </article>
+
+          <article class="area-ticket" data-tone="navy">
+            <div class="area-ticket_surface" aria-hidden="true"></div>
+            <div class="area-ticket_inner">
+              <div class="area-ticket_stub">
+                <span class="area-ticket_code">04</span>
+                <div class="area-ticket_barcode" aria-hidden="true"></div>
+              </div>
+              <div class="area-ticket_info">
+                <div>
+                  <h3>Merienda Incluida</h3>
+                  <p>¡La merienda va por nuestra cuenta! Comedor infantil especialmente preparado con panchos, saladitas y bebidas para 20 chicos.</p>
+                </div>
+                <div class="area-ticket_tags">
+                  <span class="area-ticket_tag">20 Chicos</span>
+                  <span class="area-ticket_tag">Panchos &amp; Saladitas</span>
+                  <span class="area-ticket_tag">Bebidas</span>
+                </div>
+                <div>
+                  <button type="button" class="pill is-yellow" data-open-photo="0">Ver salón</button>
+                </div>
+              </div>
+              <div class="area-ticket_media"><img src="assets/primaria/casa-1.jpg" alt="Comedor y sala blanda infantil"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="areas_controls">
+        <button type="button" class="areas_arrow" id="areas-prev" aria-label="Ticket anterior">←</button>
+        <div class="areas_counter" aria-live="polite"><span id="areas-current">1</span> / <span id="areas-total">4</span></div>
+        <button type="button" class="areas_arrow" id="areas-next" aria-label="Siguiente ticket">→</button>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: solid Cream (#FFFDF5) hangs down over top of Shop red/gold gradient -->
+    <div class="wave-divider is-down" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#FFFDF5" d="M0,56 C280,8 580,96 920,42 C1160,4 1340,66 1440,38 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ======================================================================
+         7. LA JUGUETERÍA & RESERVA DE TURNOS
+         ====================================================================== -->
+    <section class="section_shop" id="jugueteria" aria-labelledby="shop-title">
+      <canvas class="web-sticker" data-sticker="honguito" style="top:6.5rem;left:2%;transform:rotate(-8deg)" aria-hidden="true"></canvas>
+      <canvas class="web-sticker" data-sticker="estrella-3d" style="top:6.5rem;right:2.2%;transform:rotate(8deg)" aria-hidden="true"></canvas>
+      <div class="shop_container">
+        <div class="shop_header">
+          <div class="kicker">📩 Tu Próximo Cumpleaños Empieza Acá</div>
+          <h2 class="display-title" id="shop-title">
+            Reservá tu fecha<span>.</span>
+          </h2>
+          <p style="margin:0;color:rgba(255,255,255,0.92);max-width:48ch">
+            Consultá por nuestros turnos disponibles en Santa Fe o sumá un recuerdo de nuestra juguetería demo.
+          </p>
+        </div>
+
+        <div class="shop_grid">
+          <article class="toy-card" data-tilt style="background:linear-gradient(165deg,#fff8d6,#ffe37a)">
+            <div>
+              <div class="toy-card_media">
+                <span class="toy-card_badge" style="background:var(--red)">Santa Fe</span>
+                <img class="is-cover" src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.45%20PM.jpeg" alt="Salón privado y climatizado para cumpleaños" loading="lazy">
+              </div>
+              <h3>Turno Completo</h3>
+              <p>Salón privado climatizado para 30 chicos, juegos completos, escenario y merienda incluida para 20.</p>
+              <div class="toy-card_price" style="color:var(--blue)">Consultar Turno</div>
+            </div>
+            <button type="button" class="pill is-blue" id="shop-booking-btn">Reservar por WhatsApp</button>
+          </article>
+
+          <article class="toy-card" data-tilt>
+            <div>
+              <div class="toy-card_media">
+                <span class="toy-card_badge">Juguetería</span>
+                <img src="assets/primaria/flor.webp" alt="Flor inflable roja" loading="lazy">
+              </div>
+              <h3>Flor Inflable</h3>
+              <p>Recuerdo oficial, brillosa y lista para decorar la pieza o regalar.</p>
+              <div class="toy-card_price">$ 18.000</div>
+            </div>
+            <button type="button" class="pill is-yellow" data-add-toy="0">Agregar al carrito</button>
+          </article>
+
+          <article class="toy-card" data-tilt>
+            <div>
+              <div class="toy-card_media">
+                <span class="toy-card_badge">Juguetería</span>
+                <img src="assets/primaria/gota.webp" alt="Gota saltarina amarilla con gorra azul" loading="lazy">
+              </div>
+              <h3>Gota Saltarina</h3>
+              <p>Con gorra azul y energía infinita para llevar la diversión a tu hogar.</p>
+              <div class="toy-card_price">$ 16.500</div>
+            </div>
+            <button type="button" class="pill is-yellow" data-add-toy="1">Agregar al carrito</button>
+          </article>
+
+          <article class="toy-card" data-tilt>
+            <div>
+              <div class="toy-card_media">
+                <span class="toy-card_badge">Juguetería</span>
+                <img src="assets/primaria/titere.webp" alt="Títere de mano rojo con moño azul" loading="lazy">
+              </div>
+              <h3>Títere de Mano</h3>
+              <p>Para inventar voces, armar shows y seguir festejando todos los días.</p>
+              <div class="toy-card_price">$ 12.500</div>
+            </div>
+            <button type="button" class="pill is-yellow" data-add-toy="2">Agregar al carrito</button>
+          </article>
+        </div>
+
+        <p id="shop-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Transparent Overlay Wave: overlaps bottom of Shop crimson gradient -> solid Footer Navy (#081A4B) -->
+    <div class="wave-divider is-up" aria-hidden="true">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path fill="#081A4B" d="M0,42 C320,94 640,12 980,56 C1200,84 1340,28 1440,46 L1440,108 L0,108 Z"></path>
+      </svg>
+    </div>
+  </main>
+
+  <!-- CLEAN MINIMAL FOOTER WITH BRAND ISOTIPO -->
+  <footer class="footer">
+    <div class="footer_inner">
+      <div class="footer_brand">
+        <span class="isotipo-badge" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="42" height="42">
+            <path d="M50 14 L66 28 L66 20 Q66 17 69 17 L76 17 Q79 17 79 20 L79 39 L89 48 Q94 53 89 60 Q85 65 80 63 L80 76 Q80 83 72 83 L28 83 Q20 83 20 76 L20 63 Q15 65 11 60 Q6 53 11 48 Z" fill="none" stroke="#FF1E1E" stroke-width="6.5" stroke-linejoin="round"/>
+            <path d="M50 14 L66 28 L66 20 Q66 17 69 17 L76 17 Q79 17 79 20 L79 39 L89 48" fill="none" stroke="#081A4B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M50 14 L11 48" fill="none" stroke="#081A4B" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M50 24 L75 47 Q77 49 74 52 L72 53 L72 72 Q72 76 67 76 L33 76 Q28 76 28 72 L28 53 L26 52 Q23 49 25 47 Z" fill="#081A4B"/>
+            <rect x="37" y="46" width="11.5" height="11.5" rx="2.5" fill="#00AEEF"/>
+            <rect x="51.5" y="46" width="11.5" height="11.5" rx="2.5" fill="#FFD200"/>
+            <rect x="37" y="60.5" width="11.5" height="11.5" rx="2.5" fill="#FF1E1E"/>
+            <rect x="51.5" y="60.5" width="11.5" height="11.5" rx="2.5" fill="#00C853"/>
+          </svg>
+        </span>
+        <img src="assets/primaria/logo.webp" alt="Logo La Casa Fantástica" width="84" height="64">
+        <p><strong>Santa Fe · Volvé a festejar como en casa.</strong><br>La misma emoción de siempre. La comodidad de hoy.</p>
+      </div>
+      <div class="footer_links">
+        <a href="#parada">Juegos</a>
+        <a href="#fotos-reales">Fotos</a>
+        <a href="#esencia">Nuestra Esencia</a>
+        <a href="#pisos">Espacios</a>
+        <a href="#jugueteria">Turnos</a>
+        <a href="generadorinstagram.html" style="color:var(--blue)">Studio IG ↗</a>
+        <a href="#inicio" style="color:var(--yellow)">Subir ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL 1: ROOM / PHOTO INSPECTOR -->
+  <dialog id="detail-dialog" closedby="any" aria-labelledby="detail-title">
+    <button type="button" class="dialog_close" data-close-dialog aria-label="Cerrar">×</button>
+    <div class="dialog_media"><img id="detail-img" src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt=""></div>
+    <div class="dialog_inner">
+      <div class="kicker is-on-light" id="detail-tag" style="margin-bottom:0.65rem">2.º Piso</div>
+      <h1 class="dialog_title" id="detail-title">El Teatrito</h1>
+      <p id="detail-story" style="margin:0 0 1.25rem;font-size:1.05rem;line-height:1.45"></p>
+      <button type="button" class="pill is-yellow" id="detail-next-btn">Explorar siguiente sala →</button>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL 2: SHOPPING CART -->
+  <dialog id="cart-dialog" closedby="any" aria-labelledby="cart-title">
+    <div class="dialog_inner">
+      <button type="button" class="dialog_close" data-close-dialog aria-label="Cerrar carrito">×</button>
+      <h1 class="dialog_title" id="cart-title">Tu Carrito</h1>
+      <div id="cart-lines"></div>
+      <p id="cart-total" style="font-family:var(--font-heading);font-size:1.4rem;margin:1rem 0"></p>
+      <button type="button" class="pill is-yellow" id="cart-checkout-btn" style="width:100%">Finalizar pedido demo</button>
+      <p id="cart-feedback" role="status" style="margin:0.85rem 0 0;font-weight:850;color:var(--blue)"></p>
+    </div>
+  </dialog>
+
+  <!-- NATIVE MODAL 3: DATE BOOKING -->
+  <dialog id="booking-dialog" closedby="any" aria-labelledby="booking-title">
+    <div class="dialog_inner">
+      <button type="button" class="dialog_close" data-close-dialog aria-label="Cerrar reserva">×</button>
+      <h1 class="dialog_title" id="booking-title">Consultá Tu Turno</h1>
+      <p style="margin:0;color:rgba(12,23,56,0.8)">¡No busques más! Tu próximo cumpleaños en Santa Fe empieza acá. Elegí tu fecha y preparamos tu mensaje para WhatsApp.</p>
+      <form class="booking-form" id="booking-form">
+        <label>Tu nombre <input type="text" name="nombre" required maxlength="70" autocomplete="given-name" placeholder="Ej. Sofía"></label>
+        <label>Fecha del festejo <input type="date" name="fecha" required></label>
+        <label>Cantidad de chicos (hasta 30) <input type="number" name="cantidad" min="1" max="999" required placeholder="Ej. 20"></label>
+        <button type="submit" class="pill is-yellow">Preparar consulta</button>
+      </form>
+      <div id="booking-result" hidden style="margin-top:1.15rem;padding:1rem;border-radius:1rem;background:rgba(12,23,56,0.08)">
+        <p id="booking-msg" style="margin:0 0 0.8rem;font-weight:750"></p>
+        <a id="booking-wa-link" href="#" target="_blank" rel="noopener" class="pill" style="background:#25d366;color:#000;width:100%">Enviar por WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      /* ======================================================================
+         1. WEB AUDIO SYNTHESIZER (Playful character melodies)
+         ====================================================================== */
+      const voices = {
+        chispa: { notes: [392, 494, 587, 784], wave: "triangle", line: "¡Santa Fe, preparate! Volvemos a festejar como en casa, con toda la comodidad de hoy." },
+        flor: { notes: [523, 698, 659, 784], wave: "sine", line: "¡Arcade, pool, metegol, tejos y pichines para jugar sin parar!" },
+        gota: { notes: [349, 523, 698, 880], wave: "triangle", line: "¡Pelotero, inflable saltarín, sala blanda y plaza privada para saltar a lo grande!" },
+        titere: { notes: [659, 523, 784, 659], wave: "sine", line: "¡Tu fiesta tiene escenario propio para la torta, shows y karaoke hasta 30 chicos!" },
+        monstruo: { notes: [220, 261, 330, 392], wave: "triangle", line: "¡Y la merienda va por nuestra cuenta: panchos, saladitas y bebidas para 20 chicos!" }
+      };
+      let audioCtx;
+      let soundOn = true;
+
+      const soundToggle = document.getElementById("sound-toggle");
+      const soundIcon = document.getElementById("sound-icon");
+      const chispaSpeech = document.getElementById("chispa-speech");
+      const heroBubble = document.getElementById("hero-bubble");
+
+      soundToggle.addEventListener("click", () => {
+        soundOn = !soundOn;
+        soundToggle.setAttribute("aria-pressed", String(soundOn));
+        soundIcon.textContent = soundOn ? "🔊" : "🔇";
+      });
+
+      async function playVoice(key) {
+        const v = voices[key];
+        if (!v) return;
+        if (chispaSpeech) chispaSpeech.textContent = v.line;
+        if (heroBubble && (key === "chispa" || key === "flor" || key === "gota")) {
+          heroBubble.textContent = "✨ " + v.line;
+        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!soundOn || !AudioCtx) return;
+        try {
+          audioCtx ??= new AudioCtx();
+          if (audioCtx.state !== "running") await audioCtx.resume();
+          const out = audioCtx.createGain();
+          out.connect(audioCtx.destination);
+          v.notes.forEach((hz, i) => {
+            const t0 = audioCtx.currentTime + 0.01 + i * 0.095;
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = v.wave;
+            osc.frequency.setValueAtTime(hz * 0.92, t0);
+            osc.frequency.exponentialRampToValueAtTime(hz, t0 + 0.035);
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.015);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.2);
+            osc.connect(g).connect(out);
+            osc.start(t0);
+            osc.stop(t0 + 0.22);
+          });
+        } catch {}
+      }
+
+      document.querySelectorAll("[data-voice]").forEach(el => {
+        el.addEventListener("click", () => {
+          const key = el.dataset.voice;
+          playVoice(key);
+          if (key === "chispa" && window.triggerMagicBurst) window.triggerMagicBurst();
+          if (window.gsap && !reducedMotion.matches) {
+            gsap.fromTo(el, { scale: 0.9, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.55, ease: "elastic.out(1, 0.38)", overwrite: true });
+          }
+        });
+      });
+
+      /* ======================================================================
+         2. POINTER SPOTLIGHT, MAGNETIC PILLS & 3D CARD TILT
+         ====================================================================== */
+      const beam = document.getElementById("spotlight-beam");
+      let pointerX = 0;
+      let pointerY = 0;
+
+      window.addEventListener("pointermove", e => {
+        pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+        pointerY = (e.clientY / window.innerHeight) * 2 - 1;
+        if (beam && !reducedMotion.matches) {
+          beam.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        }
+      }, { passive: true });
+
+      document.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("pointermove", e => {
+          if (reducedMotion.matches) return;
+          const r = btn.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+          const dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+          btn.style.setProperty("--px", `${(dx * 5).toFixed(2)}px`);
+          btn.style.setProperty("--py", `${(dy * 4).toFixed(2)}px`);
+          btn.style.setProperty("--tx", `${(dx * 2.5).toFixed(2)}px`);
+          btn.style.setProperty("--ty", `${(dy * 2).toFixed(2)}px`);
+        });
+        btn.addEventListener("pointerleave", () => {
+          btn.style.setProperty("--px", "0px");
+          btn.style.setProperty("--py", "0px");
+          btn.style.setProperty("--tx", "0px");
+          btn.style.setProperty("--ty", "0px");
+        });
+      });
+
+      document.querySelectorAll(".show-card, .toy-card").forEach(card => {
+        card.addEventListener("pointermove", e => {
+          if (reducedMotion.matches) return;
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * 2 - 1;
+          const y = ((e.clientY - r.top) / r.height) * 2 - 1;
+          card.style.setProperty("--cx", x.toFixed(3));
+          card.style.setProperty("--cy", y.toFixed(3));
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.setProperty("--cx", "0");
+          card.style.setProperty("--cy", "0");
+        });
+      });
+
+      /* ======================================================================
+         3. FULLSCREEN MENU DRAWER
+         ====================================================================== */
+      const menuToggle = document.getElementById("menu-toggle");
+      const menuBtnLabel = document.getElementById("menu-btn-label");
+      const siteMenu = document.getElementById("site-menu");
+      const mImg = document.getElementById("menu-preview-img");
+      const mTitle = document.getElementById("menu-preview-title");
+      const mDesc = document.getElementById("menu-preview-desc");
+
+      function setMenu(open) {
+        siteMenu.classList.toggle("is-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuBtnLabel.textContent = open ? "✕ Cerrar" : "☰ Menú";
+      }
+      menuToggle.addEventListener("click", () => setMenu(!siteMenu.classList.contains("is-open")));
+      siteMenu.querySelectorAll(".menu_link").forEach(link => {
+        link.addEventListener("pointerenter", () => {
+          siteMenu.querySelectorAll(".menu_link").forEach(l => l.classList.remove("is-active"));
+          link.classList.add("is-active");
+          if (link.dataset.preview) mImg.src = link.dataset.preview;
+          if (link.dataset.title) mTitle.textContent = link.dataset.title;
+          if (link.dataset.desc) mDesc.textContent = link.dataset.desc;
+        });
+        link.addEventListener("click", () => setMenu(false));
+      });
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape" && siteMenu.classList.contains("is-open")) setMenu(false);
+      });
+
+      /* ======================================================================
+         4. THREE.JS FLOATING PRIMARY-COLOR PLAYFUL OBJECTS (Stars, Cubes, Rings, Balls)
+         ====================================================================== */
+      function initThreeWorld() {
+        const canvas = document.getElementById("webgl-stage");
+        if (!window.THREE || !canvas) return;
+
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        } catch {
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 20);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+        const sunLight = new THREE.DirectionalLight(0xfff6d6, 1.35);
+        sunLight.position.set(8, 12, 14);
+        scene.add(sunLight);
+
+        const bounceLight = new THREE.PointLight(0x2db6ff, 1.4, 50);
+        bounceLight.position.set(-10, -8, 10);
+        scene.add(bounceLight);
+
+        // Logo La Casa exact glossy materials (Yellow, Red, Sky Blue, Green, Deep Navy)
+        const mats = [
+          new THREE.MeshStandardMaterial({ color: 0xFFD200, roughness: 0.22, metalness: 0.25 }),
+          new THREE.MeshStandardMaterial({ color: 0xFF1E1E, roughness: 0.25, metalness: 0.15 }),
+          new THREE.MeshStandardMaterial({ color: 0x00AEEF, roughness: 0.2, metalness: 0.2 }),
+          new THREE.MeshStandardMaterial({ color: 0x00C853, roughness: 0.25, metalness: 0.15 }),
+          new THREE.MeshStandardMaterial({ color: 0x00AEEF, roughness: 0.2, metalness: 0.15 })
+        ];
+
+        // Custom 5-point Star Extruded Geometry for magician magic feel
+        const starShape = new THREE.Shape();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? 0.72 : 0.34;
+          const a = (i / 10) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) starShape.moveTo(x, y);
+          else starShape.lineTo(x, y);
+        }
+        starShape.closePath();
+
+        const starGeo = new THREE.ExtrudeGeometry(starShape, { depth: 0.22, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.06, bevelSegments: 2 });
+        starGeo.center();
+
+        const geos = [
+          starGeo,
+          new THREE.TorusGeometry(0.62, 0.22, 16, 32),
+          new THREE.SphereGeometry(0.55, 22, 22),
+          new THREE.BoxGeometry(0.85, 0.85, 0.85)
+        ];
+
+        const group = new THREE.Group();
+        scene.add(group);
+        const toys3D = [];
+
+        // 14 crisp primary 3D toys framed strictly along the outer left & right margins so center text & cards stay 100% unobstructed
+        for (let i = 0; i < 14; i++) {
+          const mesh = new THREE.Mesh(geos[i % geos.length], mats[i % mats.length]);
+          const side = i % 2 === 0 ? 1 : -1;
+          const x = side * (11.2 + Math.random() * 2.6);
+          const y = (Math.random() - 0.5) * 18;
+          const z = (Math.random() - 0.5) * 4 - 1.5;
+          mesh.position.set(x, y, z);
+          mesh.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+          mesh.scale.setScalar(0.52 + Math.random() * 0.35);
+          group.add(mesh);
+
+          toys3D.push({
+            mesh,
+            baseY: y,
+            rx: (Math.random() - 0.5) * 0.022,
+            ry: (Math.random() - 0.5) * 0.026,
+            speed: 0.7 + Math.random() * 1.1,
+            phase: Math.random() * Math.PI * 2,
+            boost: 0
+          });
+        }
+
+        // Magic dust sparkles
+        const pCount = 120;
+        const pPos = new Float32Array(pCount * 3);
+        for (let i = 0; i < pCount; i++) {
+          pPos[i * 3] = (Math.random() - 0.5) * 32;
+          pPos[i * 3 + 1] = (Math.random() - 0.5) * 24;
+          pPos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 4;
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+        const sparkles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xffd426, size: 0.16, transparent: true, opacity: 0.75 }));
+        scene.add(sparkles);
+
+        window.triggerMagicBurst = () => {
+          toys3D.forEach(item => {
+            item.boost = 0.28 + Math.random() * 0.22;
+            item.mesh.rotation.z += 1.4;
+          });
+        };
+
+        let scrollY = window.scrollY;
+        window.addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
+        window.addEventListener("resize", () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          const s = scrollY * 0.0032;
+
+          camera.position.x += (pointerX * 0.65 - camera.position.x) * 0.05;
+          camera.position.y += (-pointerY * 0.7 - camera.position.y) * 0.05;
+          camera.lookAt(0, 0, 0);
+
+          sparkles.rotation.y = s * 0.25 + t * 0.025;
+
+          if (!reducedMotion.matches) {
+            toys3D.forEach(item => {
+              item.mesh.rotation.x += item.rx;
+              item.mesh.rotation.y += item.ry;
+              if (item.boost > 0.002) {
+                item.mesh.position.y += item.boost;
+                item.boost *= 0.91;
+              } else {
+                const yWrap = ((item.baseY + s * 2.2 + 12) % 24) - 12;
+                item.mesh.position.y = yWrap + Math.sin(t * item.speed + item.phase) * 0.65;
+              }
+            });
+          }
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+      window.addEventListener("DOMContentLoaded", initThreeWorld);
+
+      /* ======================================================================
+         5. GSAP ENTRANCE (CURTAIN + MAGICIAN) & SMOOTH SCROLL CHOREOGRAPHY
+         ====================================================================== */
+      window.addEventListener("DOMContentLoaded", () => {
+        // Clone parade belt for seamless continuous marquee
+        const paradeBelt = document.getElementById("parade-belt");
+        const paradeWrap = document.getElementById("parade-wrap");
+        const paradePauseBtn = document.getElementById("parade-pause-btn");
+        const cloneNodes = [...paradeBelt.children].map(el => el.cloneNode(true));
+        cloneNodes.forEach(node => {
+          node.setAttribute("aria-hidden", "true");
+          node.tabIndex = -1;
+          // Bind voice/room triggers on clones too
+          if (node.dataset.voice) {
+            node.addEventListener("click", () => playVoice(node.dataset.voice));
+          } else if (node.dataset.openRoom) {
+            node.addEventListener("click", () => openRoomModal(Number(node.dataset.openRoom)));
+          }
+          paradeBelt.append(node);
+        });
+
+        if (!window.gsap || !window.ScrollTrigger) {
+          document.getElementById("curtain-left").style.transform = "scaleX(0.08)";
+          document.getElementById("curtain-right").style.transform = "scaleX(0.08)";
+          return;
+        }
+        gsap.registerPlugin(ScrollTrigger);
+
+        let paradeTween = null;
+        let isParadePaused = false;
+        paradePauseBtn.addEventListener("click", () => {
+          isParadePaused = !isParadePaused;
+          paradeWrap.classList.toggle("is-paused", isParadePaused);
+          if (paradeTween) paradeTween.paused(isParadePaused);
+          paradePauseBtn.textContent = isParadePaused ? "▶ Reanudar desfile" : "⏸ Pausar desfile";
+        });
+
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+          // A. GRAND CURTAIN OPENING + DON CHISPA MAGICIAN GRAND ENTRANCE
+          const heroTl = gsap.timeline({ defaults: { ease: "power2.out" } });
+          heroTl
+            .fromTo("#curtain-left",
+              { scaleX: 1 },
+              { scaleX: () => (window.innerWidth < 700 ? 0.035 : 0.06), duration: 1.5, ease: "power3.inOut" },
+              0.15
+            )
+            .fromTo("#curtain-right",
+              { scaleX: 1 },
+              { scaleX: () => (window.innerWidth < 700 ? 0.035 : 0.06), duration: 1.5, ease: "power3.inOut" },
+              0.15
+            )
+            .fromTo("#hero-magician",
+              { y: 70, scale: 0.65, rotation: -10, opacity: 0 },
+              { y: 0, scale: 1, rotation: 0, opacity: 1, duration: 0.95, ease: "back.out(1.6)" },
+              0.55
+            )
+            .from(".hero_copy > *",
+              { y: 30, opacity: 0, stagger: 0.09, duration: 0.58 },
+              0.68
+            )
+            .from(".orbit-toy",
+              { scale: 0, rotation: -35, opacity: 0, stagger: 0.12, duration: 0.72, ease: "back.out(1.8)" },
+              0.95
+            )
+            .from("#hero-bubble",
+              { y: 18, scale: 0.8, opacity: 0, duration: 0.45, ease: "back.out(1.7)" },
+              1.18
+            );
+
+          document.getElementById("replay-curtain-btn").addEventListener("click", () => {
+            heroTl.restart();
+            if (window.triggerMagicBurst) window.triggerMagicBurst();
+          });
+
+          // Continuous joyful idle life on Magician & orbiting toys
+          gsap.to("#hero-magician", { y: -12, rotation: 2.2, duration: 2.1, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1.5 });
+          gsap.to(".orbit-toy.is-flor", { y: -16, rotation: -9, duration: 1.8, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1.6 });
+          gsap.to(".orbit-toy.is-gota", { y: -20, rotation: 10, duration: 1.55, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1.7 });
+          gsap.to(".orbit-toy.is-control", { y: -12, rotation: -8, duration: 2.2, repeat: -1, yoyo: true, ease: "sine.inOut", delay: 1.8 });
+
+          // B. LIVING PARADE CONTINUOUS MARQUEE (speed responds playfully to scroll)
+          paradeTween = gsap.to(paradeBelt, {
+            xPercent: -50,
+            duration: 24,
+            repeat: -1,
+            ease: "none"
+          });
+
+          // C. PINNED MONSTER SLIDE — Smooth intact scale-in & orbiting toys (zero broken cut!)
+          const slideTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: ".section_slide",
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.55
+            }
+          });
+          slideTl
+            .fromTo("#monster-card",
+              { scale: 0.76, y: 45, rotation: -5 },
+              { scale: 1.08, y: -10, rotation: 2, ease: "power1.inOut", duration: 1 },
+              0
+            )
+            .to("#slide-beams", { rotation: 65, ease: "none", duration: 1 }, 0)
+            .fromTo(".sf-1", { x: -40, y: 30, rotation: -25 }, { x: 20, y: -35, rotation: 18, duration: 1 }, 0)
+            .fromTo(".sf-2", { x: 40, y: 40, rotation: 25 }, { x: -18, y: -32, rotation: -15, duration: 1 }, 0)
+            .fromTo(".sf-3", { x: -30, y: -20, rotation: 15 }, { x: 25, y: 28, rotation: -22, duration: 1 }, 0)
+            .fromTo(".sf-4", { x: 30, y: -25, rotation: -20 }, { x: -22, y: 24, rotation: 20, duration: 1 }, 0);
+
+          // D. PAASPOP 3-COLUMN ALTERNATING WALL WITH SEAMLESS COLOR CROSSFADE
+          const wallIntro = document.getElementById("wall-intro");
+          const wallOutro = document.getElementById("wall-outro");
+          const wallBgMorph = document.getElementById("wall-bg-morph");
+          const wallCols = [...document.querySelectorAll(".wall_col")];
+
+          function updateWallFrame(p) {
+            // p goes from 0 (sticky enters top) -> 1 (sticky reaches bottom of section_wall)
+            // Intro rests clearly at p=0..0.14, then smoothly lifts out by p=0.28
+            const introOp = Math.max(0, Math.min(1, 1 - (p - 0.1) / 0.18));
+            wallIntro.style.opacity = introOp.toFixed(3);
+            wallIntro.style.transform = `translate3d(0, ${Math.max(0, p - 0.08) * -180}px, 0) scale(${1 - Math.max(0, p - 0.08) * 0.18})`;
+
+            // Background morphs from Cream -> Royal Blue smoothly between p=0.55..0.78
+            const bgOp = Math.max(0, Math.min(1, (p - 0.55) / 0.23));
+            wallBgMorph.style.opacity = bgOp.toFixed(3);
+
+            // Columns enter from below/above at p=0.12, fill the center viewport at p=0.45..0.55, and exit cleanly by p=0.84
+            wallCols.forEach((col, i) => {
+              const dir = Number(col.dataset.dir || 1);
+              const pace = i === 1 ? 0.94 : 1;
+              // Map p in [0.10 .. 0.86] -> t in [-1 .. +1], where t=0 puts the entire 3-card column centered in the viewport!
+              const t = ((p - 0.1) / (0.76 * pace)) * 2 - 1;
+              const clampedT = Math.max(-1.25, Math.min(1.25, t));
+              // Start at +115vh (below) for dir=1 and -115vh (above) for dir=-1, cross center (0) at t=0
+              const travelVH = -dir * clampedT * 115;
+              col.style.transform = `translate3d(0, ${travelVH.toFixed(2)}vh, 0)`;
+            });
+
+            // Outro fades in cleanly after cards clear at p=0.80..0.94
+            const outroOp = Math.max(0, Math.min(1, (p - 0.8) / 0.14));
+            wallOutro.style.opacity = outroOp.toFixed(3);
+            wallOutro.style.transform = `scale(${(0.9 + outroOp * 0.1).toFixed(3)})`;
+            wallOutro.classList.toggle("is-ready", outroOp > 0.5);
+          }
+
+          updateWallFrame(0);
+          ScrollTrigger.create({
+            trigger: ".section_wall",
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.35,
+            onUpdate: self => updateWallFrame(self.progress)
+          });
+        });
+      });
+
+      /* ======================================================================
+         6. INTERACTIVE 3-FLOOR DOLLHOUSE CONTROLLER
+         ====================================================================== */
+      const roomsData = [
+        {
+          title: "Escenario, Shows & Karaoke",
+          tag: "Salón Climatizado · Hasta 30 Chicos",
+          image: "assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg",
+          avatar: "assets/primaria/titere.webp",
+          story: "Un salón climatizado, completamente equipado, con escenario propio para el gran momento de la torta, shows y karaoke, con capacidad para 30 chicos.",
+          voice: "titere"
+        },
+        {
+          title: "Arcade, Pool, Metegol & Tejos",
+          tag: "Juegos para Todas las Edades",
+          image: "assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.39%20PM%20(1).jpeg",
+          avatar: "assets/primaria/flor.webp",
+          story: "Diversión por todos lados: máquinas arcade, pool, metegol, tejos y pichines para que chicos y grandes compartan partidas juntos sin preocupaciones.",
+          voice: "flor"
+        },
+        {
+          title: "Pelotero, Inflable & Comedor",
+          tag: "Merienda Incluida · 20 Chicos",
+          image: "assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg",
+          avatar: "assets/primaria/gota.webp",
+          story: "Pelotero, inflable saltarín, sala blanda y plaza privada, más comedor infantil preparado con panchos, saladitas y bebidas incluidas para 20 chicos.",
+          voice: "gota"
+        }
+      ];
+
+      const photosData = [
+        { title: "Sala Blanda & Comedor", tag: "Merienda Incluida · 20 Chicos", image: "assets/primaria/casa-1.jpg", story: "Un espacio cálido y privado con sala blanda para los más peques y comedor infantil equipado con panchos, saladitas y bebidas incluidas." },
+        { title: "Plaza Privada & Trepa", tag: "Aventura Segura", image: "assets/primaria/casa-2.jpg", story: "Plaza privada y sector de trepa para correr, reír y compartir entre familiares y amigos como en los cumpleaños de antes." },
+        { title: "Detalles que Enamoran", tag: "Espacio Climatizado", image: "assets/primaria/casa-3.jpg", story: "Cada rincón pensado con ilusión para que los chicos vivan una experiencia inolvidable y los grandes disfruten tranquilos." }
+      ];
+
+      const floorTabs = [...document.querySelectorAll(".floor-tab")];
+      const floorHotspots = [...document.querySelectorAll(".house_hotspot")];
+      const floorImg = document.getElementById("floor-preview-img");
+      const floorTitle = document.getElementById("floor-preview-title");
+      const floorDesc = document.getElementById("floor-preview-desc");
+      const floorOpenBtn = document.getElementById("floor-open-modal-btn");
+      const guideAvatarImg = document.querySelector(".guide_avatar img");
+      let activeFloor = 0;
+
+      function selectFloor(idx, speak = true) {
+        activeFloor = idx;
+        const data = roomsData[idx];
+        floorImg.src = data.image;
+        floorImg.alt = data.title;
+        if (guideAvatarImg && data.avatar) guideAvatarImg.src = data.avatar;
+        floorTitle.textContent = data.title;
+        floorDesc.textContent = data.story;
+        floorTabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
+        floorHotspots.forEach((h, i) => h.classList.toggle("is-active", i === idx));
+        if (speak) playVoice(data.voice);
+      }
+
+      document.querySelectorAll("[data-select-floor]").forEach(btn => {
+        btn.addEventListener("click", () => selectFloor(Number(btn.dataset.selectFloor), true));
+      });
+      floorOpenBtn.addEventListener("click", () => openRoomModal(activeFloor));
+
+      /* ======================================================================
+         7. S-CURVE NOTCHED TICKET CAROUSEL
+         ====================================================================== */
+      const areasViewport = document.getElementById("areas-viewport");
+      const areasTrack = document.getElementById("areas-track");
+      const tickets = [...areasTrack.querySelectorAll(".area-ticket")];
+      const prevBtn = document.getElementById("areas-prev");
+      const nextBtn = document.getElementById("areas-next");
+      const currentEl = document.getElementById("areas-current");
+      const totalEl = document.getElementById("areas-total");
+      let activeTicket = 0;
+      totalEl.textContent = String(tickets.length);
+
+      function updateCarousel() {
+        const w = tickets[0].offsetWidth;
+        const offset = -activeTicket * (w + 24);
+        areasTrack.style.transition = reducedMotion.matches ? "none" : "transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)";
+        areasTrack.style.transform = `translate3d(${offset}px, 0, 0)`;
+        currentEl.textContent = String(activeTicket + 1);
+
+        tickets.forEach((t, i) => {
+          const d = i - activeTicket;
+          if (reducedMotion.matches) {
+            t.style.transform = "none";
+            t.style.opacity = "1";
+            return;
+          }
+          const rotY = d === 0 ? -2.5 : d * 13;
+          const z = d === 0 ? 0 : -Math.abs(d) * 40;
+          const s = d === 0 ? 1 : 0.93;
+          t.style.transform = `translate3d(0, 0, ${z}px) rotateY(${rotY}deg) scale(${s})`;
+          t.style.opacity = Math.abs(d) > 1 ? "0.45" : "1";
+        });
+      }
+
+      prevBtn.addEventListener("click", () => {
+        activeTicket = (activeTicket - 1 + tickets.length) % tickets.length;
+        updateCarousel();
+      });
+      nextBtn.addEventListener("click", () => {
+        activeTicket = (activeTicket + 1) % tickets.length;
+        updateCarousel();
+      });
+      areasViewport.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn.click(); }
+        if (e.key === "ArrowRight") { e.preventDefault(); nextBtn.click(); }
+      });
+
+      let dragX = 0;
+      let dragging = false;
+      areasViewport.addEventListener("pointerdown", e => {
+        if (e.target.closest("button, a")) return;
+        dragging = true;
+        dragX = e.clientX;
+      });
+      window.addEventListener("pointerup", e => {
+        if (!dragging) return;
+        dragging = false;
+        const dx = e.clientX - dragX;
+        if (Math.abs(dx) > 45) (dx < 0 ? nextBtn : prevBtn).click();
+      });
+      window.addEventListener("resize", updateCarousel);
+      setTimeout(updateCarousel, 80);
+
+      /* ======================================================================
+         8. MODALS (closedby="any" + fallback), CART & BOOKING
+         ====================================================================== */
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, d) => {
+          const r = d.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        for (const dlg of document.querySelectorAll('dialog[closedby="any"]')) {
+          let pressedOut = false;
+          dlg.addEventListener("pointerdown", e => { pressedOut = e.target === dlg && outside(e, dlg); });
+          dlg.addEventListener("pointerup", e => { if (pressedOut && e.target === dlg && outside(e, dlg)) dlg.close(); });
+        }
+      }
+      document.querySelectorAll("[data-close-dialog]").forEach(btn => {
+        btn.addEventListener("click", () => btn.closest("dialog")?.close());
+      });
+
+      const detailDialog = document.getElementById("detail-dialog");
+      const detailImg = document.getElementById("detail-img");
+      const detailTag = document.getElementById("detail-tag");
+      const detailTitle = document.getElementById("detail-title");
+      const detailStory = document.getElementById("detail-story");
+      let currentModalRoom = 0;
+
+      function openRoomModal(idx) {
+        currentModalRoom = (idx + roomsData.length) % roomsData.length;
+        const r = roomsData[currentModalRoom];
+        detailImg.src = r.image;
+        detailImg.alt = r.title;
+        detailTag.textContent = r.tag;
+        detailTitle.textContent = r.title;
+        detailStory.textContent = r.story;
+        if (!detailDialog.open) detailDialog.showModal();
+        playVoice(r.voice);
+      }
+
+      function openPhotoModal(idx) {
+        const p = photosData[idx % photosData.length];
+        detailImg.src = p.image;
+        detailImg.alt = p.title;
+        detailTag.textContent = p.tag;
+        detailTitle.textContent = p.title;
+        detailStory.textContent = p.story;
+        if (!detailDialog.open) detailDialog.showModal();
+      }
+
+      document.querySelectorAll("[data-open-room]").forEach(el => {
+        el.addEventListener("click", () => openRoomModal(Number(el.dataset.openRoom)));
+      });
+      document.querySelectorAll("[data-open-photo]").forEach(el => {
+        el.addEventListener("click", () => openPhotoModal(Number(el.dataset.openPhoto)));
+      });
+      document.getElementById("detail-next-btn").addEventListener("click", () => openRoomModal(currentModalRoom + 1));
+
+      // Shopping Cart
+      const catalog = [
+        { name: "Flor Inflable", price: 18000 },
+        { name: "Gota Saltarina", price: 16500 },
+        { name: "Títere de Mano", price: 12500 }
+      ];
+      const fmtARS = n => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
+      const storageKey = "lcf-carrito-demo-v1";
+      const cart = [0, 0, 0];
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (Array.isArray(saved)) cart.forEach((_, i) => { if (Number.isInteger(saved[i]) && saved[i] >= 0 && saved[i] <= 99) cart[i] = saved[i]; });
+      } catch {}
+
+      const cartDialog = document.getElementById("cart-dialog");
+      const cartLines = document.getElementById("cart-lines");
+      const cartTotal = document.getElementById("cart-total");
+      const cartFeedback = document.getElementById("cart-feedback");
+      const navCartCount = document.getElementById("nav-cart-count");
+      const shopStatus = document.getElementById("shop-status");
+      const checkoutBtn = document.getElementById("cart-checkout-btn");
+
+      function renderCart() {
+        try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch {}
+        const count = cart.reduce((a, b) => a + b, 0);
+        navCartCount.textContent = String(count);
+        cartLines.replaceChildren();
+        if (!count) {
+          const p = document.createElement("p");
+          p.textContent = "Tu carrito está vacío. ¡Elegí un personaje en La Juguetería!";
+          cartLines.append(p);
+        } else {
+          cart.forEach((qty, i) => {
+            if (!qty) return;
+            const row = document.createElement("div");
+            row.className = "cart-line";
+            const label = document.createElement("span");
+            label.textContent = `${catalog[i].name} · ${fmtARS(catalog[i].price * qty)}`;
+
+            const box = document.createElement("div");
+            box.className = "cart-qty";
+            const minus = document.createElement("button");
+            minus.type = "button"; minus.className = "qty-btn"; minus.textContent = "−";
+            minus.setAttribute("aria-label", `Quitar ${catalog[i].name}`);
+            minus.addEventListener("click", () => { cart[i] = Math.max(0, cart[i] - 1); renderCart(); });
+
+            const num = document.createElement("span");
+            num.textContent = String(qty);
+
+            const plus = document.createElement("button");
+            plus.type = "button"; plus.className = "qty-btn"; plus.textContent = "+";
+            plus.setAttribute("aria-label", `Sumar ${catalog[i].name}`);
+            plus.addEventListener("click", () => { if (cart[i] < 99) cart[i]++; renderCart(); });
+
+            box.append(minus, num, plus);
+            row.append(label, box);
+            cartLines.append(row);
+          });
+        }
+        const sum = cart.reduce((acc, q, i) => acc + q * catalog[i].price, 0);
+        cartTotal.textContent = `Total · ${fmtARS(sum)}`;
+        checkoutBtn.disabled = count === 0;
+      }
+      renderCart();
+
+      document.querySelectorAll("[data-add-toy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.addToy);
+          if (cart[i] < 99) cart[i]++;
+          renderCart();
+          shopStatus.textContent = `✳ ${catalog[i].name} en tu carrito (${cart[i]} un.)`;
+          playVoice(i === 0 ? "flor" : i === 1 ? "gota" : "titere");
+        });
+      });
+
+      document.getElementById("open-cart-btn").addEventListener("click", () => {
+        cartFeedback.textContent = "";
+        cartDialog.showModal();
+      });
+      checkoutBtn.addEventListener("click", () => {
+        const totalTxt = cartTotal.textContent;
+        cart.fill(0);
+        renderCart();
+        cartFeedback.textContent = `¡Pedido de prueba completado! (${totalTxt}) · Sin cobro ni envío.`;
+      });
+
+      // Date Booking
+      const bookingDialog = document.getElementById("booking-dialog");
+      const bookingForm = document.getElementById("booking-form");
+      const bookingResult = document.getElementById("booking-result");
+      const bookingMsg = document.getElementById("booking-msg");
+      const bookingWaLink = document.getElementById("booking-wa-link");
+
+      function openBooking() {
+        const today = new Date();
+        today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+        bookingForm.elements.fecha.min = today.toISOString().slice(0, 10);
+        bookingResult.hidden = true;
+        bookingDialog.showModal();
+      }
+      document.getElementById("open-booking-btn").addEventListener("click", openBooking);
+      document.getElementById("hero-book-btn").addEventListener("click", openBooking);
+      document.getElementById("slide-book-btn").addEventListener("click", openBooking);
+      document.getElementById("shop-booking-btn").addEventListener("click", openBooking);
+
+      bookingForm.addEventListener("submit", e => {
+        e.preventDefault();
+        const data = new FormData(bookingForm);
+        const nombre = String(data.get("nombre") || "").trim();
+        const fecha = String(data.get("fecha") || "").split("-").reverse().join("/");
+        const cantidad = String(data.get("cantidad") || "");
+        const msg = `¡Hola! Soy ${nombre}. Quería consultar turnos y disponibilidad en Santa Fe para festejar un cumple el ${fecha} con ${cantidad} chicos.`;
+        bookingMsg.textContent = msg;
+        bookingWaLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        bookingResult.hidden = false;
+      });
+
+      /* ======================================================================
+         10. REAL VENUE GALLERY (assets/fotos/) + FLOATING DIE-CUT STICKERS (assets/personajes/)
+         ====================================================================== */
+      const realGalleryGrid = document.getElementById("real-gallery-grid");
+      const REAL_VENUE_HIGHLIGHTS = [
+        { file: "WhatsApp Image 2026-11-26 at 6.25.25 PM.jpeg", title: "Living & Vitrina", tag: "Detalles" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.31 PM (1).jpeg", title: "Pelotero Neón", tag: "Diversión" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.33 PM (2).jpeg", title: "Pool & Fiesta", tag: "Todas Edades" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.36 PM.jpeg", title: "Comedor Infantil", tag: "Merienda" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.39 PM (1).jpeg", title: "Arcade & Metegol", tag: "Gamer" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.34 PM (3).jpeg", title: "Salón Principal", tag: "Climatizado" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.41 PM (2).jpeg", title: "Zona de Juegos", tag: "A Jugar" },
+        { file: "WhatsApp Image 2026-11-26 at 6.25.45 PM.jpeg", title: "Nuestra Fachada", tag: "Santa Fe" }
+      ];
+
+      if (realGalleryGrid) {
+        const dDialog = document.getElementById("detail-dialog");
+        const dImg = document.getElementById("detail-img");
+        const dTag = document.getElementById("detail-tag");
+        const dTitle = document.getElementById("detail-title");
+        const dStory = document.getElementById("detail-story");
+
+        REAL_VENUE_HIGHLIGHTS.forEach(item => {
+          const src = `assets/fotos/${encodeURIComponent(item.file)}`;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "real-photo-card";
+          btn.innerHTML = `<img src="${src}" alt="${item.title} en La Casa Fantástica Santa Fe" loading="lazy"><span>${item.title} <em>${item.tag}</em></span>`;
+          btn.addEventListener("click", () => {
+            if (!dDialog) return;
+            dImg.src = src;
+            dImg.alt = item.title;
+            dTag.textContent = `📸 Foto Real · ${item.tag}`;
+            dTitle.textContent = item.title;
+            dStory.textContent = "Así se vive un cumpleaños real en La Casa Fantástica (Santa Fe): un salón cálido, privado y climatizado con juegos para todas las edades, escenario y merienda incluida.";
+            dDialog.showModal();
+          });
+          realGalleryGrid.append(btn);
+        });
+      }
+
+      // BFS cutout engine for ALL 12 floating character stickers from assets/personajes/
+      const WEB_STICKERS = {
+        "estrella-3d":    { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (1).jpeg", bgMode: "corner", tol: 40 },
+        "mario-salto":    { file: "WhatsApp Image 2026-11-27 at 1.04.15 PM.jpeg",     bgMode: "corner", tol: 38 },
+        "honguito":       { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (3).jpeg", bgMode: "corner", tol: 38 },
+        "bloque-3d":      { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (1).jpeg", bgMode: "corner", tol: 38 },
+        "rey-boo":        { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM.jpeg",     bgMode: "corner", tol: 32 },
+        "bob-omb":        { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM.jpeg",     bgMode: "corner", tol: 38 },
+        "nube":           { file: "WhatsApp Image 2026-11-27 at 1.04.11 PM.jpeg",     bgMode: "corner", tol: 36 },
+        "bloque-plano":   { file: "WhatsApp Image 2026-11-27 at 1.04.11 PM (1).jpeg", bgMode: "corner", tol: 36 },
+        "estrella-pop":   { file: "WhatsApp Image 2026-11-27 at 1.04.12 PM.jpeg",     bgMode: "corner", tol: 38 },
+        "mario-saludo":   { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (2).jpeg", bgMode: "corner", tol: 30, alreadyDieCut: true },
+        "mario-estrella": { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (3).jpeg", bgMode: "checker", tol: 26 },
+        "mario-hongo":    { file: "WhatsApp Image 2026-11-27 at 1.04.15 PM (1).jpeg", bgMode: "corner", tol: 36 }
+      };
+
+      const cutoutCache = new Map();
+      function getStickerCutout(key) {
+        if (cutoutCache.has(key)) return cutoutCache.get(key);
+        const spec = WEB_STICKERS[key];
+        if (!spec) return Promise.resolve(null);
+        const p = new Promise(resolve => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 280;
+            const sc = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+            const w = Math.max(1, Math.round(img.naturalWidth * sc));
+            const h = Math.max(1, Math.round(img.naturalHeight * sc));
+            const off = document.createElement("canvas");
+            off.width = w; off.height = h;
+            const octx = off.getContext("2d", { willReadFrequently: true });
+            octx.drawImage(img, 0, 0, w, h);
+            let imgData;
+            try { imgData = octx.getImageData(0, 0, w, h); } catch (_) { resolve(null); return; }
+            const d = imgData.data;
+            const total = w * h;
+            const visited = new Uint8Array(total);
+            const bgMask = new Uint8Array(total);
+            const queue = new Int32Array(total);
+            let qH = 0, qT = 0;
+            const refIdx = (Math.min(4, h - 1) * w + Math.min(4, w - 1)) * 4;
+            const br = d[refIdx], bg = d[refIdx + 1], bb = d[refIdx + 2], tol = spec.tol || 38;
+            const isBg = idx => {
+              const px = idx * 4;
+              const r = d[px], g = d[px + 1], b = d[px + 2];
+              if (spec.bgMode === "checker") {
+                const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+                return (mx - mn) < 22 && mn > 135;
+              }
+              const dr = r - br, dg = g - bg, db = b - bb;
+              return (dr * dr + dg * dg + db * db) <= tol * tol * 3;
+            };
+            const push = idx => {
+              if (!visited[idx] && isBg(idx)) { visited[idx] = 1; bgMask[idx] = 1; queue[qT++] = idx; }
+            };
+            for (let m = 0; m < 5; m++) {
+              for (let x = m; x < w - m; x++) { push(m * w + x); push((h - 1 - m) * w + x); }
+              for (let y = m; y < h - m; y++) { push(y * w + m); push(y * w + (w - 1 - m)); }
+            }
+            while (qH < qT) {
+              const cur = queue[qH++];
+              const x = cur % w, y = (cur - x) / w;
+              if (x > 0) push(cur - 1);
+              if (x < w - 1) push(cur + 1);
+              if (y > 0) push(cur - w);
+              if (y < h - 1) push(cur + w);
+            }
+            let minX = w, minY = h, maxX = 0, maxY = 0;
+            for (let y = 0; y < h; y++) {
+              for (let x = 0; x < w; x++) {
+                const idx = y * w + x;
+                if (x < 3 || x >= w - 3 || y < 3 || y >= h - 3 || bgMask[idx]) {
+                  d[idx * 4 + 3] = 0;
+                } else {
+                  if (x < minX) minX = x; if (x > maxX) maxX = x;
+                  if (y < minY) minY = y; if (y > maxY) maxY = y;
+                }
+              }
+            }
+            octx.putImageData(imgData, 0, 0);
+            if (maxX <= minX || maxY <= minY) { resolve(null); return; }
+            const pad = 14, tw = maxX - minX + 1, th = maxY - minY + 1;
+            const out = document.createElement("canvas");
+            out.width = tw + pad * 2;
+            out.height = th + pad * 2;
+            const cctx = out.getContext("2d");
+            if (!spec.alreadyDieCut) {
+              const sil = document.createElement("canvas");
+              sil.width = tw; sil.height = th;
+              const sctx = sil.getContext("2d");
+              sctx.drawImage(off, minX, minY, tw, th, 0, 0, tw, th);
+              sctx.globalCompositeOperation = "source-in";
+              sctx.fillStyle = "#FFFFFF";
+              sctx.fillRect(0, 0, tw, th);
+              const ring = Math.max(5, Math.round(Math.max(tw, th) * 0.035));
+              for (let a = 0; a < 12; a++) {
+                const ang = (a / 12) * Math.PI * 2;
+                cctx.drawImage(sil, pad + Math.cos(ang) * ring, pad + Math.sin(ang) * ring);
+              }
+            }
+            cctx.drawImage(off, minX, minY, tw, th, pad, pad, tw, th);
+            resolve({ canvas: out, dataUrl: out.toDataURL("image/png") });
+          };
+          img.onerror = () => resolve(null);
+          img.src = `assets/personajes/${encodeURIComponent(spec.file)}`;
+        });
+        cutoutCache.set(key, p);
+        return p;
+      }
+
+      // Render all floating <canvas class="web-sticker"> elements
+      document.querySelectorAll(".web-sticker[data-sticker]").forEach(cv => {
+        getStickerCutout(cv.dataset.sticker).then(res => {
+          if (!res) return;
+          cv.width = res.canvas.width;
+          cv.height = res.canvas.height;
+          cv.getContext("2d").drawImage(res.canvas, 0, 0);
+        });
+      });
+
+      // Hydrate all <img data-sticker-img="..."> elements (Hero orbiting toys + Parade walkers & their clones!)
+      function hydrateStickerImages() {
+        document.querySelectorAll("img[data-sticker-img]").forEach(im => {
+          getStickerCutout(im.dataset.stickerImg).then(res => {
+            if (res && res.dataUrl) im.src = res.dataUrl;
+          });
+        });
+      }
+      hydrateStickerImages();
+
+      // Wire GSAP ScrollTrigger floating parallax AFTER defer scripts finish loading!
+      window.addEventListener("load", () => {
+        hydrateStickerImages();
+        if (!window.gsap || reducedMotion.matches) return;
+        document.querySelectorAll(".web-sticker[data-sticker]").forEach((cv, idx) => {
+          gsap.to(cv, {
+            rotation: idx % 2 === 0 ? "+=8" : "-=8",
+            duration: 2.8 + (idx % 3) * 0.5,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+          });
+          if (window.ScrollTrigger && cv.parentElement) {
+            gsap.fromTo(cv, { x: idx % 2 === 0 ? 18 : -18 }, {
+              x: idx % 2 === 0 ? -18 : 18,
+              ease: "none",
+              scrollTrigger: {
+                trigger: cv.parentElement,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 1.1
+              }
+            });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

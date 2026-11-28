@@ -1,0 +1,3902 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0A">
+  <title>Generador Instagram · La Casa Fantástica</title>
+  <link rel="icon" href="assets/primaria/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bungee&family=Chakra+Petch:wght@500;700&family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: "Archivo Local";
+      src: url("assets/primaria/archivo-black.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    :root {
+      /* Arena Pixel exact brutalist-arcade palette */
+      --px-black: #0A0A0A;
+      --px-white: #FFFFFF;
+      --px-blue: #1C3BFF;
+      --px-green: #00E676;
+      --px-orange: #FF4D1A;
+      --px-yellow: #FFE600;
+      --px-pink: #FF66FF;
+
+      --ui-bg: #111216;
+      --ui-surface: #1A1C22;
+      --ui-border: #2C303A;
+      --ui-text: #F4F5F7;
+      --ui-muted: #9BA2B2;
+
+      --font-display: "Archivo Black", "Archivo Local", "Arial Black", sans-serif;
+      --font-body: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ui-bg);
+      color: var(--ui-text);
+      font-family: var(--font-body);
+      min-height: 100svh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--px-yellow);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       STUDIO HEADER & TABS
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--ui-border);
+      padding: 0.75rem clamp(1rem, 3vw, 2rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .topbar_brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .topbar_brand img {
+      width: 3.1rem;
+      height: auto;
+    }
+    .topbar_title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .topbar_sub {
+      font-size: 0.76rem;
+      color: var(--px-yellow);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Accessible single-row scrolling tablist */
+    .studio-tablist {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0.2rem 0;
+    }
+    .studio-tablist::-webkit-scrollbar { display: none; }
+
+    .studio-tab {
+      position: relative;
+      flex: none;
+      background: transparent;
+      border: 0;
+      color: var(--ui-muted);
+      padding: 0.65rem 1rem;
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: color 0.2s ease;
+    }
+    .studio-tab:hover {
+      color: var(--px-white);
+    }
+    .studio-tab[aria-selected="true"] {
+      color: var(--px-yellow);
+    }
+    /* Non-color shape indicator via border (WCAG 1.4.1) */
+    .studio-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.5rem 0;
+      border-block-end: 3px solid var(--px-yellow);
+    }
+
+    .topbar_actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.55rem 1.05rem;
+      border: 2px solid var(--px-black);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--px-white);
+      color: var(--px-black);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
+    .btn.is-yellow { background: var(--px-yellow); }
+    .btn.is-green { background: var(--px-green); }
+    .btn.is-orange { background: var(--px-orange); color: var(--px-white); }
+    .btn.is-blue { background: var(--px-blue); color: var(--px-white); }
+    .btn.is-pink { background: var(--px-pink); }
+    .btn.is-ghost {
+      background: var(--ui-surface);
+      color: var(--ui-text);
+      border-color: var(--ui-border);
+    }
+    .btn.is-ghost:hover {
+      border-color: var(--px-yellow);
+      color: var(--px-yellow);
+    }
+
+    /* ==========================================================================
+       TAB PANELS CONTAINER (No padding/border on tabpanel itself for until-found)
+       ========================================================================== */
+    .studio-panels {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .studio-panel {
+      grid-area: 1 / 1;
+      z-index: 2;
+    }
+    .studio-panel[hidden] {
+      pointer-events: none;
+      z-index: 0;
+    }
+    .panel-inner {
+      max-width: 100rem;
+      margin: 0 auto;
+      padding: clamp(1rem, 2.5vw, 2rem);
+    }
+
+    /* ==========================================================================
+       TAB 1: WORKSPACE (LEFT EDITOR FORM + RIGHT LIVE CANVAS STAGE)
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 23.5rem minmax(0, 1fr);
+      gap: 1.75rem;
+      align-items: start;
+    }
+    @media (max-width: 1020px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-card {
+      background: var(--ui-surface);
+      border: 2px solid var(--ui-border);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .editor-card h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--px-yellow);
+      letter-spacing: 0.02em;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .field label,
+    .field legend {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ui-muted);
+    }
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      font-size: max(1rem, 0.94em);
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: #0f1014;
+      border: 1.5px solid #3c4250;
+      color: var(--px-white);
+      border-radius: 0;
+    }
+    .field textarea {
+      min-height: 4.5rem;
+      resize: vertical;
+    }
+
+    fieldset.radio-group {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .radio-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .radio-chip {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .radio-chip input {
+      position: absolute;
+      clip-path: inset(50%);
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+    }
+    .radio-chip label {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0.35rem 0.75rem;
+      background: #0f1014;
+      border: 1.5px solid #3c4250;
+      color: var(--ui-text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .radio-chip input:checked + label {
+      background: var(--px-yellow);
+      color: var(--px-black);
+      border-color: var(--px-yellow);
+    }
+    .radio-chip input:focus-visible + label {
+      outline: 3px solid var(--px-pink);
+      outline-offset: 2px;
+    }
+
+    .palette-swatches {
+      display: inline-flex;
+      gap: 3px;
+      margin-inline-end: 0.45rem;
+    }
+    .palette-swatches i {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid rgba(0, 0, 0, 0.45);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      background: #0f1014;
+      border: 1.5px solid #3c4250;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      accent-color: var(--px-yellow);
+      cursor: pointer;
+    }
+    .toggle-row label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ui-text);
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .photo-picker {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.4rem;
+      max-height: 215px;
+      overflow-y: auto;
+      padding: 3px;
+      scrollbar-gutter: stable;
+    }
+    .photo-thumb {
+      padding: 0;
+      border: 2px solid #343946;
+      background: #0b0c10;
+      aspect-ratio: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-thumb[aria-pressed="true"] {
+      border-color: var(--px-yellow);
+      box-shadow: 0 0 0 2px var(--px-yellow);
+    }
+
+    .sticker-picker {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.35rem;
+    }
+    .sticker-thumb {
+      padding: 3px;
+      border: 2px solid #343946;
+      background: #1d212b;
+      aspect-ratio: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sticker-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .sticker-thumb[aria-pressed="true"] {
+      border-color: var(--px-yellow);
+      box-shadow: 0 0 0 2px var(--px-yellow);
+      background: #252b3b;
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .preset-btn {
+      padding: 0.35rem 0.65rem;
+      min-height: 36px;
+      background: #222631;
+      border: 1px solid #3c4250;
+      color: var(--ui-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .preset-btn:hover {
+      border-color: var(--px-green);
+      color: var(--px-green);
+    }
+
+    /* RIGHT STAGE */
+    .stage-panel {
+      background: var(--ui-surface);
+      border: 2px solid var(--ui-border);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .stage-toolbar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1.5px solid var(--ui-border);
+    }
+    .stage-meta {
+      font-size: 0.85rem;
+      color: var(--ui-muted);
+    }
+    .stage-meta strong {
+      color: var(--px-green);
+      text-transform: uppercase;
+    }
+
+    .canvas-frame {
+      background: #050507;
+      padding: 1rem;
+      border: 2px dashed #3c4250;
+      display: grid;
+      place-items: center;
+      max-width: 100%;
+    }
+    #main-canvas {
+      display: block;
+      max-width: min(100%, 540px);
+      max-height: 68svh;
+      width: auto;
+      height: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    canvas.is-photo-hover { cursor: grab; }
+    canvas.is-photo-dragging { cursor: grabbing; touch-action: none; }
+
+    .photo-adjust-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      background: #12141a;
+      border: 1.5px solid var(--ui-border);
+      font-size: 0.78rem;
+      color: var(--ui-muted);
+    }
+    .photo-adjust-bar[data-has-photo="false"] {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .photo-adjust-hint {
+      font-weight: 700;
+      color: var(--px-yellow);
+    }
+    .zoom-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ui-text);
+    }
+    .zoom-control input[type="range"] {
+      width: 115px;
+      accent-color: var(--px-yellow);
+      cursor: pointer;
+    }
+
+    .live-status {
+      min-height: 1.3rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--px-green);
+    }
+
+    /* ==========================================================================
+       TAB 2: BATCH 9-PACK & INSTAGRAM FEED SIMULATOR (Profile + Highlights + 3x3)
+       ========================================================================== */
+    .ig-layout {
+      display: grid;
+      grid-template-columns: 24rem minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 1080px) {
+      .ig-layout { grid-template-columns: 1fr; }
+    }
+
+    .ig-phone {
+      background: #000000;
+      color: #ffffff;
+      border: 3px solid #2c303a;
+      border-radius: 1.75rem;
+      padding: 1.35rem 1rem 1.5rem;
+      max-width: 34rem;
+      width: 100%;
+      margin: 0 auto;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.7);
+    }
+    .ig-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .ig-profile-head {
+      display: grid;
+      grid-template-columns: 5.2rem 1fr;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+    .ig-avatar-ring {
+      width: 5.2rem;
+      height: 5.2rem;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(45deg, var(--px-yellow), var(--px-orange), var(--px-pink), var(--px-blue));
+    }
+    .ig-avatar-ring canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid #000;
+      display: block;
+    }
+    .ig-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      font-size: 0.8rem;
+    }
+    .ig-stats strong {
+      display: block;
+      font-size: 1rem;
+    }
+    .ig-bio {
+      font-size: 0.84rem;
+      line-height: 1.42;
+      margin-bottom: 1rem;
+    }
+    .ig-bio b {
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .ig-bio a {
+      color: #82b1ff;
+      text-decoration: none;
+    }
+
+    /* IG Highlights Row */
+    .ig-highlights {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid #262626;
+    }
+    .highlight-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 0.68rem;
+      text-align: center;
+    }
+    .highlight-ring {
+      width: 3.7rem;
+      height: 3.7rem;
+      border-radius: 50%;
+      padding: 2px;
+      border: 2px solid #444;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .highlight-item:hover .highlight-ring {
+      transform: scale(1.07);
+      border-color: var(--px-yellow);
+    }
+    .highlight-ring canvas {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* 3x3 Feed Grid */
+    .ig-feed-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .feed-tile {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      background: #111;
+    }
+    .feed-tile canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .feed-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.62);
+      color: var(--px-yellow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      opacity: 0;
+      pointer-events: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
+    }
+    .feed-tile:hover .feed-tile-overlay,
+    .feed-tile:focus-visible .feed-tile-overlay {
+      opacity: 1;
+    }
+
+    /* Avatar & Highlight Pack Cards */
+    .kit-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .kit-box {
+      background: var(--ui-surface);
+      border: 2px solid var(--ui-border);
+      padding: 1.25rem;
+    }
+    .kit-box h3 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: var(--px-yellow);
+    }
+    .kit-box p {
+      margin: 0 0 1rem;
+      font-size: 0.88rem;
+      color: var(--ui-muted);
+      line-height: 1.45;
+    }
+    .avatar-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.75rem;
+    }
+    .avatar-opt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      background: #101217;
+      border: 2px solid #2c303a;
+      padding: 0.75rem 0.5rem;
+      color: var(--ui-text);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .avatar-opt[aria-pressed="true"] {
+      border-color: var(--px-green);
+    }
+    .avatar-opt canvas {
+      width: 5.5rem;
+      height: 5.5rem;
+      border-radius: 50%;
+    }
+
+    .highlight-pack-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+    @media (max-width: 600px) {
+      .highlight-pack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .hl-download-card {
+      background: #101217;
+      border: 1.5px solid #2c303a;
+      padding: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .hl-download-card canvas {
+      width: 4.5rem;
+      height: 4.5rem;
+      border-radius: 50%;
+    }
+
+    /* TAB 3: STORIES PACK (4 Simultaneous Random Stories 9:16) */
+    .stories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 1120px) {
+      .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .stories-grid { grid-template-columns: 1fr; }
+    }
+    .story-card {
+      background: var(--ui-surface);
+      border: 2px solid var(--ui-border);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .story-card canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      display: block;
+    }
+    .story-card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .story-card-actions .btn {
+      flex: 1;
+      font-size: 0.75rem;
+      padding: 0.45rem 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar_brand">
+      <img src="assets/primaria/logo.webp" alt="La Casa Fantástica">
+      <div>
+        <h1 class="topbar_title">Generador Instagram</h1>
+        <div class="topbar_sub">Estética Pixel Brutalist · Santa Fe</div>
+      </div>
+    </div>
+
+    <div class="studio-tablist" role="tablist" aria-label="Modos del generador">
+      <button type="button" role="tab" class="studio-tab" id="tab-studio" aria-selected="true" tabindex="0">1. Editor Post / Story</button>
+      <button type="button" role="tab" class="studio-tab" id="tab-feed" aria-selected="false" tabindex="-1">2. Feed 3×3 + Perfil &amp; Destacadas</button>
+      <button type="button" role="tab" class="studio-tab" id="tab-stories" aria-selected="false" tabindex="-1">3. Pack Stories 9:16</button>
+    </div>
+
+    <div class="topbar_actions">
+      <button type="button" class="btn is-yellow" id="global-shuffle-btn">🎲 Randomizar todo</button>
+      <a href="/" class="btn is-ghost">← Volver a la web</a>
+    </div>
+  </header>
+
+  <main class="studio-panels">
+    <!-- ======================================================================
+         PANEL 1: INTERACTIVE POST / STORY EDITOR (Editable text + Randomizer)
+         ====================================================================== -->
+    <section class="studio-panel" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
+      <div class="panel-inner">
+        <div class="workspace-grid">
+          <form class="editor-card" id="studio-form" aria-labelledby="editor-heading">
+            <h2 id="editor-heading">Editar diseño en vivo</h2>
+
+            <fieldset class="radio-group">
+              <legend>Formato</legend>
+              <div class="radio-row">
+                <span class="radio-chip">
+                  <input type="radio" name="format" id="fmt-square" value="square" checked>
+                  <label for="fmt-square">Post 1:1 (1080×1080)</label>
+                </span>
+                <span class="radio-chip">
+                  <input type="radio" name="format" id="fmt-portrait" value="portrait">
+                  <label for="fmt-portrait">Post 4:5 (1080×1350)</label>
+                </span>
+                <span class="radio-chip">
+                  <input type="radio" name="format" id="fmt-story" value="story">
+                  <label for="fmt-story">Story 9:16 (1080×1920)</label>
+                </span>
+              </div>
+            </fieldset>
+
+            <fieldset class="radio-group">
+              <legend>Logo / Marca en posts y stories</legend>
+              <div class="radio-row">
+                <span class="radio-chip">
+                  <input type="radio" name="logoMode" id="lm-logo" value="logo" checked>
+                  <label for="lm-logo">🏠 Logo completo</label>
+                </span>
+                <span class="radio-chip">
+                  <input type="radio" name="logoMode" id="lm-isotipo" value="isotipo">
+                  <label for="lm-isotipo">🏡 Iso Casita</label>
+                </span>
+                <span class="radio-chip">
+                  <input type="radio" name="logoMode" id="lm-circle" value="iso-circle">
+                  <label for="lm-circle">⚪ Iso Sello Blanco</label>
+                </span>
+                <span class="radio-chip">
+                  <input type="radio" name="logoMode" id="lm-navy" value="iso-navy">
+                  <label for="lm-navy">🔵 Iso Sello Azul</label>
+                </span>
+                <span class="radio-chip">
+                  <input type="radio" name="logoMode" id="lm-none" value="none">
+                  <label for="lm-none">🚫 Sin logo</label>
+                </span>
+              </div>
+            </fieldset>
+
+            <div class="toggle-row">
+              <input type="checkbox" id="toggle-sticker" name="showSticker" checked>
+              <label for="toggle-sticker">Mostrar personaje sticker flotante</label>
+            </div>
+
+            <div class="field">
+              <label for="template-select">Plantilla (estilo referencia)</label>
+              <select id="template-select" name="template">
+                <option value="random">🎲 Aleatoria</option>
+                <option value="hearts-bar">1 · Barra lateral corazones pixel + Titular gigante</option>
+                <option value="dark-badges">2 · Dark Arcade + 3 Badges / Trofeos pixel</option>
+                <option value="checker-photo">3 · Foto arriba + Ajedrez verde + Palabra subrayada</option>
+                <option value="pink-ticker">4 · Rosa neón + Franja amarilla + Columnas verticales</option>
+                <option value="orange-blocks">5 · Bloques geométricos Naranja / Amarillo / Verde</option>
+                <option value="blue-giant">6 · Azul eléctrico gigante + Sticker trofeo amarillo</option>
+                <option value="dark-photo-strip">7 · Foto superior + Franja corazones + Texto highlight</option>
+                <option value="top-celebration">8 · Bloque Rosa gigante + Ajedrez multicolor</option>
+                <option value="mario-world">9 · Mundo Mario · Bloques ? + Tubo Verde + Estrella 3D</option>
+                <option value="pixel-3d-pop">10 · Pixel 3D Pop · Estrella + Globo ¡SÍ! + Flecha</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="input-eyebrow">Volanta / Etiqueta superior</label>
+              <input type="text" id="input-eyebrow" name="eyebrow" value="¡SANTA FE, PREPARATE!" maxlength="60">
+            </div>
+
+            <div class="field">
+              <label for="input-headline">Titular principal (usá Enter para saltos)</label>
+              <textarea id="input-headline" name="headline" rows="2" maxlength="90">VOLVÉ A
+FESTEJAR
+COMO EN CASA!</textarea>
+            </div>
+
+            <div class="field">
+              <label for="input-highlight">Palabra destacada (bloque de color)</label>
+              <input type="text" id="input-highlight" name="highlight" value="COMO EN CASA" maxlength="40">
+            </div>
+
+            <div class="field">
+              <label for="input-body">Texto secundario / detalles</label>
+              <textarea id="input-body" name="body" rows="3" maxlength="200">Arcade, pool, metegol, pelotero, escenario para 30 chicos y merienda incluida para 20.</textarea>
+            </div>
+
+            <div class="field">
+              <label for="input-cta">Etiqueta CTA / Horario / Pie</label>
+              <input type="text" id="input-cta" name="cta" value="CONSULTÁ TURNOS Y FECHA →" maxlength="60">
+            </div>
+
+            <div class="field">
+              <label>Textos rápidos de Alejandra (Santa Fe)</label>
+              <div class="preset-pills" id="copy-presets"></div>
+            </div>
+
+            <div class="field">
+              <label>Personajes flotantes / stickers (12)</label>
+              <div class="sticker-picker" id="sticker-picker"></div>
+            </div>
+
+            <div class="field">
+              <label>Fotos reales del lugar (74) — clic para cambiar</label>
+              <div class="photo-picker" id="photo-picker"></div>
+            </div>
+
+            <div style="display:flex;gap:0.55rem;flex-wrap:wrap;padding-top:0.25rem">
+              <button type="button" class="btn is-yellow" id="btn-random-one" style="flex:1">🎲 Nuevo diseño random</button>
+              <button type="button" class="btn is-green" id="btn-download-one" style="flex:1">⬇ Descargar PNG</button>
+            </div>
+          </form>
+
+          <div class="stage-panel">
+            <div class="stage-toolbar">
+              <div class="stage-meta" id="stage-meta">Plantilla activa: <strong>Cargando…</strong></div>
+              <div style="display:flex;gap:0.5rem;flex-wrap:wrap">
+                <button type="button" class="btn is-yellow" id="btn-swap-sticker">⭐ Otro sticker</button>
+                <button type="button" class="btn is-blue" id="btn-swap-photo">🖼 Otra foto</button>
+              </div>
+            </div>
+
+            <div class="canvas-frame">
+              <canvas id="main-canvas" width="1080" height="1080"></canvas>
+            </div>
+
+            <div class="photo-adjust-bar" id="photo-adjust-bar" data-has-photo="true">
+              <span class="photo-adjust-hint">✋ Arrastrá la foto en el diseño para acomodarla</span>
+              <label class="zoom-control" for="photo-zoom-range">
+                Zoom <strong id="photo-zoom-val">100%</strong>
+                <input type="range" id="photo-zoom-range" min="100" max="220" step="5" value="100">
+              </label>
+              <button type="button" class="btn is-ghost" id="btn-reset-photo" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.72rem">↺ Centrar foto</button>
+            </div>
+
+            <div class="live-status" id="studio-status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PANEL 2: INSTAGRAM FEED 3×3 + PROFILE AVATAR + HIGHLIGHTS IDEAS
+         ====================================================================== -->
+    <section class="studio-panel" id="panel-feed" role="tabpanel" aria-labelledby="tab-feed" hidden="until-found">
+      <div class="panel-inner">
+        <div class="ig-layout">
+          <!-- Live Instagram Mobile Profile Mockup -->
+          <div class="ig-phone" aria-label="Vista previa del perfil de Instagram">
+            <div class="ig-top">
+              <span>lacasafantastica.sf ▾</span>
+              <span>☰</span>
+            </div>
+
+            <div class="ig-profile-head">
+              <div class="ig-avatar-ring">
+                <canvas id="ig-profile-avatar" width="400" height="400"></canvas>
+              </div>
+              <div class="ig-stats">
+                <div><strong>9</strong>posts</div>
+                <div><strong>1.4k</strong>seguidores</div>
+                <div><strong>180</strong>seguidos</div>
+              </div>
+            </div>
+
+            <div class="ig-bio">
+              <b>La Casa Fantástica · Santa Fe</b>
+              🏡 Volvé a festejar como en casa<br>
+              🎮 Arcade · Pool · Metegol · Tejos · Pelotero · Inflable<br>
+              🎤 Escenario + Karaoke (30) · 🍔 Merienda incluida (20)<br>
+              <a href="#panel-studio">📩 Consultá turnos y reservá tu fecha ↓</a>
+            </div>
+
+            <!-- 5 Story Highlights Circles -->
+            <div class="ig-highlights" id="ig-highlights"></div>
+
+            <!-- 3x3 Harmonized Brutalist Pixel Feed -->
+            <div class="ig-feed-grid" id="ig-feed-grid"></div>
+          </div>
+
+          <!-- Profile Picture Ideas & Highlight Cover Downloader -->
+          <div class="kit-section">
+            <div class="kit-box">
+              <h3>1 · Ideas de Foto de Perfil (Descargables 1080×1080)</h3>
+              <p>Elegí un concepto para previsualizarlo en el círculo de Instagram y descargalo en alta resolución.</p>
+              <div class="avatar-options" id="avatar-options"></div>
+              <div style="margin-top:0.9rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+                <button type="button" class="btn is-green" id="btn-download-avatar">⬇ Descargar foto de perfil PNG</button>
+                <button type="button" class="btn is-yellow" id="btn-regen-feed">🎲 Generar nuevo Feed 3×3 random</button>
+              </div>
+            </div>
+
+            <div class="kit-box">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;margin-bottom:0.5rem">
+                <h3 style="margin:0">2 · Portadas de Stories Destacadas (5 Covers Pixel)</h3>
+                <button type="button" class="btn is-yellow" id="btn-regen-highlights">🎲 Variar colores de portadas</button>
+              </div>
+              <p>Pensadas para ordenar las consultas de madres y padres en Santa Fe: <strong>Juegos · Escenario · Merienda · El Salón · Turnos</strong>. Usan íconos pixel art gamer con combinaciones aleatorias de la paleta del logo. Hacé clic en cualquiera para descargar su PNG (1080×1080).</p>
+              <div class="highlight-pack-grid" id="highlight-pack-grid"></div>
+            </div>
+
+            <div class="kit-box">
+              <h3>3 · Estrategia del Feed 3×3</h3>
+              <p>Cada vez que actualizás la página (F5) o tocás <strong>Randomizar</strong>, se genera una grilla nueva combinando las 10 plantillas gamer (incluyendo <em>Mundo Mario</em> y <em>Pixel 3D Pop</em>) con la paleta oficial del logo de La Casa Fantástica y tipografía <strong>Neon Block</strong>. Tocá cualquier cuadrado del feed para abrirlo en el editor o descargarlo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PANEL 3: RANDOM STORIES 9:16 PACK (4 READY TO DOWNLOAD)
+         ====================================================================== -->
+    <section class="studio-panel" id="panel-stories" role="tabpanel" aria-labelledby="tab-stories" hidden="until-found">
+      <div class="panel-inner">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem">
+          <div>
+            <h2 style="margin:0;font-family:var(--font-display);text-transform:uppercase;color:var(--px-yellow)">Pack de Stories 9:16 (1080×1920)</h2>
+            <p style="margin:0.25rem 0 0;color:var(--ui-muted);font-size:0.9rem">Generación aleatoria lista para subir a Instagram Stories. Podés abrir cualquiera en el editor para cambiar el texto.</p>
+          </div>
+          <button type="button" class="btn is-yellow" id="btn-regen-stories">🎲 Generar 4 Stories nuevas</button>
+        </div>
+        <div class="stories-grid" id="stories-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      /* ======================================================================
+         1. LOCAL ASSETS & SANTA FE BRAND COPY PRESETS
+         ====================================================================== */
+      const VENUE_PHOTO_FILES = [
+        "WhatsApp Image 2026-11-26 at 6.25.25 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.25 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.25 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.26 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.26 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.26 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.26 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.30 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.30 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.30 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.31 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.31 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.31 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.31 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.32 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.32 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.32 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.32 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.32 PM (4).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.33 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.33 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.33 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.33 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.34 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.34 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.34 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.34 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.34 PM (4).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.35 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.35 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.35 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.35 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.36 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.36 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.36 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.36 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.36 PM (4).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.37 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.37 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.37 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.37 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.38 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.38 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.38 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.38 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.39 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.39 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.39 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.39 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.39 PM (4).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.40 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.40 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.40 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.40 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.41 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.41 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.41 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.41 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.42 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.42 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.42 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.42 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.42 PM (4).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.43 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.43 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.43 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.43 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.44 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.44 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.44 PM (2).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.44 PM (3).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.45 PM.jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.45 PM (1).jpeg",
+        "WhatsApp Image 2026-11-26 at 6.25.45 PM (2).jpeg"
+      ];
+
+      const PHOTOS = VENUE_PHOTO_FILES.map((file, i) => ({
+        id: `foto-${String(i + 1).padStart(2, "0")}`,
+        label: `Foto #${String(i + 1).padStart(2, "0")}`,
+        src: `assets/fotos/${encodeURIComponent(file)}`,
+        mode: "cover"
+      }));
+
+      const COPY_PRESETS = [
+        {
+          name: "Lanzamiento Santa Fe",
+          eyebrow: "¡SANTA FE, PREPARATE!",
+          headline: "VOLVÉ A\nFESTEJAR\nCOMO EN CASA!",
+          highlight: "COMO EN CASA",
+          body: "Una casa entera de diversión, juegos para todas las edades y comodidades para festejar sin preocupaciones.",
+          cta: "CONSULTÁ TURNOS Y FECHA →"
+        },
+        {
+          name: "Todos los Juegos",
+          eyebrow: "DIVERSIÓN POR TODOS LADOS",
+          headline: "ARCADE,\nPOOL Y\nPELOTERO!",
+          highlight: "PELOTERO!",
+          body: "Arcade • Pool • Metegol • Tejos • Pichines • Pelotero • Inflable saltarín • Sala blanda • Plaza privada.",
+          cta: "JUEGOS PARA TODAS LAS EDADES →"
+        },
+        {
+          name: "Escenario & Karaoke",
+          eyebrow: "SALÓN CLIMATIZADO",
+          headline: "TU FIESTA\nTIENE\nESCENARIO!",
+          highlight: "ESCENARIO!",
+          body: "Completamente equipado para el momento de la torta, shows en vivo y karaoke. Capacidad para 30 chicos.",
+          cta: "CAPACIDAD 30 CHICOS →"
+        },
+        {
+          name: "Merienda Incluida",
+          eyebrow: "VA POR NUESTRA CUENTA",
+          headline: "MERIENDA\nINCLUIDA\nPARA 20!",
+          highlight: "PARA 20!",
+          body: "Comedor infantil especialmente preparado con panchos, saladitas y bebidas incluidas para 20 chicos.",
+          cta: "RESERVÁ TU TURNO HOY →"
+        },
+        {
+          name: "Cumples de Antes",
+          eyebrow: "LA MAGIA DE ESTAR JUNTOS",
+          headline: "LA MISMA\nEMOCIÓN\nDE SIEMPRE",
+          highlight: "DE SIEMPRE",
+          body: "Guirnaldas, globos en las puertas, risas y personas queridas reunidas. La comodidad de hoy.",
+          cta: "TU PRÓXIMO CUMPLE EMPIEZA ACÁ →"
+        },
+        {
+          name: "Espacio Privado",
+          eyebrow: "PENSADO PARA VOS",
+          headline: "PRIVADO,\nCÁLIDO Y\nCLIMATIZADO",
+          highlight: "CLIMATIZADO",
+          body: "Para que los chicos se diviertan a lo grande y los grandes vuelvan a disfrutar sin preocupaciones.",
+          cta: "ESCRIBINOS POR TURNOS →"
+        },
+        {
+          name: "Top 3 Comodidades",
+          eyebrow: "QUÉ NOS HACE ESPECIALES",
+          headline: "TOP 3\nDE TU\nFIESTA",
+          highlight: "TOP 3",
+          body: "#1 Juegos para todas las edades • #2 Escenario y karaoke (30) • #3 Merienda incluida (20).",
+          cta: "SANTA FE · RESERVÁ AHORA →"
+        },
+        {
+          name: "Turnos Abiertos",
+          eyebrow: "AGENDA ABIERTA · SANTA FE",
+          headline: "¡NO BUSQUES\nMÁS!\nRESERVÁ HOY",
+          highlight: "RESERVÁ HOY",
+          body: "Reuní todo lo que soñás para un cumpleaños inolvidable en un solo lugar.",
+          cta: "DM O WHATSAPP PARA TURNOS →"
+        },
+        {
+          name: "Sala Blanda & Plaza",
+          eyebrow: "PARA LOS MÁS PEQUES",
+          headline: "SALA BLANDA\n& PLAZA\nPRIVADA",
+          highlight: "PRIVADA",
+          body: "Espacios seguros, cuidados y llenos de color para jugar, trepar y compartir en familia.",
+          cta: "VENÍ A CONOCERLA →"
+        }
+      ];
+
+      const PALETTES = [
+        {
+          name: "Logo La Casa",
+          primary: "#00AEEF",   // Celeste vivo del logo
+          accent: "#00C853",    // Verde vivo del logo
+          pop: "#FFD200",       // Amarillo brillante del logo
+          hot: "#FF1E1E",       // Rojo principal del logo
+          alt: "#00AEEF",       // Celeste secundario para bloques llamativos
+          dark: "#081A4B"       // Azul marino profundo del interior del logo
+        }
+      ];
+
+      const FONT_PAIRS = [
+        {
+          id: "neon",
+          name: "Neon Block (Bungee + Chakra)",
+          display: '"Bungee", sans-serif',
+          body: '"Chakra Petch", sans-serif',
+          displayWeight: "400",
+          bodyWeight: "700",
+          displayScale: 0.88,
+          marioStyle: false
+        }
+      ];
+
+      const TEMPLATES = [
+        { id: "hearts-bar", name: "Barra Corazones + Titular" },
+        { id: "dark-badges", name: "Dark Arcade + 3 Trofeos" },
+        { id: "checker-photo", name: "Foto + Ajedrez + Subrayado" },
+        { id: "pink-ticker", name: "Rosa Neón + Franja + Columnas" },
+        { id: "orange-blocks", name: "Bloques Naranja / Verde" },
+        { id: "blue-giant", name: "Azul Gigante + Sticker" },
+        { id: "dark-photo-strip", name: "Foto + Franja Pixel + Dark" },
+        { id: "top-celebration", name: "Bloque Celeste + Ajedrez Multi" },
+        { id: "mario-world", name: "Mundo Mario · Bloques ? + Tubo" },
+        { id: "pixel-3d-pop", name: "Pixel 3D Pop · Estrella + ¡SÍ!" }
+      ];
+
+      const HIGHLIGHT_SPECS = [
+        { label: "Juegos", icon: "gamepad", bg: "#00AEEF", fg: "#FFD200", corner: "#00C853" },
+        { label: "Escenario", icon: "star", bg: "#FF1E1E", fg: "#FFD200", corner: "#00AEEF" },
+        { label: "Merienda", icon: "heart", bg: "#00C853", fg: "#081A4B", corner: "#FFD200" },
+        { label: "El Salón", icon: "house", bg: "#FFD200", fg: "#081A4B", corner: "#FF1E1E" },
+        { label: "Turnos", icon: "trophy", bg: "#081A4B", fg: "#FFD200", corner: "#00AEEF" }
+      ];
+
+      const AVATAR_SPECS = [
+        { id: "isotipo-claro", label: "Isotipo Claro", bg: "#FFFFFF", accent: "#00AEEF", corner: "#FF1E1E", type: "isotipo", darkMode: false, cleanBg: true },
+        { id: "isotipo-oscuro", label: "Isotipo Azul", bg: "#081A4B", accent: "#00AEEF", corner: "#FF1E1E", type: "isotipo", darkMode: true, cleanBg: true },
+        { id: "logo-yellow", label: "Logo + Amarillo", bg: "#FFD200", accent: "#00AEEF", corner: "#FF1E1E", type: "logo" },
+        { id: "chispa-blue", label: "Mago + Celeste", bg: "#00AEEF", accent: "#FFD200", corner: "#00C853", type: "chispa" },
+        { id: "pixel-dark", label: "LCF Azul Noche", bg: "#081A4B", accent: "#00C853", corner: "#FF1E1E", type: "pixel-badge" }
+      ];
+
+      /* Preload images cleanly */
+      const imgCache = new Map();
+      function loadImage(src) {
+        if (imgCache.has(src)) return imgCache.get(src);
+        const promise = new Promise(resolve => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = src;
+        });
+        imgCache.set(src, promise);
+        return promise;
+      }
+
+      const logoSrc = "assets/primaria/logo.webp";
+      const chispaSrc = "assets/primaria/don-chispa.webp";
+
+      /* 12 Floating Character Stickers from assets/personajes/ */
+      const STICKERS = [
+        { id: "mario-salto", label: "Mario Saltando", file: "WhatsApp Image 2026-11-27 at 1.04.15 PM.jpeg", bgMode: "corner", tol: 38 },
+        { id: "estrella-3d", label: "Estrella 3D", file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (1).jpeg", bgMode: "corner", tol: 40 },
+        { id: "honguito", label: "Honguito Rojo", file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (3).jpeg", bgMode: "corner", tol: 38 },
+        { id: "bloque-3d", label: "Bloque ? 3D", file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (1).jpeg", bgMode: "corner", tol: 38 },
+        { id: "mario-saludo", label: "Mario Sticker", file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (2).jpeg", bgMode: "corner", tol: 30, alreadyDieCut: true },
+        { id: "rey-boo", label: "Rey Boo", file: "WhatsApp Image 2026-11-27 at 1.04.13 PM.jpeg", bgMode: "corner", tol: 32 },
+        { id: "bob-omb", label: "Bob-omb", file: "WhatsApp Image 2026-11-27 at 1.04.14 PM.jpeg", bgMode: "corner", tol: 38 },
+        { id: "estrella-pop", label: "Estrella Pop", file: "WhatsApp Image 2026-11-27 at 1.04.12 PM.jpeg", bgMode: "corner", tol: 38 },
+        { id: "nube", label: "Nube Mario", file: "WhatsApp Image 2026-11-27 at 1.04.11 PM.jpeg", bgMode: "corner", tol: 36 },
+        { id: "bloque-plano", label: "Bloque ? Plano", file: "WhatsApp Image 2026-11-27 at 1.04.11 PM (1).jpeg", bgMode: "corner", tol: 36 },
+        { id: "mario-hongo", label: "Mario Honguito", file: "WhatsApp Image 2026-11-27 at 1.04.15 PM (1).jpeg", bgMode: "corner", tol: 36 },
+        { id: "mario-estrella", label: "Mario Estrella", file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (3).jpeg", bgMode: "checker", tol: 26 }
+      ].map(s => ({ ...s, src: `assets/personajes/${encodeURIComponent(s.file)}` }));
+
+      /* Edge-connected BFS cutout engine: removes outer white/gray/checker JPEG bg while preserving white interiors (Cloud, Boo, Gloves!) */
+      const stickerCutoutCache = new Map();
+      async function loadStickerCutout(spec) {
+        if (!spec) return null;
+        if (stickerCutoutCache.has(spec.id)) return stickerCutoutCache.get(spec.id);
+        const promise = (async () => {
+          const img = await loadImage(spec.src);
+          if (!img) return null;
+          const maxDim = 480;
+          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+
+          const off = document.createElement("canvas");
+          off.width = w;
+          off.height = h;
+          const octx = off.getContext("2d", { willReadFrequently: true });
+          octx.drawImage(img, 0, 0, w, h);
+
+          let imgData;
+          try {
+            imgData = octx.getImageData(0, 0, w, h);
+          } catch (_) {
+            return off;
+          }
+          const d = imgData.data;
+          const total = w * h;
+          const visited = new Uint8Array(total);
+          const bgMask = new Uint8Array(total);
+          const queue = new Int32Array(total);
+          let qHead = 0, qTail = 0;
+
+          // Sample corner reference color slightly inset (4,4) so 1px dark JPEG borders never fool the bg detector
+          const refIdx = (Math.min(4, h - 1) * w + Math.min(4, w - 1)) * 4;
+          const br = d[refIdx], bg = d[refIdx + 1], bb = d[refIdx + 2];
+          const tol = spec.tol || 36;
+          const isBgPixel = idx => {
+            const p = idx * 4;
+            const r = d[p], g = d[p + 1], b = d[p + 2];
+            if (spec.bgMode === "checker") {
+              const mx = Math.max(r, g, b);
+              const mn = Math.min(r, g, b);
+              return (mx - mn) < 22 && mn > 135;
+            }
+            const dr = r - br, dg = g - bg, db = b - bb;
+            return (dr * dr + dg * dg + db * db) <= tol * tol * 3;
+          };
+
+          const tryPush = idx => {
+            if (!visited[idx] && isBgPixel(idx)) {
+              visited[idx] = 1;
+              bgMask[idx] = 1;
+              queue[qTail++] = idx;
+            }
+          };
+
+          // Seed BFS along outer 5px perimeter (and erase 1-2px JPEG frame noise on edges)
+          for (let m = 0; m < 5; m++) {
+            for (let x = m; x < w - m; x++) {
+              tryPush(m * w + x);
+              tryPush((h - 1 - m) * w + x);
+            }
+            for (let y = m; y < h - m; y++) {
+              tryPush(y * w + m);
+              tryPush(y * w + (w - 1 - m));
+            }
+          }
+
+          while (qHead < qTail) {
+            const cur = queue[qHead++];
+            const x = cur % w;
+            const y = (cur - x) / w;
+            if (x > 0) tryPush(cur - 1);
+            if (x < w - 1) tryPush(cur + 1);
+            if (y > 0) tryPush(cur - w);
+            if (y < h - 1) tryPush(cur + w);
+          }
+
+          // Clear exterior bg pixels + soft-feather 1px boundary ring
+          let minX = w, minY = h, maxX = 0, maxY = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const idx = y * w + x;
+              const p = idx * 4;
+              if (x < 3 || x >= w - 3 || y < 3 || y >= h - 3 || bgMask[idx]) {
+                d[p + 3] = 0;
+              } else {
+                // Check if adjacent to removed bg to gently smooth JPEG edge fringe
+                let bgNeighbors = 0;
+                if (x > 0 && bgMask[idx - 1]) bgNeighbors++;
+                if (x < w - 1 && bgMask[idx + 1]) bgNeighbors++;
+                if (y > 0 && bgMask[idx - w]) bgNeighbors++;
+                if (y < h - 1 && bgMask[idx + w]) bgNeighbors++;
+                if (bgNeighbors >= 2) {
+                  d[p + 3] = 165;
+                }
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          octx.putImageData(imgData, 0, 0);
+
+          if (maxX <= minX || maxY <= minY) return off;
+
+          // Trim tightly + add tiny padding for clean sticker halo
+          const pad = 14;
+          const tw = maxX - minX + 1;
+          const th = maxY - minY + 1;
+          const trimmed = document.createElement("canvas");
+          trimmed.width = tw + pad * 2;
+          trimmed.height = th + pad * 2;
+          const tctx = trimmed.getContext("2d");
+
+          if (!spec.alreadyDieCut) {
+            // Pre-bake crisp white vinyl die-cut sticker outline around cutout silhouette!
+            const sil = document.createElement("canvas");
+            sil.width = tw;
+            sil.height = th;
+            const sctx = sil.getContext("2d");
+            sctx.drawImage(off, minX, minY, tw, th, 0, 0, tw, th);
+            sctx.globalCompositeOperation = "source-in";
+            sctx.fillStyle = "#FFFFFF";
+            sctx.fillRect(0, 0, tw, th);
+
+            const ring = Math.max(5, Math.round(Math.max(tw, th) * 0.028));
+            for (let a = 0; a < 12; a++) {
+              const ang = (a / 12) * Math.PI * 2;
+              tctx.drawImage(sil, pad + Math.cos(ang) * ring, pad + Math.sin(ang) * ring);
+            }
+          }
+          tctx.drawImage(off, minX, minY, tw, th, pad, pad, tw, th);
+          return trimmed;
+        })();
+        stickerCutoutCache.set(spec.id, promise);
+        return promise;
+      }
+
+      /* Draw floating vinyl sticker with playful tilt & crisp drop shadow */
+      function drawFloatingSticker(ctx, cutout, cx, cy, maxSize, tiltRad = 0.08) {
+        if (!cutout) return;
+        const scale = maxSize / Math.max(cutout.width, cutout.height);
+        const dw = cutout.width * scale;
+        const dh = cutout.height * scale;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tiltRad);
+        ctx.shadowColor = "rgba(8, 26, 75, 0.45)";
+        ctx.shadowBlur = Math.max(8, Math.round(maxSize * 0.09));
+        ctx.shadowOffsetX = Math.round(maxSize * 0.025);
+        ctx.shadowOffsetY = Math.round(maxSize * 0.045);
+        ctx.drawImage(cutout, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      }
+
+      /* ======================================================================
+         2. PIXEL ART VECTOR HELPERS (Exact Arena Pixel Icons on Canvas)
+         ====================================================================== */
+      function drawPixelGrid(ctx, pattern, x, y, cell, color) {
+        ctx.fillStyle = color;
+        for (let r = 0; r < pattern.length; r++) {
+          const row = pattern[r];
+          for (let c = 0; c < row.length; c++) {
+            if (row[c] === "1") {
+              ctx.fillRect(Math.round(x + c * cell), Math.round(y + r * cell), Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      }
+
+      const PIXEL_HEART_OUTLINE = [
+        "011000110",
+        "100101001",
+        "100010001",
+        "100000001",
+        "010000010",
+        "001000100",
+        "000101000",
+        "000010000"
+      ];
+      const PIXEL_HEART_SOLID = [
+        "011000110",
+        "111101111",
+        "111111111",
+        "111111111",
+        "011111110",
+        "001111100",
+        "000111000",
+        "000010000"
+      ];
+      const PIXEL_ARROW = [
+        "0000100",
+        "0000110",
+        "1111111",
+        "0000110",
+        "0000100"
+      ];
+      const PIXEL_TROPHY = [
+        "0011111100",
+        "1111111111",
+        "1011111101",
+        "1011111101",
+        "0111111110",
+        "0001111000",
+        "0000110000",
+        "0011111100",
+        "0111111110"
+      ];
+      const PIXEL_STAR = [
+        "000010000",
+        "000111000",
+        "111111111",
+        "011111110",
+        "001111100",
+        "011000110",
+        "110000011"
+      ];
+      const PIXEL_SMILEY = [
+        "00111100",
+        "01000010",
+        "10100101",
+        "10000001",
+        "10100101",
+        "10011001",
+        "01000010",
+        "00111100"
+      ];
+      const PIXEL_HOUSE = [
+        "000010000",
+        "000111000",
+        "001111100",
+        "011111110",
+        "111111111",
+        "011111110",
+        "011000110",
+        "011000110",
+        "011111110"
+      ];
+      const PIXEL_GAMEPAD = [
+        "0011111100",
+        "0111111110",
+        "1101111011",
+        "1000110101",
+        "1101111011",
+        "1111001111",
+        "0110000110"
+      ];
+
+      function drawTrophyBadge(ctx, cx, cy, size, bgColor, label, ink = "#0A0A0A") {
+        const cell = size / 11;
+        // Bold sticker halo
+        drawPixelGrid(ctx, PIXEL_TROPHY, cx - (10 * cell) / 2 - cell * 0.5, cy - (9 * cell) / 2 - cell * 0.5, cell * 1.1, bgColor);
+        drawPixelGrid(ctx, PIXEL_TROPHY, cx - (10 * cell) / 2, cy - (9 * cell) / 2, cell, ink);
+        drawPixelGrid(ctx, PIXEL_TROPHY, cx - (10 * cell * 0.72) / 2, cy - (9 * cell * 0.72) / 2 - cell * 0.3, cell * 0.72, bgColor);
+        if (label) {
+          ctx.fillStyle = ink;
+          ctx.font = `900 ${Math.round(size * 0.24)}px "Archivo Black", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(label, cx, cy - size * 0.14);
+        }
+      }
+
+      function drawSmileySticker(ctx, cx, cy, r, bg = "#FFE600", fg = "#0A0A0A") {
+        ctx.save();
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.fill();
+        const cell = (r * 1.45) / 8;
+        drawPixelGrid(ctx, PIXEL_SMILEY, cx - cell * 4, cy - cell * 4, cell, fg);
+        ctx.restore();
+      }
+
+      function drawCheckerStrip(ctx, x, y, cols, rows, cell, c1, c2) {
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            ctx.fillStyle = (r + c) % 2 === 0 ? c1 : c2;
+            ctx.fillRect(x + c * cell, y + r * cell, cell + 0.5, cell + 0.5);
+          }
+        }
+      }
+
+      function drawImageFit(ctx, img, x, y, w, h, mode = "cover", bg = "#0A0A0A") {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.fillStyle = bg;
+        ctx.fillRect(x, y, w, h);
+        if (img) {
+          const ir = img.naturalWidth / img.naturalHeight;
+          const br = w / h;
+          const zoom = Math.max(1, Math.min(2.4, Number(ctx._photoZoom) || 1));
+          const panX = Math.max(-1, Math.min(1, Number(ctx._photoPanX) || 0));
+          const panY = Math.max(-1, Math.min(1, Number(ctx._photoPanY) || 0));
+          let dw, dh, dx, dy, maxShiftX = 0, maxShiftY = 0;
+          if (mode === "contain") {
+            if (ir > br) { dw = w * 0.86 * zoom; dh = dw / ir; }
+            else { dh = h * 0.86 * zoom; dw = dh * ir; }
+            maxShiftX = Math.max(w * 0.25, Math.abs(dw - w) / 2);
+            maxShiftY = Math.max(h * 0.25, Math.abs(dh - h) / 2);
+            dx = x + (w - dw) / 2 + panX * maxShiftX;
+            dy = y + (h - dh) / 2 + panY * maxShiftY;
+          } else {
+            if (ir > br) { dh = h * zoom; dw = dh * ir; }
+            else { dw = w * zoom; dh = dw / ir; }
+            maxShiftX = Math.max(0, (dw - w) / 2);
+            maxShiftY = Math.max(0, (dh - h) / 2);
+            dx = x + (w - dw) / 2 + panX * maxShiftX;
+            dy = y + (h - dh) / 2 + panY * maxShiftY;
+          }
+          ctx.drawImage(img, dx, dy, dw, dh);
+          if (ctx.canvas) {
+            ctx.canvas._photoDragMeta = { x, y, w, h, maxShiftX, maxShiftY, ir, br };
+          }
+        }
+        ctx.restore();
+      }
+
+      function wrapLines(ctx, text, maxWidth) {
+        const paragraphs = String(text || "").split("\n");
+        const lines = [];
+        for (const para of paragraphs) {
+          const words = para.trim().split(/\s+/).filter(Boolean);
+          if (!words.length) continue;
+          let line = words[0];
+          for (let i = 1; i < words.length; i++) {
+            const test = line + " " + words[i];
+            if (ctx.measureText(test).width <= maxWidth) {
+              line = test;
+            } else {
+              lines.push(line);
+              line = words[i];
+            }
+          }
+          lines.push(line);
+        }
+        return lines;
+      }
+
+      function fitFontSize(ctx, text, maxWidth, startSize, minSize, fontFamily = '"Archivo Black", sans-serif', weight = "900") {
+        let size = startSize;
+        while (size > minSize) {
+          ctx.font = `${weight} ${Math.round(size)}px ${fontFamily}`;
+          if (ctx.measureText(text).width <= maxWidth) return Math.round(size);
+          size -= 3;
+        }
+        return Math.max(10, Math.round(minSize));
+      }
+
+      function drawBrandMark(ctx, x, y, size, color = "#0A0A0A", fp = FONT_PAIRS[0]) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.font = `${fp.bodyWeight} ${Math.round(size * 0.34)}px ${fp.body}`;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillText("LA CASA", x, y);
+        ctx.font = `${fp.displayWeight} ${Math.round(size * 0.42 * fp.displayScale)}px ${fp.display}`;
+        ctx.fillText("FANTÁSTICA", x, y + size * 0.36);
+        ctx.restore();
+      }
+
+      const MARIO_LETTER_COLORS = ["#E52521", "#049CD8", "#FBD000", "#43B047"];
+
+      /* Classic Super Mario Bros multicolor chunky outlined lettering (like FELIZ CUMPLEAÑOS reference) */
+      function drawMarioLine(ctx, text, x, y, maxW, fontSize, fontFamily, fontWeight = "400", colorOffset = 0) {
+        const str = String(text || "");
+        if (!str.trim()) return;
+        ctx.save();
+        ctx.font = `${fontWeight} ${Math.round(fontSize)}px ${fontFamily}`;
+        const chars = [...str];
+        const spacing = fontSize * 0.04;
+        const widths = chars.map(ch => (ch === " " ? fontSize * 0.34 : ctx.measureText(ch).width));
+        const rawW = widths.reduce((a, b) => a + b, 0) + Math.max(0, chars.length - 1) * spacing;
+        const scaleX = maxW && rawW > maxW ? maxW / rawW : 1;
+        const totalW = rawW * scaleX;
+
+        const align = ctx.textAlign || "left";
+        const baseline = ctx.textBaseline || "top";
+        let startX = x;
+        if (align === "center") startX = x - totalW / 2;
+        else if (align === "right") startX = x - totalW;
+
+        let midY = y;
+        if (baseline === "top") midY = y + fontSize * 0.52;
+        else if (baseline === "bottom") midY = y - fontSize * 0.48;
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.lineJoin = "round";
+        ctx.miterLimit = 2;
+
+        // First pass: solid black 3D backing & thick contour behind all letters (so outlines fuse cleanly)
+        let cx = startX;
+        let ci = colorOffset;
+        const items = [];
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          const cw = widths[i] * scaleX;
+          if (ch !== " ") {
+            const tilt = (ci % 2 === 0 ? -0.055 : 0.055);
+            const bob = (ci % 3 === 1 ? -0.045 : 0.02) * fontSize;
+            items.push({ ch, x: cx + cw / 2, y: midY + bob, tilt, color: MARIO_LETTER_COLORS[ci % MARIO_LETTER_COLORS.length] });
+            ci++;
+          }
+          cx += cw + spacing * scaleX;
+        }
+
+        const shadowDx = fontSize * 0.075;
+        const shadowDy = fontSize * 0.11;
+        const strokeW = Math.max(4, fontSize * 0.21);
+
+        // Pass 1: hard black drop-shadow silhouette
+        for (const it of items) {
+          ctx.save();
+          ctx.translate(it.x + shadowDx, it.y + shadowDy);
+          ctx.scale(scaleX, 1);
+          ctx.rotate(it.tilt);
+          ctx.strokeStyle = "#0A0A0A";
+          ctx.fillStyle = "#0A0A0A";
+          ctx.lineWidth = strokeW;
+          ctx.strokeText(it.ch, 0, 0);
+          ctx.fillText(it.ch, 0, 0);
+          ctx.restore();
+        }
+        // Pass 2: thick black contour
+        for (const it of items) {
+          ctx.save();
+          ctx.translate(it.x, it.y);
+          ctx.scale(scaleX, 1);
+          ctx.rotate(it.tilt);
+          ctx.strokeStyle = "#0A0A0A";
+          ctx.lineWidth = strokeW;
+          ctx.strokeText(it.ch, 0, 0);
+          ctx.restore();
+        }
+        // Pass 3: vibrant Mario primary letter fills
+        for (const it of items) {
+          ctx.save();
+          ctx.translate(it.x, it.y);
+          ctx.scale(scaleX, 1);
+          ctx.rotate(it.tilt);
+          ctx.fillStyle = it.color;
+          ctx.fillText(it.ch, 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+      }
+
+      /* Classic Super Mario "?" Gold Question Block */
+      function drawQuestionBlock(ctx, x, y, size) {
+        ctx.save();
+        const b = Math.max(4, Math.round(size * 0.08));
+        ctx.fillStyle = "#0A0A0A";
+        ctx.fillRect(x, y, size, size);
+        ctx.fillStyle = "#FBD000";
+        ctx.fillRect(x + b, y + b, size - b * 2, size - b * 2);
+        // Top-left bevel shine & bottom-right amber shade
+        ctx.fillStyle = "#FFF28A";
+        ctx.fillRect(x + b, y + b, size - b * 2, b * 0.7);
+        ctx.fillRect(x + b, y + b, b * 0.7, size - b * 2);
+        ctx.fillStyle = "#E08E00";
+        ctx.fillRect(x + b, y + size - b * 1.7, size - b * 2, b * 0.7);
+        ctx.fillRect(x + size - b * 1.7, y + b, b * 0.7, size - b * 2);
+        // 4 corner pixel rivets
+        const rv = Math.max(3, Math.round(size * 0.075));
+        const rOff = b + Math.round(size * 0.07);
+        ctx.fillStyle = "#0A0A0A";
+        ctx.fillRect(x + rOff, y + rOff, rv, rv);
+        ctx.fillRect(x + size - rOff - rv, y + rOff, rv, rv);
+        ctx.fillRect(x + rOff, y + size - rOff - rv, rv, rv);
+        ctx.fillRect(x + size - rOff - rv, y + size - rOff - rv, rv, rv);
+        // Bold pixel "?"
+        ctx.fillStyle = "#0A0A0A";
+        ctx.font = `400 ${Math.round(size * 0.56)}px "Press Start 2P", "Bungee", monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("?", x + size / 2 + size * 0.02, y + size * 0.56);
+        ctx.restore();
+      }
+
+      /* Classic Green Warp Pipe */
+      function drawWarpPipe(ctx, x, y, w, h) {
+        ctx.save();
+        const b = Math.max(4, Math.round(w * 0.065));
+        const lipH = Math.min(Math.round(h * 0.34), Math.round(w * 0.36));
+        const bodyInset = Math.round(w * 0.09);
+
+        // Pipe body
+        ctx.fillStyle = "#0A0A0A";
+        ctx.fillRect(x + bodyInset, y + lipH - b, w - bodyInset * 2, h - lipH + b);
+        ctx.fillStyle = "#43B047";
+        ctx.fillRect(x + bodyInset + b, y + lipH, w - bodyInset * 2 - b * 2, h - lipH - b);
+        // Body vertical shading strips
+        ctx.fillStyle = "#7BE34E";
+        ctx.fillRect(x + bodyInset + b + Math.round(w * 0.07), y + lipH, Math.round(w * 0.12), h - lipH - b);
+        ctx.fillStyle = "#1E7827";
+        ctx.fillRect(x + w - bodyInset - b - Math.round(w * 0.16), y + lipH, Math.round(w * 0.16), h - lipH - b);
+
+        // Top wider lip
+        ctx.fillStyle = "#0A0A0A";
+        ctx.fillRect(x, y, w, lipH);
+        ctx.fillStyle = "#43B047";
+        ctx.fillRect(x + b, y + b, w - b * 2, lipH - b * 2);
+        ctx.fillStyle = "#7BE34E";
+        ctx.fillRect(x + b + Math.round(w * 0.08), y + b, Math.round(w * 0.14), lipH - b * 2);
+        ctx.fillStyle = "#1E7827";
+        ctx.fillRect(x + w - b - Math.round(w * 0.18), y + b, Math.round(w * 0.18), lipH - b * 2);
+        ctx.restore();
+      }
+
+      /* 8-Bit Mario Power-Up Mushroom */
+      const PIXEL_MUSHROOM = [
+        "000KKKKKK000",
+        "00KRRYYRRK00",
+        "0KRRRYYRRRK0",
+        "KYYRRRRRRYYK",
+        "KYYRRRRRRYYK",
+        "KRRRRRRRRRRK",
+        "0KKKKKKKKKK0",
+        "00KPPKPKPK00",
+        "00KPPPPPPK00",
+        "000KKKKKK000"
+      ];
+      function drawPixelMushroom(ctx, x, y, size) {
+        const cell = size / 12;
+        const map = { K: "#0A0A0A", R: "#E52521", Y: "#FBD000", P: "#FFD49E" };
+        for (let r = 0; r < PIXEL_MUSHROOM.length; r++) {
+          for (let c = 0; c < PIXEL_MUSHROOM[r].length; c++) {
+            const col = map[PIXEL_MUSHROOM[r][c]];
+            if (col) {
+              ctx.fillStyle = col;
+              ctx.fillRect(x + c * cell, y + r * cell, cell + 0.6, cell + 0.6);
+            }
+          }
+        }
+      }
+
+      /* 3D Extruded Kawaii Pixel Star (inspired by Pixel 3D reference) */
+      const PIXEL_STAR_3D = [
+        "00000KK00000",
+        "0000KYYK0000",
+        "0000KYYK0000",
+        "KKKKKYYKKKKK",
+        "KYYYYYYYYYYK",
+        "0KYYKYYKYYK0",
+        "00KYKYYKYK00",
+        "00KPYYYYPK00",
+        "00KYYYYYYK00",
+        "0KYYYYYYYYK0",
+        "0KYYKKKKYYK0",
+        "0KKK0000KKK0"
+      ];
+      function drawPixel3DStar(ctx, cx, cy, size) {
+        ctx.save();
+        const cell = size / 12;
+        const ox = cx - (12 * cell) / 2;
+        const oy = cy - (12 * cell) / 2;
+        // 3D voxel extrusion depth layers
+        for (let d = 3; d >= 1; d--) {
+          const dx = d * cell * 0.42;
+          const dy = d * cell * 0.34;
+          for (let r = 0; r < PIXEL_STAR_3D.length; r++) {
+            for (let c = 0; c < PIXEL_STAR_3D[r].length; c++) {
+              if (PIXEL_STAR_3D[r][c] !== "0") {
+                ctx.fillStyle = d === 3 ? "#11131A" : "#252936";
+                ctx.fillRect(ox + c * cell + dx, oy + r * cell + dy, cell + 0.6, cell + 0.6);
+              }
+            }
+          }
+        }
+        // Front face
+        const map = { K: "#0A0A0A", Y: "#FFE600", P: "#FF7BE5" };
+        for (let r = 0; r < PIXEL_STAR_3D.length; r++) {
+          for (let c = 0; c < PIXEL_STAR_3D[r].length; c++) {
+            const col = map[PIXEL_STAR_3D[r][c]];
+            if (col) {
+              ctx.fillStyle = col;
+              ctx.fillRect(ox + c * cell, oy + r * cell, cell + 0.6, cell + 0.6);
+            }
+          }
+        }
+        ctx.restore();
+      }
+
+      /* 3D Extruded Pixel Speech Bubble ("¡SÍ!" / "YES!") */
+      function drawPixel3DSpeech(ctx, cx, cy, w, h, label = "¡SÍ!") {
+        ctx.save();
+        const b = Math.max(4, Math.round(w * 0.055));
+        const x = cx - w / 2;
+        const y = cy - h / 2;
+        const tailW = Math.round(w * 0.16);
+        const tailH = Math.round(h * 0.28);
+
+        // 3D voxel extruded shadow
+        for (let d = 3; d >= 1; d--) {
+          const dx = d * b * 0.7;
+          const dy = d * b * 0.55;
+          ctx.fillStyle = d === 3 ? "#0A0A0A" : "#242834";
+          ctx.fillRect(x + dx, y + dy, w, h);
+          ctx.fillRect(x + w * 0.25 + dx, y + h + dy, tailW, tailH);
+        }
+        // Main crisp black outline + white bubble interior
+        ctx.fillStyle = "#0A0A0A";
+        ctx.fillRect(x, y, w, h);
+        ctx.fillRect(x + w * 0.25, y + h - b, tailW, tailH + b);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(x + b, y + b, w - b * 2, h - b * 2);
+        ctx.fillRect(x + w * 0.25 + b, y + h - b, tailW - b * 2, tailH);
+
+        ctx.fillStyle = "#0A0A0A";
+        ctx.font = `400 ${Math.round(h * 0.46)}px "Press Start 2P", monospace`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, cx, cy + h * 0.04, w - b * 4);
+        ctx.restore();
+      }
+
+      /* 3D Extruded Diagonal Pixel Arrow */
+      const PIXEL_DIAG_ARROW = [
+        "000111111",
+        "000011111",
+        "000111111",
+        "001111011",
+        "011110011",
+        "111100001",
+        "011000000"
+      ];
+      function drawPixel3DArrow(ctx, cx, cy, size, faceColor = "#FF54EB", sideColor = "#B81EA6") {
+        ctx.save();
+        const cell = size / 9;
+        const ox = cx - (9 * cell) / 2;
+        const oy = cy - (7 * cell) / 2;
+        for (let d = 3; d >= 1; d--) {
+          drawPixelGrid(ctx, PIXEL_DIAG_ARROW, ox + d * cell * 0.35, oy + d * cell * 0.35, cell, sideColor);
+        }
+        drawPixelGrid(ctx, PIXEL_DIAG_ARROW, ox, oy, cell, faceColor);
+        ctx.restore();
+      }
+
+      const loadedFontPairs = new Set();
+      async function ensureFontPairLoaded(fp) {
+        if (!document.fonts || loadedFontPairs.has(fp.id)) return;
+        try {
+          await Promise.all([
+            document.fonts.load(`${fp.displayWeight} 48px ${fp.display}`),
+            document.fonts.load(`${fp.bodyWeight} 24px ${fp.body}`),
+            document.fonts.load(`500 24px ${fp.body}`)
+          ]);
+        } catch (_) {}
+        loadedFontPairs.add(fp.id);
+      }
+
+      const brandMarkCache = new Map();
+      async function getBrandMarkAsset(mode) {
+        if (!mode || mode === "none") return null;
+        if (mode === "logo") return loadImage(logoSrc);
+        if (brandMarkCache.has(mode)) return brandMarkCache.get(mode);
+
+        const cv = document.createElement("canvas");
+        cv.width = 460;
+        cv.height = 360;
+        // Expose naturalWidth/naturalHeight so all template aspect-ratio calculations work identically to HTMLImageElement
+        cv.naturalWidth = 460;
+        cv.naturalHeight = 360;
+        const cctx = cv.getContext("2d");
+
+        if (mode === "isotipo") {
+          // Draw white vinyl die-cut halo behind the house isotipo so it pops cleanly on ANY color background
+          const tmp = document.createElement("canvas");
+          tmp.width = 460;
+          tmp.height = 360;
+          const tctx = tmp.getContext("2d");
+          drawBrandIsotipo(tctx, 230, 184, 330, false);
+
+          const sil = document.createElement("canvas");
+          sil.width = 460;
+          sil.height = 360;
+          const sctx = sil.getContext("2d");
+          sctx.drawImage(tmp, 0, 0);
+          sctx.globalCompositeOperation = "source-in";
+          sctx.fillStyle = "#FFFFFF";
+          sctx.fillRect(0, 0, 460, 360);
+
+          const ring = 14;
+          for (let a = 0; a < 16; a++) {
+            const ang = (a / 16) * Math.PI * 2;
+            cctx.drawImage(sil, Math.cos(ang) * ring, Math.sin(ang) * ring);
+          }
+          cctx.drawImage(tmp, 0, 0);
+        } else if (mode === "iso-circle") {
+          // Crisp white circular stamp with navy outline + Brand Isotipo
+          cctx.save();
+          cctx.fillStyle = "#FFFFFF";
+          cctx.beginPath();
+          cctx.arc(230, 180, 162, 0, Math.PI * 2);
+          cctx.fill();
+          cctx.strokeStyle = "#081A4B";
+          cctx.lineWidth = 12;
+          cctx.stroke();
+          cctx.restore();
+          drawBrandIsotipo(cctx, 230, 184, 245, false);
+        } else if (mode === "iso-navy") {
+          // Deep navy circular stamp with yellow border + bright Brand Isotipo
+          cctx.save();
+          cctx.fillStyle = "#081A4B";
+          cctx.beginPath();
+          cctx.arc(230, 180, 162, 0, Math.PI * 2);
+          cctx.fill();
+          cctx.strokeStyle = "#FFD200";
+          cctx.lineWidth = 12;
+          cctx.stroke();
+          cctx.restore();
+          drawBrandIsotipo(cctx, 230, 184, 245, true);
+        }
+
+        brandMarkCache.set(mode, cv);
+        return cv;
+      }
+
+      /* ======================================================================
+         3. CORE RENDERER — 10 TEMPLATES (ARENA PIXEL + MARIO BROS + PIXEL 3D)
+         Supports Logo La Casa palette, Neon Block typography & 5 Logo/Isotipo modes
+         ====================================================================== */
+      async function renderDesign(canvas, cfg) {
+        const ctx = canvas.getContext("2d");
+        const W = canvas.width;
+        const H = canvas.height;
+        canvas._photoDragMeta = null;
+        ctx._photoPanX = Number(cfg.photoPanX) || 0;
+        ctx._photoPanY = Number(cfg.photoPanY) || 0;
+        ctx._photoZoom = Math.max(1, Math.min(2.4, Number(cfg.photoZoom) || 1));
+        const isTall = H > W * 1.3;
+        const pal = PALETTES[(cfg.paletteIdx ?? 0) % PALETTES.length];
+        const fp = FONT_PAIRS[(cfg.fontPairIdx ?? 0) % FONT_PAIRS.length];
+        const logoMode = cfg.logoMode || (cfg.showLogo === false ? "none" : "logo");
+        const showLogo = logoMode !== "none";
+        const showSticker = cfg.showSticker !== false;
+        const stickerSpec = STICKERS[(cfg.stickerIdx ?? 0) % STICKERS.length];
+        await ensureFontPairLoaded(fp);
+        const dFont = sz => `${fp.displayWeight} ${Math.max(12, Math.round(sz * fp.displayScale))}px ${fp.display}`;
+        const bFont = (sz, w = fp.bodyWeight) => `${w} ${Math.max(11, Math.round(sz))}px ${fp.body}`;
+        const fitDisplay = (txt, maxW, sz, minSz) => {
+          const s = fitFontSize(ctx, txt, maxW, Math.round(sz * fp.displayScale), Math.round(minSz * fp.displayScale), fp.display, fp.displayWeight);
+          ctx.font = `${fp.displayWeight} ${s}px ${fp.display}`;
+          return s;
+        };
+        const fitBody = (txt, maxW, sz, minSz) => {
+          const s = fitFontSize(ctx, txt, maxW, Math.round(sz), Math.round(minSz), fp.body, fp.bodyWeight);
+          ctx.font = `${fp.bodyWeight} ${s}px ${fp.body}`;
+          return s;
+        };
+        const drawHeadLine = (txt, x, y, maxW, fillColor, sizePx, colorOffset = 0) => {
+          if (fp.marioStyle) {
+            drawMarioLine(ctx, txt, x, y, maxW, sizePx, fp.display, fp.displayWeight, colorOffset);
+          } else {
+            ctx.fillStyle = fillColor;
+            ctx.fillText(txt, x, y, maxW);
+          }
+        };
+
+        const photoMeta = PHOTOS[cfg.photoIdx % PHOTOS.length];
+        const [photoImg, logoImg, stickerCutout] = await Promise.all([
+          loadImage(photoMeta.src),
+          showLogo ? getBrandMarkAsset(logoMode) : Promise.resolve(null),
+          showSticker ? loadStickerCutout(stickerSpec) : Promise.resolve(null)
+        ]);
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, W, H);
+
+        const headLines = String(cfg.headline || "VOLVÉ A\nFESTEJAR").toUpperCase().split("\n").filter(Boolean);
+        const eyebrow = String(cfg.eyebrow || "").toUpperCase();
+        const body = String(cfg.body || "");
+        const cta = String(cfg.cta || "").toUpperCase();
+        const highlight = String(cfg.highlight || "").toUpperCase().trim();
+        const darkBg = pal.dark || "#0A0A0A";
+
+        const tpl = cfg.template;
+
+        if (tpl === "hearts-bar") {
+          // TEMPLATE 1: Left Color Bar with Pixel Hearts + Giant Gamer Headline + Accent Footer Band
+          const sideW = Math.round(W * 0.21);
+          const footerH = Math.round(H * (isTall ? 0.2 : 0.24));
+
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(0, 0, sideW, H);
+          const heartCount = isTall ? 9 : 5;
+          const cell = Math.round(sideW * 0.068);
+          const stepY = H / heartCount;
+          for (let i = 0; i < heartCount; i++) {
+            drawPixelGrid(ctx, PIXEL_HEART_OUTLINE, (sideW - cell * 9) / 2, stepY * i + (stepY - cell * 8) / 2, cell, "#FFFFFF");
+          }
+
+          const mainX = sideW + Math.round(W * 0.062);
+          const mainW = W - mainX - Math.round(W * 0.055);
+
+          if (isTall) {
+            const phH = Math.round(H * 0.27);
+            drawImageFit(ctx, photoImg, sideW, 0, W - sideW, phH, photoMeta.mode, pal.pop);
+            ctx.fillStyle = darkBg;
+            ctx.fillRect(sideW, phH - 12, W - sideW, 12);
+          }
+
+          const topStart = isTall ? Math.round(H * 0.31) : Math.round(H * 0.07);
+          ctx.fillStyle = pal.primary;
+          ctx.font = bFont(W * 0.032);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillText(eyebrow, mainX, topStart, mainW);
+
+          const baseHSize = Math.round(W * (headLines.length > 3 ? 0.088 : 0.106));
+          ctx.font = dFont(baseHSize);
+          const actualH = Math.round(baseHSize * fp.displayScale);
+          ctx.fillStyle = darkBg;
+          let curY = topStart + Math.round(W * 0.062);
+          headLines.forEach((line, idx) => {
+            const maxLineW = idx === 1 ? mainW - Math.round(W * 0.14) : mainW;
+            ctx.fillText(line, mainX, curY, maxLineW);
+            if (idx === 1) {
+              const lw = Math.min(ctx.measureText(line).width, maxLineW);
+              const aCell = Math.max(4, Math.round(W * 0.012));
+              drawPixelGrid(ctx, PIXEL_ARROW, mainX + lw + Math.round(W * 0.022), curY + actualH * 0.22, aCell, pal.hot);
+            }
+            curY += Math.round(actualH * 1.18);
+          });
+
+          // Bottom Accent Band + Pop Corner Square
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(sideW, H - footerH, W - sideW, footerH);
+          const sq = Math.round(footerH * 0.48);
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(W - sq, H - sq, sq, sq);
+
+          ctx.fillStyle = "#0A0A0A";
+          ctx.font = bFont(W * 0.031);
+          const bodyWidth = showLogo ? (W - sideW - sq - 70) : (W - sideW - sq * 0.6 - 70);
+          const bLines = wrapLines(ctx, body.toUpperCase(), bodyWidth);
+          bLines.slice(0, 4).forEach((l, i) => {
+            ctx.fillText(l, mainX, H - footerH + Math.round(footerH * 0.18) + i * Math.round(W * 0.042));
+          });
+
+          if (showLogo && logoImg) {
+            ctx.drawImage(logoImg, W - sq + 8, H - sq + 14, sq - 16, (sq - 16) * (logoImg.naturalHeight / logoImg.naturalWidth));
+          } else {
+            drawPixelGrid(ctx, PIXEL_STAR, W - sq + sq * 0.24, H - sq + sq * 0.26, Math.max(4, Math.round(sq * 0.06)), darkBg);
+          }
+
+        } else if (tpl === "dark-badges") {
+          // TEMPLATE 2: Dark Canvas + Hot Top Bar + 3 Cascading Pixel Trophies
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(0, 0, W, H);
+
+          const topH = Math.round(H * (isTall ? 0.13 : 0.175));
+          ctx.fillStyle = pal.hot;
+          ctx.fillRect(0, 0, W, topH);
+
+          const bannerTxt = eyebrow || "NOVEDAD!";
+          fitDisplay(bannerTxt, W - 76, W * 0.105, 28);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(bannerTxt, W / 2, topH * 0.56);
+
+          if (isTall) {
+            const pH = Math.round(H * 0.24);
+            const pY = H - pH - 122;
+            drawImageFit(ctx, photoImg, 54, pY, W - 108, pH, photoMeta.mode, "#1a1a1a");
+            ctx.strokeStyle = pal.pop;
+            ctx.lineWidth = 8;
+            ctx.strokeRect(54, pY, W - 108, pH);
+          }
+
+          const pad = Math.round(W * 0.068);
+          const colMaxW = Math.round(W * 0.53);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillStyle = "#FFFFFF";
+          const baseH = Math.round(W * 0.066);
+          ctx.font = dFont(baseH);
+          const actH = Math.round(baseH * fp.displayScale);
+          let y = topH + Math.round(H * 0.055);
+          headLines.slice(0, 4).forEach(line => {
+            ctx.fillText(line, pad, y, colMaxW);
+            y += Math.round(actH * 1.24);
+          });
+
+          y += 22;
+          ctx.font = bFont(W * 0.032, "500");
+          ctx.fillStyle = "rgba(255,255,255,0.9)";
+          const bLines = wrapLines(ctx, body.toUpperCase(), colMaxW);
+          bLines.slice(0, isTall ? 7 : 5).forEach(line => {
+            ctx.fillText(line, pad, y);
+            y += Math.round(W * 0.044);
+          });
+
+          const tSize = Math.round(W * 0.205);
+          const baseY = topH + Math.round(H * (isTall ? 0.12 : 0.145));
+          const gapY = Math.round(W * 0.215);
+          drawTrophyBadge(ctx, W * 0.77, baseY, tSize, pal.pop, "#1");
+          drawTrophyBadge(ctx, W * 0.83, baseY + gapY, tSize, pal.accent, "#2");
+          drawTrophyBadge(ctx, W * 0.77, baseY + gapY * 2, tSize, pal.hot, "#3");
+
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(0, H - 84, W, 84);
+          ctx.fillStyle = "#0A0A0A";
+          fitDisplay(cta || "SANTA FE · RESERVÁ TU TURNO", W - 76, W * 0.036, 18);
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(cta || "SANTA FE · RESERVÁ TU TURNO", W / 2, H - 42);
+
+        } else if (tpl === "checker-photo") {
+          // TEMPLATE 3: Photo Top + Checkerboard + Highlighted Keyword + Pixel Heart
+          const photoH = Math.round(H * (isTall ? 0.34 : 0.29));
+          drawImageFit(ctx, photoImg, 0, 0, W, photoH, photoMeta.mode, darkBg);
+
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(0, 0, Math.round(W * 0.105), Math.round(W * 0.105));
+
+          const cell = Math.round(W * 0.095);
+          drawCheckerStrip(ctx, 0, photoH, 3, 2, cell, pal.accent, "#FFFFFF");
+          drawCheckerStrip(ctx, 0, H - cell * 2, 2, 2, cell, "#FFFFFF", pal.accent);
+
+          const tx = Math.round(W * 0.19);
+          const ty = photoH + cell * 1.45;
+          const headMaxW = Math.round(W * 0.56);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillStyle = darkBg;
+          ctx.font = bFont(W * 0.03);
+          ctx.fillText(eyebrow, tx, ty - 46, W - tx - 48);
+
+          const fBase = Math.round(W * 0.078);
+          ctx.font = dFont(fBase);
+          const fAct = Math.round(fBase * fp.displayScale);
+          let cy = ty;
+          headLines.slice(0, 4).forEach((line, idx) => {
+            const isHi = (highlight && line.includes(highlight)) || (!highlight && idx === 1);
+            const drawW = Math.min(ctx.measureText(line).width, headMaxW);
+            if (isHi) {
+              ctx.fillStyle = pal.accent;
+              ctx.fillRect(tx - 12, cy - 6, drawW + 24, fAct + 12);
+            }
+            ctx.fillStyle = darkBg;
+            ctx.fillText(line, tx, cy, headMaxW);
+            cy += Math.round(fAct * 1.28);
+          });
+
+          ctx.save();
+          ctx.translate(W * 0.87, ty + fAct * 1.25);
+          ctx.rotate(0.18);
+          drawPixelGrid(ctx, PIXEL_HEART_SOLID, -54, -48, 12, pal.hot);
+          drawPixelGrid(ctx, PIXEL_HEART_OUTLINE, -54, -48, 12, darkBg);
+          ctx.restore();
+
+          const lw = Math.round(W * 0.2);
+          const bodyMaxW = showLogo ? (W - tx - lw - 70) : (W - tx - 60);
+          ctx.fillStyle = darkBg;
+          ctx.font = bFont(W * 0.031, "500");
+          const bLines = wrapLines(ctx, body, bodyMaxW);
+          let by = cy + 24;
+          bLines.slice(0, isTall ? 7 : 4).forEach(l => {
+            ctx.fillText(l, tx, by);
+            by += Math.round(W * 0.043);
+          });
+
+          if (showLogo && logoImg) {
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W - lw - 36, H - lh - 30, lw, lh);
+          }
+
+        } else if (tpl === "pink-ticker") {
+          // TEMPLATE 4: Vibrant Alt/Pink Upper Half + Yellow Smiley Ticker + Vertical Columns + Photo
+          const splitY = Math.round(H * (isTall ? 0.36 : 0.49));
+          const tickerH = Math.round(W * 0.075);
+
+          ctx.fillStyle = pal.alt;
+          ctx.fillRect(0, 0, W, splitY);
+
+          const pad = Math.round(W * 0.068);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.font = bFont(W * 0.032);
+          ctx.fillText(eyebrow, pad, pad * 0.78, W - pad * 2);
+
+          const hBase = Math.round(W * 0.082);
+          ctx.font = dFont(hBase);
+          const hAct = Math.round(hBase * fp.displayScale);
+          let hy = pad + 56;
+          headLines.forEach((line, idx) => {
+            if (idx === headLines.length - 1) {
+              const tw = Math.min(ctx.measureText(line).width, W - pad * 2);
+              ctx.fillStyle = darkBg;
+              ctx.fillRect(pad - 10, hy - 6, tw + 20, hAct + 12);
+              ctx.fillStyle = "#FFFFFF";
+            } else {
+              ctx.fillStyle = "#0A0A0A";
+            }
+            ctx.fillText(line, pad, hy, W - pad * 2);
+            hy += Math.round(hAct * 1.24);
+          });
+
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(0, splitY, W, tickerH);
+          const smR = Math.round(W * 0.02);
+          drawSmileySticker(ctx, Math.round(W * 0.05), splitY + tickerH / 2, smR, pal.pop, "#0A0A0A");
+          drawSmileySticker(ctx, Math.round(W * 0.1), splitY + tickerH / 2, smR, pal.pop, "#0A0A0A");
+          drawSmileySticker(ctx, Math.round(W * 0.15), splitY + tickerH / 2, smR, pal.pop, "#0A0A0A");
+
+          const tickerText = "SANTA FE  //  JUEGOS + ESCENARIO  //  " + cta.replace(/\s*→\s*$/, "");
+          const tickerX = Math.round(W * 0.2);
+          const tickerMaxW = W - tickerX - Math.round(W * 0.035);
+          fitBody(tickerText, tickerMaxW, W * 0.026, 11);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.textBaseline = "middle";
+          ctx.fillText(tickerText, tickerX, splitY + tickerH / 2, tickerMaxW);
+
+          const botY = splitY + tickerH;
+          const botH = H - botY;
+          const stripW = Math.round(W * 0.105);
+
+          const strips = [
+            { bg: darkBg, fg: "#FFFFFF", txt: "ARCADE?" },
+            { bg: pal.alt, fg: "#0A0A0A", txt: "SHOWS?" },
+            { bg: darkBg, fg: "#FFFFFF", txt: "MERIENDA?" }
+          ];
+          strips.forEach((s, i) => {
+            ctx.fillStyle = s.bg;
+            ctx.fillRect(i * stripW, botY, stripW, botH);
+            ctx.save();
+            ctx.translate(i * stripW + stripW / 2, botY + botH * 0.5);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillStyle = s.fg;
+            ctx.font = dFont(W * 0.042);
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(s.txt, 0, 0, botH - 40);
+            ctx.restore();
+          });
+
+          const midX = stripW * 3;
+          const midW = Math.round(W * 0.36);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(midX, botY, midW, botH);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.font = bFont(W * 0.031);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const bLines = wrapLines(ctx, body.toUpperCase(), midW - 44);
+          bLines.slice(0, isTall ? 10 : 7).forEach((l, i) => {
+            ctx.fillText(l, midX + 22, botY + 34 + i * Math.round(W * 0.044));
+          });
+
+          const rightX = midX + midW;
+          drawImageFit(ctx, photoImg, rightX, botY, W - rightX, botH, photoMeta.mode, darkBg);
+          if (showLogo && logoImg) {
+            const lw = Math.round((W - rightX) * 0.65);
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, rightX + 20, H - lh - 24, lw, lh);
+          }
+
+        } else if (tpl === "orange-blocks") {
+          // TEMPLATE 5: Modular Geometric Blocks (Hot / Pop / Accent / Dark)
+          ctx.fillStyle = pal.hot;
+          ctx.fillRect(0, 0, W, H);
+
+          const m = Math.round(W * 0.06);
+          const yBoxW = Math.round(W * 0.37);
+          const yBoxH = Math.round(H * 0.22);
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(W - yBoxW - m, m, yBoxW, yBoxH);
+          if (showLogo && logoImg) {
+            const lw = yBoxW * 0.72;
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W - yBoxW - m + (yBoxW - lw) / 2, m + (yBoxH - lh) / 2, lw, lh);
+          } else {
+            // Gamer pixel trophy / gamepad graphic when logo is hidden
+            const cell = Math.max(6, Math.round((yBoxW * 0.52) / 10));
+            drawPixelGrid(ctx, PIXEL_GAMEPAD, W - yBoxW - m + (yBoxW - cell * 10) / 2, m + (yBoxH - cell * 7) / 2, cell, darkBg);
+          }
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = bFont(W * 0.052);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const topLines = wrapLines(ctx, eyebrow || "SANTA FE · CUMPLEAÑOS", W - yBoxW - m * 2.5);
+          topLines.slice(0, 2).forEach((l, i) => {
+            ctx.fillText(l, m, m + 20 + i * Math.round(W * 0.062));
+          });
+
+          const greenY = m + yBoxH + 10;
+          const greenH = Math.round(H * 0.175);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(m, greenY, W - m * 2, greenH);
+          const greenTxt = headLines.join(" ");
+          const greenMaxW = W - m * 2 - Math.round(W * 0.06);
+          fitDisplay(greenTxt, greenMaxW, W * 0.082, W * 0.028);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(greenTxt, W / 2, greenY + greenH / 2, greenMaxW);
+
+          const lowY = greenY + greenH + 24;
+          const lowH = H - lowY - 68;
+          const halfW = Math.round(W * 0.5);
+
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(0, lowY, halfW, lowH);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = bFont(W * 0.033);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const bLines = wrapLines(ctx, body.toUpperCase(), halfW - 92);
+          bLines.slice(0, isTall ? 9 : 5).forEach((l, i) => {
+            ctx.fillText(l, 42, lowY + 38 + i * Math.round(W * 0.044));
+          });
+
+          const rightX = halfW;
+          const rightW = W - halfW;
+          const photoH = Math.round(lowH * 0.56);
+          drawImageFit(ctx, photoImg, rightX, lowY, rightW, photoH, photoMeta.mode, darkBg);
+
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(rightX, lowY + photoH, rightW * 0.78, lowH - photoH);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.font = dFont(W * 0.034);
+          const ctaLines = wrapLines(ctx, cta, rightW * 0.66);
+          ctaLines.slice(0, 3).forEach((l, i) => {
+            ctx.fillText(l, rightX + 26, lowY + photoH + 26 + i * Math.round(W * 0.042));
+          });
+
+          ctx.fillStyle = "#FFFFFF";
+          const arrowBoxX = rightX + rightW * 0.78;
+          const arrowBoxW = rightW * 0.22;
+          const arrowBoxH = lowH - photoH;
+          ctx.fillRect(arrowBoxX, lowY + photoH, arrowBoxW, arrowBoxH);
+          const aCell = Math.max(5, Math.floor((arrowBoxW * 0.54) / 7));
+          drawPixelGrid(ctx, PIXEL_ARROW, arrowBoxX + (arrowBoxW - aCell * 7) / 2, lowY + photoH + (arrowBoxH - aCell * 5) / 2, aCell, "#0A0A0A");
+
+          drawSmileySticker(ctx, halfW, H - 34, 30, pal.pop, "#0A0A0A");
+
+        } else if (tpl === "blue-giant") {
+          // TEMPLATE 6: Top Split Band + Black Subbar + Giant Primary Block + Trophy Sticker
+          const topH = Math.round(H * (isTall ? 0.145 : 0.19));
+          const barH = Math.round(H * (isTall ? 0.075 : 0.1));
+
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, W * 0.34, topH);
+          ctx.fillStyle = pal.hot;
+          ctx.fillRect(W * 0.34, 0, W * 0.66, topH);
+
+          if (showLogo && logoImg) {
+            const lw = W * 0.24;
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W * 0.05, (topH - lh) / 2, lw, lh);
+          } else {
+            const gCell = Math.max(5, Math.round((W * 0.22) / 10));
+            drawPixelGrid(ctx, PIXEL_GAMEPAD, W * 0.06, (topH - gCell * 7) / 2, gCell, pal.primary);
+          }
+
+          drawSmileySticker(ctx, W * 0.43, topH * 0.5, Math.round(W * 0.056), pal.pop, "#0A0A0A");
+
+          ctx.fillStyle = "#0A0A0A";
+          ctx.font = bFont(W * 0.031);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const eLines = wrapLines(ctx, eyebrow || "SANTA FE · CUMPLEAÑOS", W * 0.42);
+          eLines.slice(0, 2).forEach((l, i) => {
+            ctx.fillText(l, W * 0.53, topH * 0.26 + i * 40);
+          });
+
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(0, topH, W * 0.68, barH);
+          ctx.fillStyle = "#FFFFFF";
+          fitBody(cta || "VOLVÉ A FESTEJAR", W * 0.6, W * 0.032, 16);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(cta || "VOLVÉ A FESTEJAR", 48, topH + barH / 2);
+
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(0, topH + barH, W, H - topH - barH);
+
+          ctx.fillStyle = "#FFFFFF";
+          const giantBase = Math.round(W * (isTall ? 0.125 : 0.132));
+          ctx.font = dFont(giantBase);
+          const giantAct = Math.round(giantBase * fp.displayScale);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const gPad = Math.round(W * 0.045);
+          let gy = topH + barH + Math.round(H * 0.035);
+          headLines.slice(0, 3).forEach(line => {
+            ctx.fillText(line, gPad, gy, W * 0.6);
+            gy += Math.round(giantAct * 1.15);
+          });
+
+          drawTrophyBadge(ctx, W * 0.85, topH + barH + giantAct * 1.35, Math.round(W * 0.19), pal.pop, "★");
+
+          ctx.fillStyle = pal.pop;
+          ctx.font = bFont(W * 0.033);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const bMaxW6 = (!isTall && showSticker) ? Math.round(W * 0.65) : (W - 96);
+          const bLines = wrapLines(ctx, body.toUpperCase(), bMaxW6);
+          const bStart = gy + 24;
+          bLines.slice(0, isTall ? 4 : 3).forEach((l, i) => {
+            ctx.fillText(l, 48, bStart + i * 44);
+          });
+
+          if (isTall) {
+            const phY = Math.max(bStart + bLines.slice(0, 4).length * 44 + 34, Math.round(H * 0.67));
+            const phH = H - phY - 52;
+            if (phH > 120) {
+              drawImageFit(ctx, photoImg, 48, phY, W - 96, phH, photoMeta.mode, darkBg);
+              ctx.strokeStyle = pal.pop;
+              ctx.lineWidth = 10;
+              ctx.strokeRect(48, phY, W - 96, phH);
+            }
+          }
+
+        } else if (tpl === "dark-photo-strip") {
+          // TEMPLATE 7: Photo Top + Yellow Heart/Star Strip + Dark Canvas + Highlighted Keywords
+          const photoH = Math.round(H * (isTall ? 0.32 : 0.27));
+          const stripH = Math.round(W * 0.095);
+
+          drawImageFit(ctx, photoImg, 0, 0, W, photoH, photoMeta.mode, darkBg);
+
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(0, photoH, W, stripH);
+          const count = 8;
+          const step = W / count;
+          for (let i = 0; i < count; i++) {
+            const cx = step * i + step / 2;
+            const cy = photoH + stripH / 2;
+            if (i % 2 === 0) {
+              drawPixelGrid(ctx, PIXEL_HEART_OUTLINE, cx - 22, cy - 20, 5, "#0A0A0A");
+            } else {
+              drawPixelGrid(ctx, PIXEL_STAR, cx - 22, cy - 18, 5, "#0A0A0A");
+            }
+          }
+
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(0, photoH + stripH, W, H - photoH - stripH);
+
+          const pad = Math.round(W * 0.085);
+          let y = photoH + stripH + Math.round(H * 0.065);
+
+          ctx.fillStyle = pal.pop;
+          ctx.font = bFont(W * 0.032);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillText(eyebrow, pad, y, W - pad * 2);
+          y += Math.round(H * 0.052);
+
+          const fBase = Math.round(W * (isTall ? 0.08 : 0.072));
+          ctx.font = dFont(fBase);
+          const fAct = Math.round(fBase * fp.displayScale);
+          headLines.slice(0, 3).forEach((line, idx) => {
+            const isHi = (highlight && line.includes(highlight)) || (!highlight && idx === 1);
+            if (isHi) {
+              const tw = Math.min(ctx.measureText(line).width, W - pad * 2);
+              ctx.fillStyle = pal.alt;
+              ctx.fillRect(pad - 10, y - 4, tw + 20, fAct + 10);
+              ctx.fillStyle = "#0A0A0A";
+            } else {
+              ctx.fillStyle = "#FFFFFF";
+            }
+            ctx.fillText(line, pad, y, W - pad * 2);
+            y += Math.round(fAct * 1.24);
+          });
+
+          y += Math.round(H * 0.02);
+          const footY = H - Math.round(H * 0.095);
+          const lineStep = Math.round(W * 0.044);
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = bFont(W * 0.032, "500");
+          const bLines = wrapLines(ctx, body.toUpperCase(), W - pad * 2);
+          for (const l of bLines) {
+            if (y + lineStep > footY - 12) break;
+            ctx.fillText(l, pad, y);
+            y += lineStep;
+          }
+
+          const ctaMaxW = showLogo ? W * 0.56 : W - pad * 2;
+          const ctaSz7 = fitBody(cta, ctaMaxW, W * 0.032, W * 0.02);
+          ctx.fillStyle = pal.accent;
+          ctx.fillText(cta, pad, footY, ctaMaxW);
+          const cw = Math.min(ctx.measureText(cta).width, ctaMaxW);
+          ctx.fillRect(pad, footY + Math.round(ctaSz7 * 1.18), cw, Math.max(3, Math.round(W * 0.004)));
+
+          if (showLogo && logoImg) {
+            const lw = Math.round(W * 0.2);
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W - lw - pad * 0.65, H - lh - Math.round(H * 0.03), lw, lh);
+          }
+
+        } else if (tpl === "mario-world") {
+          // TEMPLATE 9: Mundo Mario · Logo La Casa Sky + "?" Question Blocks + Green Warp Pipe + 3D Star + Photo Cartridge
+          const pad = Math.round(W * 0.06);
+          const groundH = Math.round(H * (isTall ? 0.12 : 0.14));
+
+          // Sky blue background from Logo La Casa (#00AEEF)
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(0, 0, W, H);
+
+          // Top eyebrow pill bar in deep navy (#081A4B)
+          const pillH = Math.round(W * 0.072);
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(pad, pad, W - pad * 2, pillH);
+          ctx.fillStyle = pal.pop;
+          fitBody(eyebrow || "¡SANTA FE · MODO ARCADE!", W - pad * 2 - 36, W * 0.032, 14);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(eyebrow || "¡SANTA FE · MODO ARCADE!", pad + 20, pad + pillH / 2);
+
+          // Floating "?" blocks row & 8-bit mushroom accent
+          const qSize = Math.round(W * 0.115);
+          const qY = pad + pillH + Math.round(H * 0.025);
+          drawQuestionBlock(ctx, W - pad - qSize * 2.15, qY, qSize);
+          drawQuestionBlock(ctx, W - pad - qSize, qY, qSize);
+          drawPixelMushroom(ctx, W - pad - qSize * 3.15, qY + Math.round(qSize * 0.08), Math.round(qSize * 0.88));
+
+          // Bold Bungee headline with crisp thick dark outline + hard drop shadow (arcade punch)
+          const headY = qY + Math.round(qSize * 0.1);
+          const headMaxW = W - pad * 2 - qSize * 3.35;
+          const hBase = Math.round(W * (isTall ? 0.095 : 0.088));
+          ctx.font = dFont(hBase);
+          const hAct = Math.round(hBase * fp.displayScale);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          let cy = headY;
+          headLines.slice(0, 3).forEach((line, idx) => {
+            const lineMaxW = idx === 0 ? Math.max(W * 0.52, headMaxW) : W - pad * 2;
+            const fillCol = idx === 1 ? pal.pop : "#FFFFFF";
+            ctx.save();
+            ctx.lineJoin = "round";
+            ctx.lineWidth = Math.max(5, Math.round(hAct * 0.16));
+            ctx.strokeStyle = darkBg;
+            ctx.fillStyle = darkBg;
+            ctx.fillText(line, pad + 6, cy + 7, lineMaxW);
+            ctx.strokeText(line, pad, cy, lineMaxW);
+            ctx.fillStyle = fillCol;
+            ctx.fillText(line, pad, cy, lineMaxW);
+            ctx.restore();
+            cy += Math.round(hAct * 1.18);
+          });
+
+          // Photo cartridge window with thick black border + hard offset shadow
+          const pipeW = Math.round(W * 0.24);
+          const pipeH = Math.round(H * (isTall ? 0.21 : 0.27));
+          const cardY = Math.max(cy + Math.round(H * 0.022), qY + qSize + Math.round(H * 0.035));
+          const cardW = W - pad * 2 - (isTall ? 0 : Math.round(pipeW * 0.88));
+          const cardH = Math.max(Math.round(H * 0.24), H - groundH - cardY - Math.round(H * 0.145));
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(pad + 10, cardY + 10, cardW, cardH);
+          drawImageFit(ctx, photoImg, pad, cardY, cardW, cardH, photoMeta.mode, darkBg);
+          ctx.strokeStyle = darkBg;
+          ctx.lineWidth = Math.max(6, Math.round(W * 0.01));
+          ctx.strokeRect(pad, cardY, cardW, cardH);
+
+          // 3D Pixel Star overlapping top-left of photo card (leaves right Warp Pipe wide open for floating sticker!)
+          drawPixel3DStar(ctx, pad + Math.round(W * 0.04), cardY + Math.round(W * 0.035), Math.round(W * 0.16));
+
+          // Body text ribbon below photo card
+          const bodyY = cardY + cardH + Math.round(H * 0.02);
+          const bodyMaxW = isTall ? W - pad * 2 - pipeW * 0.95 : cardW;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = bFont(W * 0.0265);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const bLines = wrapLines(ctx, body.toUpperCase(), bodyMaxW);
+          bLines.slice(0, isTall ? 4 : 3).forEach((l, i) => {
+            ctx.fillText(l, pad, bodyY + i * Math.round(W * 0.035));
+          });
+
+          // Bottom ground strip in deep navy + green top grass band (Logo La Casa colors)
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(0, H - groundH, W, groundH);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(0, H - groundH, W, Math.round(groundH * 0.2));
+
+          // Green Warp Pipe rising from the ground on bottom-right
+          drawWarpPipe(ctx, W - pad - pipeW + 10, H - groundH - pipeH + Math.round(groundH * 0.24), pipeW, pipeH);
+
+          // CTA text in bottom bar
+          const ctaMaxW = showLogo ? W * 0.56 : W - pad * 2;
+          fitDisplay(cta || "RESERVÁ TU FECHA →", ctaMaxW, W * 0.036, 16);
+          ctx.fillStyle = pal.pop;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(cta || "RESERVÁ TU FECHA →", pad, H - groundH * 0.42, ctaMaxW);
+
+          if (showLogo && logoImg) {
+            const lw = Math.round(W * 0.22);
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W - lw - pad, H - lh - Math.round(groundH * 0.1), lw, lh);
+          }
+
+        } else if (tpl === "pixel-3d-pop") {
+          // TEMPLATE 10: Pixel 3D Pop · Sky Canvas + 3D Star + 3D "¡SÍ!" Bubble + 3D Arrow + Framed Photo
+          const pad = Math.round(W * 0.062);
+
+          // Crisp sky celeste background (#00AEEF) with dark navy bottom frame
+          ctx.fillStyle = pal.primary;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle pixel corner blocks in Logo La Casa red & green
+          const cBlk = Math.round(W * 0.075);
+          ctx.fillStyle = pal.hot;
+          ctx.fillRect(0, 0, cBlk, cBlk);
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(cBlk, 0, cBlk, cBlk);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(0, cBlk, cBlk, cBlk);
+
+          // Top eyebrow badge
+          ctx.fillStyle = darkBg;
+          ctx.font = bFont(W * 0.031);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillText(eyebrow || "LA CASA FANTÁSTICA · SANTA FE", cBlk * 2 + 18, Math.round(cBlk * 0.34), W - cBlk * 2 - pad - 18);
+
+          // Giant crisp headline card in white with thick dark 3D offset
+          const hStartY = Math.round(H * (isTall ? 0.11 : 0.125));
+          const hBase = Math.round(W * (isTall ? 0.105 : 0.095));
+          ctx.font = dFont(hBase);
+          const hAct = Math.round(hBase * fp.displayScale);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          let hy = hStartY;
+          headLines.slice(0, 3).forEach((line, idx) => {
+            const isHi = (highlight && line.includes(highlight)) || idx === 1;
+            const maxW = W - pad * 2 - (idx === 0 ? Math.round(W * 0.24) : 0);
+            const tw = Math.min(ctx.measureText(line).width, maxW);
+            if (isHi) {
+              ctx.fillStyle = darkBg;
+              ctx.fillRect(pad - 6, hy + 2, tw + 24, hAct + 12);
+              ctx.fillStyle = pal.pop;
+              ctx.fillRect(pad - 12, hy - 4, tw + 24, hAct + 12);
+              ctx.fillStyle = darkBg;
+            } else {
+              ctx.fillStyle = "#FFFFFF";
+            }
+            ctx.fillText(line, pad, hy, maxW);
+            hy += Math.round(hAct * 1.24);
+          });
+
+          // 3D Pixel "¡SÍ!" Speech Bubble top-right
+          drawPixel3DSpeech(ctx, W - pad - Math.round(W * 0.13), hStartY + Math.round(W * 0.06), Math.round(W * 0.24), Math.round(W * 0.125), "¡SÍ!");
+
+          // Central photo card with brutalist dark frame + 3D stickers floating around it
+          const photoY = Math.max(hy + Math.round(H * 0.05), Math.round(H * (isTall ? 0.36 : 0.45)));
+          const footerH = Math.round(H * (isTall ? 0.19 : 0.22));
+          const photoH = H - footerH - photoY - Math.round(H * 0.032);
+          const photoW = W - pad * 2;
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(pad + 12, photoY + 12, photoW, photoH);
+          drawImageFit(ctx, photoImg, pad, photoY, photoW, photoH, photoMeta.mode, darkBg);
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = Math.max(6, Math.round(W * 0.01));
+          ctx.strokeRect(pad, photoY, photoW, photoH);
+
+          // 3D Kawaii Star on left corner + 3D Red/Pop Arrow on right corner
+          drawPixel3DStar(ctx, pad + Math.round(W * 0.055), photoY + Math.round(W * 0.055), Math.round(W * 0.165));
+          drawPixel3DArrow(ctx, W - pad - Math.round(W * 0.06), photoY + photoH - Math.round(W * 0.04), Math.round(W * 0.15), pal.hot, "#9E0B0B");
+
+          // Bottom Navy Band with body copy, CTA & optional Logo
+          const fY = H - footerH;
+          ctx.fillStyle = darkBg;
+          ctx.fillRect(0, fY, W, footerH);
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(0, fY, W, Math.max(6, Math.round(W * 0.008)));
+
+          const footTextW = showLogo ? W - pad * 2 - Math.round(W * 0.25) : W - pad * 2;
+          ctx.fillStyle = "#FFFFFF";
+          ctx.font = bFont(W * 0.0255, "500");
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const bLines = wrapLines(ctx, body.toUpperCase(), footTextW);
+          bLines.slice(0, isTall ? 4 : 3).forEach((l, i) => {
+            ctx.fillText(l, pad, fY + Math.round(footerH * 0.14) + i * Math.round(W * 0.033));
+          });
+
+          fitDisplay(cta || "CONSULTÁ TURNOS →", footTextW, W * 0.032, 14);
+          ctx.fillStyle = pal.accent;
+          ctx.textBaseline = "bottom";
+          ctx.fillText(cta || "CONSULTÁ TURNOS →", pad, H - Math.round(footerH * 0.11), footTextW);
+
+          if (showLogo && logoImg) {
+            const lw = Math.round(W * 0.21);
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W - lw - pad, fY + (footerH - lh) / 2, lw, lh);
+          }
+
+        } else {
+          // TEMPLATE 8: Checkerboard Top/Bottom + Giant Alt Band + Massive Gamer Display + Trophy
+          const cSize = Math.round(W / 8);
+
+          drawCheckerStrip(ctx, 0, 0, 8, 2, cSize, pal.primary, pal.pop);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(cSize * 5, cSize, cSize, cSize);
+          ctx.fillRect(cSize * 7, 0, cSize, cSize);
+
+          const yHeadY = cSize * 1.2;
+          const yHeadH = Math.round(H * 0.13);
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(0, yHeadY, W, yHeadH);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.font = bFont(W * 0.042);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(eyebrow || "¡SANTA FE, PREPARATE!", 52, yHeadY + yHeadH / 2, W - 104);
+
+          const pinkY = yHeadY + yHeadH;
+          const pinkH = Math.round(H * (isTall ? 0.32 : 0.42));
+          ctx.fillStyle = pal.alt;
+          ctx.fillRect(0, pinkY, W, pinkH);
+
+          const centerLines = headLines.slice(0, 3);
+          const maxLineH = Math.floor((pinkH * 0.78) / Math.max(1, centerLines.length));
+          const bigAct = Math.min(Math.round(W * 0.132 * fp.displayScale), maxLineH);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.font = `${fp.displayWeight} ${bigAct}px ${fp.display}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const blockH = centerLines.length * bigAct * 1.15;
+          const startCenterY = pinkY + (pinkH - blockH) / 2 + bigAct * 0.55;
+          centerLines.forEach((line, idx) => {
+            ctx.fillText(line, W / 2, startCenterY + idx * bigAct * 1.15, W - Math.round(W * 0.14));
+          });
+
+          let nextY = pinkY + pinkH;
+          if (isTall) {
+            const pH = Math.round(H * 0.25);
+            drawImageFit(ctx, photoImg, 0, nextY, W, pH, photoMeta.mode, darkBg);
+            nextY += pH;
+          }
+
+          drawTrophyBadge(ctx, W * 0.87, pinkY + Math.round(pinkH * 0.22), Math.round(W * 0.155), pal.pop, "★");
+
+          const arrowBarH = Math.round(H * 0.095);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(0, nextY, W * 0.36, arrowBarH);
+          const arCell = Math.max(4, Math.round(W * 0.0075));
+          for (let i = 0; i < 3; i++) {
+            drawPixelGrid(ctx, PIXEL_ARROW, 34 + i * Math.round(W * 0.105), nextY + arrowBarH / 2 - arCell * 2.5, arCell, "#0A0A0A");
+          }
+
+          ctx.fillStyle = pal.pop;
+          ctx.fillRect(W * 0.36, nextY, W * 0.64, arrowBarH);
+          fitDisplay(cta, W * 0.56, W * 0.036, 16);
+          ctx.fillStyle = "#0A0A0A";
+          ctx.textAlign = "left";
+          ctx.textBaseline = "middle";
+          ctx.fillText(cta, W * 0.39, nextY + arrowBarH / 2);
+
+          const remY = nextY + arrowBarH;
+          drawCheckerStrip(ctx, 0, remY, 8, 3, cSize, pal.pop, pal.primary);
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(cSize * 5, remY, cSize * 3, H - remY);
+          if (showLogo && logoImg) {
+            const lw = Math.round(W * 0.24);
+            const lh = lw * (logoImg.naturalHeight / logoImg.naturalWidth);
+            ctx.drawImage(logoImg, W - lw - 34, H - lh - 20, lw, lh);
+          }
+        }
+
+        // Floating die-cut character sticker overlay (safe non-overlapping anchor per template)
+        if (showSticker && stickerCutout) {
+          const anchors = {
+            "hearts-bar":       { x: W * 0.87, y: isTall ? H * 0.27 : H * 0.14, sz: W * 0.21, tilt: 0.11 },
+            "dark-badges":      { x: W * 0.85, y: isTall ? H * 0.64 : H * 0.84, sz: W * 0.20, tilt: -0.09 },
+            "checker-photo":    { x: W * 0.88, y: isTall ? H * 0.34 : H * 0.28, sz: W * 0.21, tilt: 0.10 },
+            "pink-ticker":      { x: W * 0.87, y: isTall ? H * 0.68 : H * 0.68, sz: W * 0.21, tilt: -0.08 },
+            "orange-blocks":    { x: W * 0.87, y: isTall ? H * 0.62 : H * 0.61, sz: W * 0.20, tilt: 0.10 },
+            "blue-giant":       { x: W * 0.85, y: isTall ? H * 0.64 : H * 0.82, sz: W * 0.21, tilt: -0.10 },
+            "dark-photo-strip": { x: W * 0.86, y: isTall ? H * 0.31 : H * 0.26, sz: W * 0.22, tilt: 0.09 },
+            "mario-world":      { x: W * 0.83, y: isTall ? H * 0.65 : H * 0.56, sz: W * 0.23, tilt: -0.07 },
+            "pixel-3d-pop":     { x: W * 0.86, y: isTall ? H * 0.43 : H * 0.51, sz: W * 0.21, tilt: 0.08 },
+            "top-celebration":  { x: W * 0.14, y: isTall ? H * 0.90 : H * 0.88, sz: W * 0.20, tilt: -0.10 }
+          };
+          const a = anchors[tpl] || anchors["top-celebration"];
+          drawFloatingSticker(ctx, stickerCutout, a.x, a.y, a.sz, a.tilt);
+        }
+      }
+
+      /* ======================================================================
+         4. PROFILE AVATAR & HIGHLIGHT COVERS RENDERERS
+         ====================================================================== */
+      /* Vector Brand Isotipo: playful curved house + chimney + 4-pane brand color window */
+      function drawBrandIsotipo(ctx, cx, cy, size, darkMode = false) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        const u = size * 0.44; // normalized radius
+
+        // Outer playful rounded house outline path (with chimney on right slope)
+        function traceOuterHouse() {
+          ctx.beginPath();
+          // Roof peak
+          ctx.moveTo(0, -0.78 * u);
+          // Right roof slope to chimney
+          ctx.lineTo(0.32 * u, -0.50 * u);
+          ctx.lineTo(0.32 * u, -0.66 * u);
+          ctx.quadraticCurveTo(0.32 * u, -0.72 * u, 0.39 * u, -0.72 * u);
+          ctx.lineTo(0.54 * u, -0.72 * u);
+          ctx.quadraticCurveTo(0.61 * u, -0.72 * u, 0.61 * u, -0.66 * u);
+          ctx.lineTo(0.61 * u, -0.26 * u);
+          // Right eave curve
+          ctx.lineTo(0.84 * u, -0.05 * u);
+          ctx.quadraticCurveTo(0.95 * u, 0.06 * u, 0.85 * u, 0.21 * u);
+          ctx.quadraticCurveTo(0.76 * u, 0.32 * u, 0.65 * u, 0.29 * u);
+          // Right wall down
+          ctx.lineTo(0.65 * u, 0.56 * u);
+          ctx.quadraticCurveTo(0.65 * u, 0.72 * u, 0.48 * u, 0.72 * u);
+          // Bottom base across
+          ctx.lineTo(-0.48 * u, 0.72 * u);
+          ctx.quadraticCurveTo(-0.65 * u, 0.72 * u, -0.65 * u, 0.56 * u);
+          // Left wall up
+          ctx.lineTo(-0.65 * u, 0.29 * u);
+          ctx.quadraticCurveTo(-0.76 * u, 0.32 * u, -0.85 * u, 0.21 * u);
+          ctx.quadraticCurveTo(-0.95 * u, 0.06 * u, -0.84 * u, -0.05 * u);
+          ctx.closePath();
+        }
+
+        // Inner solid navy house silhouette
+        function traceInnerHouse() {
+          ctx.beginPath();
+          ctx.moveTo(0, -0.57 * u);
+          ctx.lineTo(0.56 * u, -0.06 * u);
+          ctx.quadraticCurveTo(0.60 * u, -0.01 * u, 0.55 * u, 0.05 * u);
+          ctx.lineTo(0.50 * u, 0.07 * u);
+          ctx.lineTo(0.50 * u, 0.46 * u);
+          ctx.quadraticCurveTo(0.50 * u, 0.57 * u, 0.38 * u, 0.57 * u);
+          ctx.lineTo(-0.38 * u, 0.57 * u);
+          ctx.quadraticCurveTo(-0.50 * u, 0.57 * u, -0.50 * u, 0.46 * u);
+          ctx.lineTo(-0.50 * u, 0.07 * u);
+          ctx.lineTo(-0.55 * u, 0.05 * u);
+          ctx.quadraticCurveTo(-0.60 * u, -0.01 * u, -0.56 * u, -0.06 * u);
+          ctx.closePath();
+        }
+
+        // Draw outer contour with roof gradient (Navy or Sky Blue on top -> Vibrant Red on eaves/sides)
+        const strokeGrad = ctx.createLinearGradient(0, -0.78 * u, 0, 0.55 * u);
+        if (darkMode) {
+          strokeGrad.addColorStop(0, "#00AEEF");
+          strokeGrad.addColorStop(0.45, "#00AEEF");
+          strokeGrad.addColorStop(0.55, "#FF1E1E");
+          strokeGrad.addColorStop(1, "#FF1E1E");
+        } else {
+          strokeGrad.addColorStop(0, "#081A4B");
+          strokeGrad.addColorStop(0.42, "#081A4B");
+          strokeGrad.addColorStop(0.54, "#FF1E1E");
+          strokeGrad.addColorStop(1, "#FF1E1E");
+        }
+
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        traceOuterHouse();
+        ctx.strokeStyle = strokeGrad;
+        ctx.lineWidth = Math.max(6, u * 0.145);
+        ctx.stroke();
+
+        // Inner breathing halo (white on light bg, sky-blue subtle ring on dark bg)
+        traceInnerHouse();
+        if (darkMode) {
+          ctx.fillStyle = "#0C2566";
+          ctx.fill();
+          ctx.strokeStyle = "#00AEEF";
+          ctx.lineWidth = Math.max(3, u * 0.045);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#081A4B";
+          ctx.fill();
+        }
+
+        // 4-pane rounded window in brand colors (Top-Left Sky Blue, Top-Right Yellow, Bottom-Left Red, Bottom-Right Green)
+        const pSize = u * 0.255;
+        const pGap = u * 0.065;
+        const pRad = u * 0.06;
+        const winCenterY = u * 0.16;
+        const panes = [
+          { x: -pGap / 2 - pSize, y: winCenterY - pGap / 2 - pSize, col: "#00AEEF" },
+          { x: pGap / 2,          y: winCenterY - pGap / 2 - pSize, col: "#FFD200" },
+          { x: -pGap / 2 - pSize, y: winCenterY + pGap / 2,         col: "#FF1E1E" },
+          { x: pGap / 2,          y: winCenterY + pGap / 2,         col: "#00C853" }
+        ];
+        panes.forEach(p => {
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.roundRect(p.x, p.y, pSize, pSize, pRad);
+          ctx.fill();
+        });
+
+        ctx.restore();
+      }
+
+      async function renderAvatar(canvas, spec) {
+        const ctx = canvas.getContext("2d");
+        const S = canvas.width;
+        ctx.clearRect(0, 0, S, S);
+        ctx.fillStyle = spec.bg;
+        ctx.fillRect(0, 0, S, S);
+
+        if (!spec.cleanBg) {
+          // Brutalist pixel corners for full-bleed variants
+          const sq = Math.round(S * 0.16);
+          ctx.fillStyle = spec.corner;
+          ctx.fillRect(0, 0, sq, sq);
+          ctx.fillRect(S - sq, S - sq, sq, sq);
+          ctx.fillStyle = spec.accent;
+          ctx.fillRect(S - sq, 0, sq, sq);
+          ctx.fillRect(0, S - sq, sq, sq);
+        }
+
+        if (spec.type === "isotipo") {
+          drawBrandIsotipo(ctx, S / 2, S * 0.51, S * 0.78, Boolean(spec.darkMode));
+        } else if (spec.type === "logo") {
+          const logo = await loadImage(logoSrc);
+          if (logo) {
+            const w = S * 0.78;
+            const h = w * (logo.naturalHeight / logo.naturalWidth);
+            ctx.drawImage(logo, (S - w) / 2, (S - h) / 2, w, h);
+          }
+        } else if (spec.type === "chispa") {
+          const ch = await loadImage(chispaSrc);
+          if (ch) {
+            const h = S * 0.84;
+            const w = h * (ch.naturalWidth / ch.naturalHeight);
+            ctx.drawImage(ch, (S - w) / 2, (S - h) / 2 + S * 0.04, w, h);
+          }
+        } else {
+          // Pixel brutalist monogram badge (Logo La Casa palette + Neon Block)
+          ctx.fillStyle = "#FFD200";
+          ctx.font = `400 ${Math.round(S * 0.27)}px "Bungee", sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("LCF", S / 2, S * 0.44);
+          ctx.fillStyle = "#00C853";
+          ctx.fillRect(S * 0.2, S * 0.62, S * 0.6, S * 0.14);
+          ctx.fillStyle = "#081A4B";
+          ctx.font = `700 ${Math.round(S * 0.085)}px "Chakra Petch", sans-serif`;
+          ctx.fillText("SANTA FE", S / 2, S * 0.69);
+        }
+      }
+
+      /* Highlight Cover Renderer: crisp pixel gamer icons with randomizable Logo La Casa color combinations */
+      function renderHighlightCover(canvas, spec) {
+        const ctx = canvas.getContext("2d");
+        const S = canvas.width;
+        ctx.clearRect(0, 0, S, S);
+        ctx.fillStyle = spec.bg;
+        ctx.fillRect(0, 0, S, S);
+
+        // Clean geometric pixel accents in Logo La Casa colors
+        const patType = spec.pattern || "corners";
+        if (patType === "ring") {
+          ctx.save();
+          ctx.strokeStyle = spec.corner;
+          ctx.lineWidth = Math.round(S * 0.055);
+          ctx.beginPath();
+          ctx.arc(S / 2, S / 2, S * 0.4, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else if (patType === "corners4") {
+          const c = Math.round(S * 0.13);
+          ctx.fillStyle = spec.corner;
+          ctx.fillRect(c, c, c, c);
+          ctx.fillRect(S - c * 2, c, c, c);
+          ctx.fillRect(c, S - c * 2, c, c);
+          ctx.fillRect(S - c * 2, S - c * 2, c, c);
+        } else {
+          const c = Math.round(S * 0.14);
+          ctx.fillStyle = spec.corner;
+          ctx.fillRect(c, c, c, c);
+          ctx.fillRect(S - c * 2, S - c * 2, c, c);
+        }
+
+        const iconMap = {
+          gamepad: PIXEL_GAMEPAD,
+          star: PIXEL_STAR,
+          heart: PIXEL_HEART_SOLID,
+          house: PIXEL_HOUSE,
+          trophy: PIXEL_TROPHY
+        };
+        const pat = iconMap[spec.icon] || PIXEL_STAR;
+        const cols = pat[0].length;
+        const rows = pat.length;
+        const cell = Math.round((S * 0.48) / Math.max(cols, rows));
+        const ox = (S - cols * cell) / 2;
+        const oy = (S - rows * cell) / 2;
+        // Subtle crisp pixel offset shadow for depth
+        if (spec.bg !== "#081A4B") {
+          drawPixelGrid(ctx, pat, ox + Math.round(cell * 0.25), oy + Math.round(cell * 0.25), cell, "rgba(8,26,75,0.22)");
+        }
+        drawPixelGrid(ctx, pat, ox, oy, cell, spec.fg);
+      }
+
+      function downloadCanvas(canvas, filename) {
+        const a = document.createElement("a");
+        a.download = filename;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      }
+
+      /* ======================================================================
+         5. STUDIO STATE, RANDOMIZER & UI WIRING
+         ====================================================================== */
+      const mainCanvas = document.getElementById("main-canvas");
+      const stageMeta = document.getElementById("stage-meta");
+      const studioStatus = document.getElementById("studio-status");
+      const templateSelect = document.getElementById("template-select");
+      const logoModeRadios = [...document.querySelectorAll('input[name="logoMode"]')];
+      const toggleSticker = document.getElementById("toggle-sticker");
+      const inputEyebrow = document.getElementById("input-eyebrow");
+      const inputHeadline = document.getElementById("input-headline");
+      const inputHighlight = document.getElementById("input-highlight");
+      const inputBody = document.getElementById("input-body");
+      const inputCta = document.getElementById("input-cta");
+
+      const LOGO_MODE_LABELS = {
+        logo: "Logo completo",
+        isotipo: "Iso Casita",
+        "iso-circle": "Iso Sello Blanco",
+        "iso-navy": "Iso Sello Azul",
+        none: "Sin logo"
+      };
+
+      const randInt = n => Math.floor(Math.random() * n);
+
+      // Fixed brand identity: Logo La Casa palette + Neon Block (Bungee + Chakra) + Floating Stickers
+      const state = {
+        format: "square",
+        template: TEMPLATES[randInt(TEMPLATES.length)].id,
+        paletteIdx: 0,
+        fontPairIdx: 0,
+        logoMode: "logo",
+        showSticker: true,
+        stickerIdx: randInt(STICKERS.length),
+        photoIdx: randInt(PHOTOS.length),
+        photoPanX: 0,
+        photoPanY: 0,
+        photoZoom: 1,
+        avatarIdx: 0
+      };
+
+      const photoAdjustBar = document.getElementById("photo-adjust-bar");
+      const photoZoomRange = document.getElementById("photo-zoom-range");
+      const photoZoomVal = document.getElementById("photo-zoom-val");
+      const btnResetPhoto = document.getElementById("btn-reset-photo");
+
+      function syncControlsUI() {
+        const lRadio = logoModeRadios.find(r => r.value === state.logoMode);
+        if (lRadio) lRadio.checked = true;
+        if (toggleSticker) toggleSticker.checked = state.showSticker;
+        const pct = Math.round((state.photoZoom || 1) * 100);
+        if (photoZoomRange) photoZoomRange.value = String(pct);
+        if (photoZoomVal) photoZoomVal.textContent = `${pct}%`;
+      }
+
+      function resetPhotoTransform() {
+        state.photoPanX = 0;
+        state.photoPanY = 0;
+        state.photoZoom = 1;
+        syncControlsUI();
+      }
+
+      /* Reusable pointer-drag + wheel-zoom handler for any rendered design canvas */
+      function attachCanvasPhotoDrag(canvas, getStateObj, onRedraw, onCleanClick) {
+        let dragging = false;
+        let moved = false;
+        let startClientX = 0, startClientY = 0;
+        let startPanX = 0, startPanY = 0;
+        let rafPending = false;
+
+        function clientToCanvas(e) {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - rect.left) * (canvas.width / Math.max(1, rect.width)),
+            y: (e.clientY - rect.top) * (canvas.height / Math.max(1, rect.height)),
+            scaleX: canvas.width / Math.max(1, rect.width),
+            scaleY: canvas.height / Math.max(1, rect.height)
+          };
+        }
+
+        function isInsidePhoto(pt) {
+          const m = canvas._photoDragMeta;
+          return Boolean(m && pt.x >= m.x && pt.x <= m.x + m.w && pt.y >= m.y && pt.y <= m.y + m.h);
+        }
+
+        canvas.addEventListener("pointermove", e => {
+          if (dragging) {
+            const dxClient = e.clientX - startClientX;
+            const dyClient = e.clientY - startClientY;
+            if (Math.hypot(dxClient, dyClient) > 4) moved = true;
+            const pt = clientToCanvas(e);
+            const st = getStateObj();
+            let m = canvas._photoDragMeta;
+            if (!m) return;
+            // If photo matches box tightly at 100% zoom, gently bump zoom to 1.18 on drag so user can pan both X and Y immediately!
+            if ((m.maxShiftX < m.w * 0.06 || m.maxShiftY < m.h * 0.06) && (st.photoZoom || 1) < 1.18) {
+              st.photoZoom = 1.18;
+              const dh = m.ir > m.br ? m.h * st.photoZoom : (m.w * st.photoZoom) / m.ir;
+              const dw = m.ir > m.br ? dh * m.ir : m.w * st.photoZoom;
+              m.maxShiftX = Math.max(1, (dw - m.w) / 2);
+              m.maxShiftY = Math.max(1, (dh - m.h) / 2);
+            }
+            const dxCanvas = dxClient * pt.scaleX;
+            const dyCanvas = dyClient * pt.scaleY;
+            if (m.maxShiftX > 1) {
+              st.photoPanX = Math.max(-1, Math.min(1, startPanX + dxCanvas / m.maxShiftX));
+            }
+            if (m.maxShiftY > 1) {
+              st.photoPanY = Math.max(-1, Math.min(1, startPanY + dyCanvas / m.maxShiftY));
+            }
+            if (!rafPending) {
+              rafPending = true;
+              requestAnimationFrame(() => {
+                rafPending = false;
+                onRedraw();
+              });
+            }
+            return;
+          }
+          const pt = clientToCanvas(e);
+          canvas.classList.toggle("is-photo-hover", isInsidePhoto(pt));
+        });
+
+        canvas.addEventListener("pointerdown", e => {
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          const pt = clientToCanvas(e);
+          if (!isInsidePhoto(pt)) return;
+          const st = getStateObj();
+          dragging = true;
+          moved = false;
+          startClientX = e.clientX;
+          startClientY = e.clientY;
+          startPanX = Number(st.photoPanX) || 0;
+          startPanY = Number(st.photoPanY) || 0;
+          canvas.classList.add("is-photo-dragging");
+          try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          e.preventDefault();
+        });
+
+        function finishDrag(e) {
+          if (!dragging) return;
+          dragging = false;
+          canvas.classList.remove("is-photo-dragging");
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+          if (moved) {
+            canvas._justDraggedAt = Date.now();
+          } else if (onCleanClick) {
+            onCleanClick();
+          }
+        }
+        canvas.addEventListener("pointerup", finishDrag);
+        canvas.addEventListener("pointercancel", finishDrag);
+        canvas.addEventListener("pointerleave", () => {
+          if (!dragging) canvas.classList.remove("is-photo-hover");
+        });
+
+        canvas.addEventListener("wheel", e => {
+          const pt = clientToCanvas(e);
+          if (!isInsidePhoto(pt)) return;
+          e.preventDefault();
+          const st = getStateObj();
+          const delta = e.deltaY < 0 ? 0.08 : -0.08;
+          st.photoZoom = Math.max(1, Math.min(2.2, Math.round(((st.photoZoom || 1) + delta) * 20) / 20));
+          onRedraw();
+        }, { passive: false });
+      }
+
+      // Pick a random Santa Fe preset on initial load
+      const initPreset = COPY_PRESETS[randInt(COPY_PRESETS.length)];
+      inputEyebrow.value = initPreset.eyebrow;
+      inputHeadline.value = initPreset.headline;
+      inputHighlight.value = initPreset.highlight;
+      inputBody.value = initPreset.body;
+      inputCta.value = initPreset.cta;
+
+      function applyCanvasSize() {
+        if (state.format === "story") {
+          mainCanvas.width = 1080;
+          mainCanvas.height = 1920;
+        } else if (state.format === "portrait") {
+          mainCanvas.width = 1080;
+          mainCanvas.height = 1350;
+        } else {
+          mainCanvas.width = 1080;
+          mainCanvas.height = 1080;
+        }
+      }
+
+      async function redrawMain() {
+        applyCanvasSize();
+        const tplObj = TEMPLATES.find(t => t.id === state.template) || TEMPLATES[0];
+        const photoObj = PHOTOS[state.photoIdx % PHOTOS.length];
+        const stickerObj = STICKERS[state.stickerIdx % STICKERS.length];
+        const logoTag = LOGO_MODE_LABELS[state.logoMode] || "Logo completo";
+        const stTag = state.showSticker ? `Sticker: ${stickerObj.label}` : "Sin sticker";
+        stageMeta.innerHTML = `Plantilla: <strong>${tplObj.name}</strong> · <strong>${logoTag}</strong> · <strong>${stTag}</strong> · Foto: <strong>${photoObj.label}</strong>`;
+        await renderDesign(mainCanvas, {
+          template: state.template,
+          paletteIdx: 0,
+          fontPairIdx: 0,
+          logoMode: state.logoMode,
+          showSticker: state.showSticker,
+          stickerIdx: state.stickerIdx,
+          photoIdx: state.photoIdx,
+          photoPanX: state.photoPanX,
+          photoPanY: state.photoPanY,
+          photoZoom: state.photoZoom,
+          eyebrow: inputEyebrow.value,
+          headline: inputHeadline.value,
+          highlight: inputHighlight.value,
+          body: inputBody.value,
+          cta: inputCta.value
+        });
+        if (photoAdjustBar) {
+          photoAdjustBar.dataset.hasPhoto = String(Boolean(mainCanvas._photoDragMeta));
+        }
+        syncControlsUI();
+      }
+
+      attachCanvasPhotoDrag(mainCanvas, () => state, () => {
+        redrawMain();
+        studioStatus.textContent = `✋ Encuadre de foto ajustado (Zoom ${Math.round(state.photoZoom * 100)}%)`;
+      });
+
+      photoZoomRange.addEventListener("input", () => {
+        state.photoZoom = Number(photoZoomRange.value) / 100;
+        if (photoZoomVal) photoZoomVal.textContent = `${photoZoomRange.value}%`;
+        redrawMain();
+      });
+      btnResetPhoto.addEventListener("click", () => {
+        resetPhotoTransform();
+        redrawMain();
+        studioStatus.textContent = "↺ Foto centrada";
+      });
+
+      // Build Copy Presets UI
+      const presetsWrap = document.getElementById("copy-presets");
+      COPY_PRESETS.forEach(p => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn";
+        btn.textContent = p.name;
+        btn.addEventListener("click", () => {
+          inputEyebrow.value = p.eyebrow;
+          inputHeadline.value = p.headline;
+          inputHighlight.value = p.highlight;
+          inputBody.value = p.body;
+          inputCta.value = p.cta;
+          redrawMain();
+          studioStatus.textContent = `Texto cargado: "${p.name}"`;
+        });
+        presetsWrap.append(btn);
+      });
+
+      // Build Sticker Picker UI (12 floating characters)
+      const stickerPicker = document.getElementById("sticker-picker");
+      function refreshStickerPickerState() {
+        [...stickerPicker.children].forEach((b, i) => {
+          b.setAttribute("aria-pressed", String(i === state.stickerIdx));
+        });
+      }
+      STICKERS.forEach((st, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sticker-thumb";
+        btn.title = st.label;
+        btn.setAttribute("aria-label", `Usar sticker ${st.label}`);
+        btn.setAttribute("aria-pressed", String(idx === state.stickerIdx));
+        const im = document.createElement("img");
+        im.src = st.src;
+        im.alt = st.label;
+        im.loading = "lazy";
+        btn.append(im);
+        btn.addEventListener("click", () => {
+          state.stickerIdx = idx;
+          state.showSticker = true;
+          syncControlsUI();
+          refreshStickerPickerState();
+          redrawMain();
+          studioStatus.textContent = `⭐ Sticker activo: ${st.label}`;
+        });
+        stickerPicker.append(btn);
+      });
+
+      // Build Photo Picker UI
+      const photoPicker = document.getElementById("photo-picker");
+      function refreshPhotoPickerState() {
+        [...photoPicker.children].forEach((b, i) => {
+          b.setAttribute("aria-pressed", String(i === state.photoIdx));
+        });
+      }
+      PHOTOS.forEach((ph, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "photo-thumb";
+        btn.title = ph.label;
+        btn.setAttribute("aria-label", `Usar foto ${ph.label}`);
+        btn.setAttribute("aria-pressed", String(idx === state.photoIdx));
+        const im = document.createElement("img");
+        im.src = ph.src;
+        im.alt = ph.label;
+        im.loading = "lazy";
+        btn.append(im);
+        btn.addEventListener("click", () => {
+          state.photoIdx = idx;
+          resetPhotoTransform();
+          refreshPhotoPickerState();
+          redrawMain();
+        });
+        photoPicker.append(btn);
+      });
+
+      // Editor Listeners
+      document.querySelectorAll('input[name="format"]').forEach(radio => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            state.format = radio.value;
+            redrawMain();
+          }
+        });
+      });
+
+      logoModeRadios.forEach(radio => {
+        radio.addEventListener("change", () => {
+          if (radio.checked) {
+            state.logoMode = radio.value;
+            redrawMain();
+            buildRandomFeed3x3();
+            buildRandomStoriesPack();
+            studioStatus.textContent = `🏡 Marca en posts y stories: ${LOGO_MODE_LABELS[state.logoMode] || state.logoMode}`;
+          }
+        });
+      });
+
+      toggleSticker.addEventListener("change", () => {
+        state.showSticker = toggleSticker.checked;
+        redrawMain();
+        buildRandomFeed3x3();
+        buildRandomStoriesPack();
+        studioStatus.textContent = state.showSticker ? "⭐ Personajes stickers activados" : "🚫 Personajes stickers ocultos";
+      });
+
+      templateSelect.addEventListener("change", () => {
+        if (templateSelect.value === "random") {
+          state.template = TEMPLATES[randInt(TEMPLATES.length)].id;
+        } else {
+          state.template = templateSelect.value;
+        }
+        redrawMain();
+      });
+
+      [inputEyebrow, inputHeadline, inputHighlight, inputBody, inputCta].forEach(el => {
+        el.addEventListener("input", redrawMain);
+      });
+
+      document.getElementById("btn-swap-sticker").addEventListener("click", () => {
+        state.stickerIdx = (state.stickerIdx + 1) % STICKERS.length;
+        state.showSticker = true;
+        syncControlsUI();
+        refreshStickerPickerState();
+        redrawMain();
+        studioStatus.textContent = `⭐ Sticker: ${STICKERS[state.stickerIdx].label}`;
+      });
+      document.getElementById("btn-swap-photo").addEventListener("click", () => {
+        state.photoIdx = (state.photoIdx + 1) % PHOTOS.length;
+        resetPhotoTransform();
+        refreshPhotoPickerState();
+        redrawMain();
+      });
+      document.getElementById("btn-random-one").addEventListener("click", () => {
+        state.template = TEMPLATES[randInt(TEMPLATES.length)].id;
+        state.photoIdx = randInt(PHOTOS.length);
+        state.stickerIdx = randInt(STICKERS.length);
+        resetPhotoTransform();
+        templateSelect.value = state.template;
+        syncControlsUI();
+        refreshStickerPickerState();
+        refreshPhotoPickerState();
+        redrawMain();
+        studioStatus.textContent = "✨ Nuevo diseño generado aleatoriamente";
+      });
+      document.getElementById("btn-download-one").addEventListener("click", () => {
+        downloadCanvas(mainCanvas, `lacasafantastica-${state.format}-${state.template}.png`);
+        studioStatus.textContent = "⬇ PNG descargado en alta resolución";
+      });
+
+      /* ======================================================================
+         6. FEED 3×3 + AVATAR + HIGHLIGHTS GENERATOR
+         ====================================================================== */
+      const igAvatarCanvas = document.getElementById("ig-profile-avatar");
+      const avatarOptionsWrap = document.getElementById("avatar-options");
+      const igHighlightsWrap = document.getElementById("ig-highlights");
+      const hlPackGrid = document.getElementById("highlight-pack-grid");
+      const igFeedGrid = document.getElementById("ig-feed-grid");
+
+      async function initAvatarKit() {
+        avatarOptionsWrap.replaceChildren();
+        for (let i = 0; i < AVATAR_SPECS.length; i++) {
+          const spec = AVATAR_SPECS[i];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "avatar-opt";
+          btn.setAttribute("aria-pressed", String(i === state.avatarIdx));
+          const cv = document.createElement("canvas");
+          cv.width = 320;
+          cv.height = 320;
+          await renderAvatar(cv, spec);
+          const lbl = document.createElement("span");
+          lbl.textContent = spec.label;
+          btn.append(cv, lbl);
+          btn.addEventListener("click", async () => {
+            state.avatarIdx = i;
+            [...avatarOptionsWrap.children].forEach((el, idx) => el.setAttribute("aria-pressed", String(idx === i)));
+            await renderAvatar(igAvatarCanvas, spec);
+          });
+          avatarOptionsWrap.append(btn);
+        }
+        await renderAvatar(igAvatarCanvas, AVATAR_SPECS[state.avatarIdx]);
+      }
+
+      document.getElementById("btn-download-avatar").addEventListener("click", async () => {
+        const hi = document.createElement("canvas");
+        hi.width = 1080;
+        hi.height = 1080;
+        await renderAvatar(hi, AVATAR_SPECS[state.avatarIdx]);
+        downloadCanvas(hi, `perfil-lacasafantastica-${AVATAR_SPECS[state.avatarIdx].id}.png`);
+      });
+
+      function buildRandomHighlightSpecs() {
+        const brandColors = ["#00AEEF", "#FFD200", "#FF1E1E", "#00C853", "#081A4B"];
+        const fgOptionsByBg = {
+          "#00AEEF": ["#FFD200", "#081A4B", "#FFFFFF"],
+          "#FFD200": ["#081A4B", "#FF1E1E"],
+          "#FF1E1E": ["#FFD200", "#FFFFFF", "#081A4B"],
+          "#00C853": ["#081A4B", "#FFD200", "#FFFFFF"],
+          "#081A4B": ["#FFD200", "#00AEEF", "#00C853", "#FF1E1E", "#FFFFFF"]
+        };
+        const shuffledBgs = [...brandColors].sort(() => Math.random() - 0.5);
+        const patterns = ["corners", "corners4", "ring"];
+
+        return HIGHLIGHT_SPECS.map((base, idx) => {
+          const bg = shuffledBgs[idx % shuffledBgs.length];
+          const fgChoices = fgOptionsByBg[bg] || ["#FFD200", "#081A4B"];
+          const fg = fgChoices[randInt(fgChoices.length)];
+          const cornerPool = brandColors.filter(c => c !== bg && c !== fg);
+          const corner = cornerPool[randInt(cornerPool.length)] || "#FFD200";
+          return {
+            ...base,
+            bg,
+            fg,
+            corner,
+            pattern: patterns[randInt(patterns.length)]
+          };
+        });
+      }
+
+      function initHighlightsKit() {
+        igHighlightsWrap.replaceChildren();
+        hlPackGrid.replaceChildren();
+        const specs = buildRandomHighlightSpecs();
+        for (const spec of specs) {
+          // Small phone preview circle
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "highlight-item";
+          const ring = document.createElement("div");
+          ring.className = "highlight-ring";
+          const cv = document.createElement("canvas");
+          cv.width = 240;
+          cv.height = 240;
+          renderHighlightCover(cv, spec);
+          ring.append(cv);
+          const txt = document.createElement("span");
+          txt.textContent = spec.label;
+          item.append(ring, txt);
+          item.addEventListener("click", () => {
+            const hi = document.createElement("canvas");
+            hi.width = 1080;
+            hi.height = 1080;
+            renderHighlightCover(hi, spec);
+            downloadCanvas(hi, `destacada-${spec.label.toLowerCase().replace(/\s+/g, "-")}.png`);
+          });
+          igHighlightsWrap.append(item);
+
+          // Download pack card
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "hl-download-card";
+          const cv2 = document.createElement("canvas");
+          cv2.width = 240;
+          cv2.height = 240;
+          renderHighlightCover(cv2, spec);
+          const lbl = document.createElement("span");
+          lbl.textContent = "⬇ " + spec.label;
+          card.append(cv2, lbl);
+          card.addEventListener("click", () => item.click());
+          hlPackGrid.append(card);
+        }
+      }
+
+      document.getElementById("btn-regen-highlights").addEventListener("click", initHighlightsKit);
+
+      async function buildRandomFeed3x3() {
+        igFeedGrid.replaceChildren();
+        // Shuffle templates, photos, stickers & copy presets so all 9 tiles look cohesive & varied
+        const shuffledCopy = [...COPY_PRESETS].sort(() => Math.random() - 0.5);
+        const shuffledPhotos = [...PHOTOS].sort(() => Math.random() - 0.5);
+        const shuffledStickers = [...STICKERS.keys()].sort(() => Math.random() - 0.5);
+        const shuffledTpls = [...TEMPLATES, TEMPLATES[randInt(TEMPLATES.length)]].sort(() => Math.random() - 0.5);
+
+        for (let i = 0; i < 9; i++) {
+          const copy = shuffledCopy[i % shuffledCopy.length];
+          const photo = shuffledPhotos[i % shuffledPhotos.length];
+          const tpl = shuffledTpls[i % shuffledTpls.length];
+          const palIdx = state.paletteIdx;
+          const fontPairIdx = state.fontPairIdx;
+          const logoMode = state.logoMode;
+          const showSticker = state.showSticker;
+          const stickerIdx = shuffledStickers[i % shuffledStickers.length];
+          const photoIdx = PHOTOS.indexOf(photo);
+
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = "feed-tile";
+          tile.setAttribute("aria-label", `Abrir post ${copy.name} en el editor`);
+
+          const cv = document.createElement("canvas");
+          cv.width = 540;
+          cv.height = 540;
+
+          const overlay = document.createElement("div");
+          overlay.className = "feed-tile-overlay";
+          overlay.innerHTML = `<span>✏ Clic: Editar</span><span>✋ Arrastrar: Foto</span>`;
+
+          tile.append(cv, overlay);
+          igFeedGrid.append(tile);
+
+          const tileCfg = {
+            template: tpl.id,
+            paletteIdx: palIdx,
+            fontPairIdx,
+            logoMode,
+            showSticker,
+            stickerIdx,
+            photoIdx,
+            photoPanX: 0,
+            photoPanY: 0,
+            photoZoom: 1,
+            eyebrow: copy.eyebrow,
+            headline: copy.headline,
+            highlight: copy.highlight,
+            body: copy.body,
+            cta: copy.cta
+          };
+          renderDesign(cv, tileCfg);
+
+          const openTileInEditor = () => {
+            state.format = "square";
+            document.getElementById("fmt-square").checked = true;
+            state.template = tileCfg.template;
+            templateSelect.value = tileCfg.template;
+            state.paletteIdx = tileCfg.paletteIdx;
+            state.fontPairIdx = tileCfg.fontPairIdx;
+            state.logoMode = tileCfg.logoMode;
+            state.showSticker = tileCfg.showSticker;
+            state.stickerIdx = tileCfg.stickerIdx;
+            state.photoIdx = tileCfg.photoIdx;
+            state.photoPanX = tileCfg.photoPanX || 0;
+            state.photoPanY = tileCfg.photoPanY || 0;
+            state.photoZoom = tileCfg.photoZoom || 1;
+            inputEyebrow.value = tileCfg.eyebrow;
+            inputHeadline.value = tileCfg.headline;
+            inputHighlight.value = tileCfg.highlight;
+            inputBody.value = tileCfg.body;
+            inputCta.value = tileCfg.cta;
+            syncControlsUI();
+            refreshStickerPickerState();
+            refreshPhotoPickerState();
+            selectTab(tabs[0]);
+            redrawMain();
+            studioStatus.textContent = `Post "${copy.name}" cargado en el editor (1080×1080)`;
+          };
+
+          attachCanvasPhotoDrag(cv, () => tileCfg, () => renderDesign(cv, tileCfg));
+
+          tile.addEventListener("click", () => {
+            if (cv._justDraggedAt && Date.now() - cv._justDraggedAt < 250) return;
+            openTileInEditor();
+          });
+        }
+      }
+
+      document.getElementById("btn-regen-feed").addEventListener("click", buildRandomFeed3x3);
+
+      /* ======================================================================
+         7. PACK OF 4 RANDOM 9:16 STORIES
+         ====================================================================== */
+      const storiesGrid = document.getElementById("stories-grid");
+
+      async function buildRandomStoriesPack() {
+        storiesGrid.replaceChildren();
+        const shuffledCopy = [...COPY_PRESETS].sort(() => Math.random() - 0.5).slice(0, 4);
+        const shuffledPhotos = [...PHOTOS].sort(() => Math.random() - 0.5);
+        const shuffledStickers = [...STICKERS.keys()].sort(() => Math.random() - 0.5);
+        const shuffledTpls = [...TEMPLATES].sort(() => Math.random() - 0.5);
+
+        for (let i = 0; i < 4; i++) {
+          const copy = shuffledCopy[i];
+          const photo = shuffledPhotos[i % shuffledPhotos.length];
+          const tpl = shuffledTpls[i % shuffledTpls.length];
+          const palIdx = state.paletteIdx;
+          const fontPairIdx = state.fontPairIdx;
+          const logoMode = state.logoMode;
+          const showSticker = state.showSticker;
+          const stickerIdx = shuffledStickers[i % shuffledStickers.length];
+          const photoIdx = PHOTOS.indexOf(photo);
+
+          const card = document.createElement("article");
+          card.className = "story-card";
+
+          const cv = document.createElement("canvas");
+          cv.width = 540;
+          cv.height = 960;
+
+          const storyCfg = {
+            template: tpl.id,
+            paletteIdx: palIdx,
+            fontPairIdx,
+            logoMode,
+            showSticker,
+            stickerIdx,
+            photoIdx,
+            photoPanX: 0,
+            photoPanY: 0,
+            photoZoom: 1,
+            eyebrow: copy.eyebrow,
+            headline: copy.headline,
+            highlight: copy.highlight,
+            body: copy.body,
+            cta: copy.cta
+          };
+          renderDesign(cv, storyCfg);
+          attachCanvasPhotoDrag(cv, () => storyCfg, () => renderDesign(cv, storyCfg));
+
+          const actions = document.createElement("div");
+          actions.className = "story-card-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn is-ghost";
+          editBtn.textContent = "✏ Editar";
+          editBtn.addEventListener("click", () => {
+            state.format = "story";
+            document.getElementById("fmt-story").checked = true;
+            state.template = storyCfg.template;
+            templateSelect.value = storyCfg.template;
+            state.paletteIdx = storyCfg.paletteIdx;
+            state.fontPairIdx = storyCfg.fontPairIdx;
+            state.logoMode = storyCfg.logoMode;
+            state.showSticker = storyCfg.showSticker;
+            state.stickerIdx = storyCfg.stickerIdx;
+            state.photoIdx = storyCfg.photoIdx;
+            state.photoPanX = storyCfg.photoPanX || 0;
+            state.photoPanY = storyCfg.photoPanY || 0;
+            state.photoZoom = storyCfg.photoZoom || 1;
+            inputEyebrow.value = storyCfg.eyebrow;
+            inputHeadline.value = storyCfg.headline;
+            inputHighlight.value = storyCfg.highlight;
+            inputBody.value = storyCfg.body;
+            inputCta.value = storyCfg.cta;
+            syncControlsUI();
+            refreshStickerPickerState();
+            refreshPhotoPickerState();
+            selectTab(tabs[0]);
+            redrawMain();
+          });
+
+          const dlBtn = document.createElement("button");
+          dlBtn.type = "button";
+          dlBtn.className = "btn is-green";
+          dlBtn.textContent = "⬇ PNG HD";
+          dlBtn.addEventListener("click", async () => {
+            const hi = document.createElement("canvas");
+            hi.width = 1080;
+            hi.height = 1920;
+            await renderDesign(hi, storyCfg);
+            downloadCanvas(hi, `story-lacasafantastica-${i + 1}-${storyCfg.template}.png`);
+          });
+
+          actions.append(editBtn, dlBtn);
+          card.append(cv, actions);
+          storiesGrid.append(card);
+        }
+      }
+
+      document.getElementById("btn-regen-stories").addEventListener("click", buildRandomStoriesPack);
+
+      document.getElementById("global-shuffle-btn").addEventListener("click", () => {
+        const p = COPY_PRESETS[randInt(COPY_PRESETS.length)];
+        inputEyebrow.value = p.eyebrow;
+        inputHeadline.value = p.headline;
+        inputHighlight.value = p.highlight;
+        inputBody.value = p.body;
+        inputCta.value = p.cta;
+        state.template = TEMPLATES[randInt(TEMPLATES.length)].id;
+        state.photoIdx = randInt(PHOTOS.length);
+        state.stickerIdx = randInt(STICKERS.length);
+        templateSelect.value = state.template;
+        syncControlsUI();
+        refreshStickerPickerState();
+        refreshPhotoPickerState();
+        redrawMain();
+        initHighlightsKit();
+        buildRandomFeed3x3();
+        buildRandomStoriesPack();
+        studioStatus.textContent = "🎲 Todo randomizado: Editor + Destacadas + Feed 3×3 + 4 Stories";
+      });
+
+      /* ======================================================================
+         8. ACCESSIBLE TABS (Arrow Keys + beforematch sync for hidden="until-found")
+         ====================================================================== */
+      const tabs = [...document.querySelectorAll('[role="tab"]')];
+      const panels = [
+        document.getElementById("panel-studio"),
+        document.getElementById("panel-feed"),
+        document.getElementById("panel-stories")
+      ];
+
+      function selectTab(targetTab) {
+        const idx = tabs.indexOf(targetTab);
+        if (idx < 0) return;
+        tabs.forEach((t, i) => {
+          const active = i === idx;
+          t.setAttribute("aria-selected", String(active));
+          t.tabIndex = active ? 0 : -1;
+          if (active) panels[i].removeAttribute("hidden");
+          else panels[i].setAttribute("hidden", "until-found");
+        });
+        targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => selectTab(tab));
+        tab.addEventListener("keydown", e => {
+          if (e.key === "ArrowRight") {
+            e.preventDefault();
+            const next = tabs[(idx + 1) % tabs.length];
+            selectTab(next);
+            next.focus();
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+            selectTab(prev);
+            prev.focus();
+          }
+        });
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.addEventListener("beforematch", () => selectTab(tabs[idx]));
+      });
+
+      /* Preload Neon Block (Bungee + Chakra Petch) & pixel accent font before initial Canvas draw */
+      document.fonts.ready.then(async () => {
+        templateSelect.value = state.template;
+        syncControlsUI();
+        await Promise.all([
+          ensureFontPairLoaded(FONT_PAIRS[0]),
+          document.fonts.load('400 32px "Press Start 2P"').catch(() => {})
+        ]);
+        redrawMain();
+        initAvatarKit();
+        initHighlightsKit();
+        buildRandomFeed3x3();
+        buildRandomStoriesPack();
+      });
+    })();
+  </script>
+</body>
+</html>

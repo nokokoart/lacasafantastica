@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/lacasa", "destination": "/index.html" },
+    { "source": "/lacasa.html", "destination": "/index.html" }
+  ]
+}
