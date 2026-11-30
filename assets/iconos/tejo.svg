@@ -1,0 +1,11 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <circle cx="90" cy="90" r="78" fill="#FFFDF5" stroke="#081A4B" stroke-width="8"/>
+  <rect x="28" y="50" width="124" height="80" rx="14" fill="#081A4B" stroke="#081A4B" stroke-width="6"/>
+  <rect x="38" y="60" width="104" height="60" rx="8" fill="#00AEEF" stroke="#FFFDF5" stroke-width="3"/>
+  <line x1="90" y1="60" x2="90" y2="120" stroke="#FFFDF5" stroke-width="4" stroke-dasharray="6 4"/>
+  <circle cx="90" cy="90" r="16" fill="none" stroke="#FFFDF5" stroke-width="3.5"/>
+  <!-- Strikers & Puck -->
+  <circle cx="62" cy="90" r="13" fill="#00C853" stroke="#081A4B" stroke-width="4.5"/>
+  <circle cx="118" cy="90" r="13" fill="#FF1E1E" stroke="#081A4B" stroke-width="4.5"/>
+  <circle cx="90" cy="90" r="8" fill="#FFD200" stroke="#081A4B" stroke-width="3.5"/>
+</svg>

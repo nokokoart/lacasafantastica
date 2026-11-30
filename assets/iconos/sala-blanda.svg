@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">
+  <circle cx="90" cy="90" r="78" fill="#FFFDF5" stroke="#081A4B" stroke-width="8"/>
+  <!-- Soft blocks -->
+  <rect x="38" y="96" width="44" height="44" rx="8" fill="#00AEEF" stroke="#081A4B" stroke-width="6"/>
+  <text x="60" y="125" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" fill="#FFFDF5">A</text>
+  <rect x="94" y="96" width="44" height="44" rx="8" fill="#00C853" stroke="#081A4B" stroke-width="6"/>
+  <text x="116" y="125" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" fill="#FFFDF5">B</text>
+  <rect x="66" y="50" width="44" height="44" rx="8" fill="#FFD200" stroke="#081A4B" stroke-width="6"/>
+  <text x="88" y="79" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="22" fill="#081A4B">C</text>
+  <!-- Star top -->
+  <polygon points="88,24 92,34 102,36 94,42 96,52 88,46 80,52 82,42 74,36 84,34" fill="#FF1E1E" stroke="#081A4B" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

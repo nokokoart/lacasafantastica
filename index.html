@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#081A4B">
-  <meta name="description" content="¡Santa Fe, preparate para festejar! Volvé a festejar como en casa: arcade, pool, metegol, tejos, pichines, pelotero, inflable, escenario y merienda incluida.">
+  <meta name="description" content="¡Santa Fe, preparate para festejar! Volvé a festejar como en casa: fichines, arcade, pool, metegol, tejo, pelotero, inflable, sala escalante, escenario, salón adultos y merienda incluida.">
   <title>La Casa Fantástica · Santa Fe · Volvé a festejar como en casa</title>
-  <link rel="icon" href="assets/primaria/logo.webp">
+  <link rel="icon" href="assets/cartel.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -2153,6 +2153,392 @@
       .web-sticker { width: clamp(54px, 14vw, 78px); opacity: 0.92; }
     }
 
+    /* Visually hidden utility for accessible status announcements */
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Stage Photo Frame (Sector 3 - Real Stage replacing Monster Inflatable) */
+    .stage-showcase {
+      position: relative;
+      width: min(92vw, 35rem);
+      padding: 0.75rem;
+      border-radius: 1.15rem;
+      background: var(--yellow);
+      border: 4px solid var(--ink);
+      box-shadow: 10px 10px 0 var(--ink), 0 28px 50px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      will-change: transform;
+      text-align: left;
+    }
+    .stage-showcase_frame {
+      position: relative;
+      border-radius: 0.7rem;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      aspect-ratio: 4 / 3;
+      background: var(--blue-deep);
+    }
+    .stage-showcase_frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-energy);
+    }
+    .stage-showcase:hover .stage-showcase_frame img {
+      transform: scale(1.05);
+    }
+    .stage-showcase_caption {
+      margin-top: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.2rem 0.35rem;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .stage-showcase_badge {
+      background: var(--red);
+      color: var(--white);
+      padding: 0.22rem 0.6rem;
+      border-radius: 0.35rem;
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    /* Full Spaces Horizontal Snap Carousel (Sector 5 - #fotos-reales) */
+    .spaces-carousel {
+      position: relative;
+    }
+    .spaces-controls {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+    .spaces-nav-btn {
+      min-width: 2.85rem;
+      min-height: 2.85rem;
+      padding: 0 0.85rem;
+      border-radius: 0.5rem;
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      display: inline-grid;
+      place-items: center;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+    .spaces-nav-btn:hover {
+      background: var(--yellow);
+      transform: translate(-2px, -2px);
+    }
+    .spaces-track {
+      display: flex;
+      gap: 1.15rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      touch-action: manipulation;
+      padding: 0.35rem 0.25rem 1rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--yellow) var(--ink);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .spaces-track {
+        scroll-behavior: smooth;
+      }
+    }
+    .spaces-slide {
+      flex: 0 0 min(22rem, 82vw);
+      scroll-snap-align: center;
+    }
+    .spaces-slide .real-photo-card {
+      width: 100%;
+      height: 100%;
+    }
+    .spaces-markers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+    .spaces-marker {
+      min-width: 24px;
+      min-height: 24px;
+      padding: 6px;
+      display: inline-grid;
+      place-items: center;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    .spaces-marker::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 99rem;
+      background: rgba(255, 255, 255, 0.7);
+      border: 2px solid var(--ink);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+    .spaces-marker[aria-current="true"]::after {
+      width: 26px;
+      background: var(--yellow);
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+
+    /* Multi-photo thumbnails inside Dollhouse panel (#pisos) */
+    .guide_preview {
+      position: relative;
+    }
+    .guide_thumbs {
+      display: flex;
+      gap: 0.55rem;
+      margin-top: -0.45rem;
+    }
+    .guide_thumb {
+      flex: 1;
+      padding: 0;
+      border-radius: 0.55rem;
+      overflow: hidden;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      aspect-ratio: 16 / 10;
+      background: var(--ink);
+      opacity: 0.72;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .guide_thumb:hover,
+    .guide_thumb[aria-pressed="true"] {
+      opacity: 1;
+      border-color: var(--yellow);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 0 var(--ink);
+    }
+    .guide_thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .floor-group-label {
+      width: 100%;
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin: 0.35rem 0 0.15rem;
+    }
+
+    /* Multi-photo Modal Gallery (#detail-dialog) */
+    .dialog_media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem;
+      background: var(--ink);
+      padding: 0.4rem;
+      border-bottom: 3px solid var(--ink);
+    }
+    .dialog_media-grid.is-single {
+      grid-template-columns: 1fr;
+    }
+    .dialog_media-grid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 0.45rem;
+      background: var(--blue-deep);
+    }
+    @media (max-width: 560px) {
+      .dialog_media-grid {
+        grid-template-columns: 1fr;
+      }
+      .dialog_media-grid img:nth-child(n+3) {
+        display: none;
+      }
+    }
+    .dialog_nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .dialog_counter {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      color: rgba(8, 26, 75, 0.75);
+    }
+
+    /* NEW SECTION: SERVICIOS EXTRAS (Replaces Tickets Carousel) */
+    .section_extras {
+      position: relative;
+      z-index: 4;
+      padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 5vw, 3.5rem);
+      background: var(--cream);
+      color: var(--ink);
+      overflow: hidden;
+    }
+    .extras_wrap {
+      max-width: 82rem;
+      margin: 0 auto;
+    }
+    .extras_grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+    @media (max-width: 960px) {
+      .extras_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .extras_grid { grid-template-columns: 1fr; }
+    }
+    .extra-card {
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      border-radius: 0.85rem;
+      padding: 1.45rem;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s var(--ease-energy), box-shadow 0.2s var(--ease-energy);
+    }
+    .extra-card:nth-child(3n+1) { box-shadow: 6px 6px 0 var(--red); }
+    .extra-card:nth-child(3n+2) { box-shadow: 6px 6px 0 var(--blue); }
+    .extra-card:nth-child(3n+3) { box-shadow: 6px 6px 0 var(--yellow); }
+    .extra-card:hover {
+      transform: translate(-3px, -3px);
+    }
+    .extra-card_head {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .extra-card_icon {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 0.65rem;
+      background: var(--yellow);
+      border: 2.5px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      flex: none;
+    }
+    .extra-card:nth-child(even) .extra-card_icon { background: var(--blue); }
+    .extra-card:nth-child(3n) .extra-card_icon { background: var(--red); color: var(--white); }
+    .extra-card h3 {
+      margin: 0;
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .extra-card p {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.48;
+      color: rgba(8, 26, 75, 0.84);
+    }
+    .extra-card_tag {
+      margin-top: auto;
+      align-self: flex-start;
+      background: var(--ink);
+      color: var(--yellow);
+      padding: 0.22rem 0.65rem;
+      border-radius: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Streamlined Booking CTA Card in Final Section */
+    .booking-cta-card {
+      max-width: 56rem;
+      margin: 0 auto;
+      background: var(--cream);
+      color: var(--ink);
+      border: 4px solid var(--ink);
+      border-radius: 1rem;
+      box-shadow: 10px 10px 0 var(--ink);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 1.75rem;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .booking-cta-card { grid-template-columns: 1fr; }
+    }
+    .booking-cta_media {
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      aspect-ratio: 4 / 3;
+    }
+    .booking-cta_media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .booking-cta_list {
+      margin: 0.75rem 0 1.25rem;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .extras-checklist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+    .extras-check-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.4rem;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: none;
+      cursor: pointer;
+    }
+    .extras-check-pill input {
+      width: auto;
+      padding: 0;
+      margin: 0;
+      accent-color: var(--red);
+    }
+
     /* Crisp Brand Isotipo Emblem in Footer & Menu */
     .isotipo-badge {
       display: inline-flex;
@@ -2192,14 +2578,13 @@
       </div>
 
       <a href="#inicio" class="brand-mark" aria-label="Inicio">
-        <img src="assets/primaria/logo.webp" alt="Logo La Casa Fantástica" width="140" height="108">
+        <img src="assets/cartel.webp" alt="Logo La Casa Fantástica" width="148" height="114">
       </a>
 
       <div class="navbar_right">
-        <button type="button" class="pill is-ghost is-cart" id="open-cart-btn">
-          <span aria-hidden="true">🛍️</span>
-          <span class="pill_text"><span class="pill_label">Carrito </span>(<span id="nav-cart-count">0</span>)</span>
-        </button>
+        <a href="#extras" class="pill is-ghost">
+          <span class="pill_text">Servicios Extras</span>
+        </a>
         <button type="button" class="pill is-yellow" id="open-booking-btn">
           <span class="pill_dot" aria-hidden="true"></span>
           <span class="pill_text">Reservar</span>
@@ -2214,27 +2599,30 @@
         <a href="#inicio" class="menu_link is-active" data-preview="assets/primaria/don-chispa.webp" data-title="¡Santa Fe, preparate!" data-desc="Volvemos a festejar como en casa: un espacio cálido, privado y climatizado pensado para vos.">
           <span>Inicio</span> <span class="menu_badge">Santa Fe</span>
         </a>
-        <a href="#parada" class="menu_link" data-preview="assets/primaria/flor.webp" data-title="Diversión por Todos Lados" data-desc="Arcade, pool, metegol, tejos, pichines, pelotero, inflable saltarín, sala blanda y plaza privada.">
+        <a href="#parada" class="menu_link" data-preview="assets/salas/fichines-1.jpg" data-title="Diversión por Todos Lados" data-desc="Fichines, arcade, pool, metegol, tejo, sala escalante, pelotero, inflable, sala blanda y vitrinas mágicas.">
           <span>Los Juegos</span>
         </a>
-        <a href="#tobogan" class="menu_link" data-preview="assets/primaria/boca.webp" data-title="Merienda &amp; Escenario" data-desc="Salón climatizado para 30 chicos con escenario para torta, shows y karaoke + merienda incluida para 20.">
-          <span>Escenario &amp; Merienda</span> <span class="menu_badge">Incluido</span>
+        <a href="#tobogan" class="menu_link" data-preview="assets/salas/escenario-1.jpg" data-title="Escenario &amp; Karaoke" data-desc="El centro de todas las miradas: escenario con karaoke y el lugar estrella donde se sopla la vela y se canta el feliz cumple.">
+          <span>El Escenario</span> <span class="menu_badge">Karaoke</span>
         </a>
-        <a href="#galeria-viva" class="menu_link" data-preview="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" data-title="Festejar Como Antes" data-desc="Guirnaldas, risas y personas queridas reunidas: la misma emoción de siempre, con la comodidad de hoy.">
+        <a href="#esencia" class="menu_link" data-preview="assets/salas/salon-adultos-1.jpg" data-title="Festejar Como Antes" data-desc="Guirnaldas, risas y personas queridas reunidas: escenario para 40 chicos y merienda incluida para 25.">
           <span>Nuestra Esencia</span>
         </a>
-        <a href="#pisos" class="menu_link" data-preview="assets/primaria/casa-abierta.webp" data-title="Una Casa Entera" data-desc="Recorré cada espacio: escenario y shows, juegos para todas las edades y sector inflable con comedor infantil.">
+        <a href="#fotos-reales" class="menu_link" data-preview="assets/salas/pelotero-1.jpg" data-title="Conocé Cada Espacio" data-desc="Deslizá por las fotos reales de todas las salas de Planta Baja y Planta Alta.">
+          <span>Fotos Reales</span>
+        </a>
+        <a href="#pisos" class="menu_link" data-preview="assets/primaria/casa-abierta.webp" data-title="Una Casa Entera" data-desc="Explorá Planta Baja y Planta Alta: Salón Adultos, Comedor Infantil, Pelotero &amp; Inflable y mucho más.">
           <span>Los Espacios</span>
         </a>
-        <a href="#salas" class="menu_link" data-preview="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg" data-title="Todo Incluido" data-desc="Conocé qué incluye tu turno: juegos, escenario, karaoke, comedor infantil y privacidad total.">
-          <span>Qué Incluye</span>
+        <a href="#extras" class="menu_link" data-preview="assets/salas/jugueteria-1.jpg" data-title="Servicios Extras" data-desc="Combos de comida para adultos, gaseosas y cervezas, juguetería, sorpresitas, piñata y show de disfraces.">
+          <span>Servicios Extras</span> <span class="menu_badge">Opcionales</span>
         </a>
-        <a href="#jugueteria" class="menu_link" data-preview="assets/primaria/gota.webp" data-title="Turnos &amp; Recuerdos" data-desc="Consultá por nuestros turnos y reservá tu fecha, o sumá un recuerdo de la juguetería.">
-          <span>Turnos &amp; Shop</span> <span class="menu_badge">Reservar</span>
+        <a href="#jugueteria" class="menu_link" data-preview="assets/salas/fachada-1.jpg" data-title="Turnos &amp; Reservas" data-desc="Consultá por nuestros turnos disponibles en Santa Fe y reservá tu fecha por WhatsApp.">
+          <span>Reservar Turno</span> <span class="menu_badge">WhatsApp</span>
         </a>
       </div>
       <div class="menu_preview" aria-hidden="true">
-        <img id="menu-preview-img" src="assets/primaria/don-chispa.webp" alt="">
+        <img id="menu-preview-img" src="assets/primaria/don-chispa.webp" alt="" fetchpriority="low">
         <div class="menu_preview-copy">
           <h3 id="menu-preview-title">¡Santa Fe, preparate!</h3>
           <p id="menu-preview-desc">Volvemos a festejar como en casa: un espacio cálido, privado y climatizado pensado para vos.</p>
@@ -2285,21 +2673,21 @@
         <div class="magician_stage">
           <button type="button" class="magician_btn" id="hero-magician" data-voice="chispa" aria-label="Saludar a Don Chispa y hacer magia con su varita">
             <span class="wand_spark" aria-hidden="true"></span>
-            <img src="assets/primaria/don-chispa.webp" alt="Don Chispa, el mago anfitrión con sombrero de tejado rojo y varita estrella" width="660" height="800">
+            <img src="assets/primaria/don-chispa.webp" alt="Don Chispa, el mago anfitrión con sombrero de tejado rojo y varita estrella" width="660" height="800" fetchpriority="high">
           </button>
 
-          <button type="button" class="orbit-toy is-flor" data-voice="flor" aria-label="Mario Saltando">
-            <img data-sticker-img="mario-salto" src="assets/primaria/flor.webp" alt="Mario Saltando" width="240" height="308">
+          <button type="button" class="orbit-toy is-flor" data-open-room="4" aria-label="Ver Pelotero e Inflable">
+            <img src="assets/primaria/castillo.webp" alt="Castillo inflable" width="240" height="240">
           </button>
           <button type="button" class="orbit-toy is-gota" data-voice="gota" aria-label="Estrella 3D">
             <img data-sticker-img="estrella-3d" src="assets/primaria/gota.webp" alt="Estrella 3D" width="240" height="318">
           </button>
-          <button type="button" class="orbit-toy is-control" data-open-room="1" aria-label="Bloque sorpresa de juegos">
-            <img data-sticker-img="bloque-3d" src="assets/primaria/control.webp" alt="Bloque Sorpresa" width="220" height="220">
+          <button type="button" class="orbit-toy is-control" data-open-room="5" aria-label="Ver Fichines y Metegol">
+            <img src="assets/primaria/control.webp" alt="Joystick Arcade" width="220" height="220">
           </button>
 
           <div class="magician_bubble" id="hero-bubble" aria-live="polite">
-            ✨ ¡Tu próximo cumpleaños empieza acá!
+            ✨ ¡Arcade, pool, metegol, tejo y fichines para jugar sin parar!
           </div>
         </div>
       </div>
@@ -2319,10 +2707,9 @@
          2. LIVING TOY PARADE — DIVERSIÓN POR TODOS LADOS (Full Games Roster)
          ====================================================================== -->
     <section class="section_parade" id="parada" aria-labelledby="parade-title">
-      <canvas class="web-sticker" data-sticker="mario-salto" style="top:1.4rem;right:1.6%;width:clamp(80px,7.8vw,116px);transform:rotate(-8deg)" aria-hidden="true"></canvas>
       <div class="parade_header">
         <div>
-          <div class="kicker is-on-light">🎮 Juegos para Todas las Edades</div>
+          <div class="kicker is-on-light">🎮 Juegos para Todas las Edades · Tocá Cada Sala</div>
           <h2 class="display-title" id="parade-title" style="margin-top:0.65rem">
             ¡Diversión por <span>todos lados!</span>
           </h2>
@@ -2332,55 +2719,73 @@
         </div>
       </div>
 
-      <div class="parade_pills" aria-label="Lista completa de juegos incluidos">
-        <span class="game-chip">Arcade</span>
+      <div class="parade_pills" aria-label="Lista completa de juegos y servicios incluidos">
+        <span class="game-chip">Fichines &amp; Arcade</span>
         <span class="game-chip">Pool</span>
         <span class="game-chip">Metegol</span>
-        <span class="game-chip">Tejos</span>
-        <span class="game-chip">Pichines</span>
+        <span class="game-chip">Tejo</span>
+        <span class="game-chip">Sala Escalante</span>
         <span class="game-chip">Pelotero</span>
-        <span class="game-chip">Inflable saltarín</span>
-        <span class="game-chip">Sala blanda</span>
-        <span class="game-chip">Plaza privada</span>
+        <span class="game-chip">Inflable</span>
+        <span class="game-chip">Sala Blanda</span>
+        <span class="game-chip">Vitrinas Mágicas</span>
+        <span class="game-chip">Panchitos, Saladitos y Gaseosa Incluidos</span>
       </div>
 
       <div class="parade_track-wrap" id="parade-wrap">
         <div class="parade_belt" id="parade-belt">
-          <!-- Set 1: Personajes Arcade de assets/personajes/ caminando, saltando y flotando -->
-          <button type="button" class="parade_walker anim-hop" data-open-room="1">
-            <div class="walker_figure"><img data-sticker-img="mario-salto" src="assets/primaria/control.webp" alt="Mario Saltando · Arcade, pool y metegol"></div>
+          <button type="button" class="parade_walker anim-hop" data-open-room="4">
+            <div class="walker_figure"><img src="assets/primaria/castillo.webp" alt="Castillo inflable · Pelotero e Inflable"></div>
             <div class="walker_shadow" aria-hidden="true"></div>
-            <span class="walker_tag">Arcade · Pool · Tejos</span>
+            <span class="walker_tag">Pelotero &amp; Inflable</span>
           </button>
 
-          <button type="button" class="parade_walker anim-walk" data-open-room="2">
-            <div class="walker_figure"><img data-sticker-img="honguito" src="assets/primaria/castillo.webp" alt="Honguito · Inflable saltarín y pelotero"></div>
+          <button type="button" class="parade_walker anim-walk" data-open-room="1">
+            <div class="walker_figure"><img src="assets/iconos/merienda.svg" alt="Comedor Infantil · Panchitos, saladitos y gaseosa incluidos"></div>
             <div class="walker_shadow" aria-hidden="true"></div>
-            <span class="walker_tag">Inflable · Pelotero</span>
+            <span class="walker_tag">Comedor · Panchitos, Saladitos y Gaseosa</span>
           </button>
 
-          <button type="button" class="parade_walker anim-float" data-open-room="0">
-            <div class="walker_figure"><img data-sticker-img="estrella-3d" src="assets/primaria/titere.webp" alt="Estrella · Escenario para torta, shows y karaoke"></div>
+          <button type="button" class="parade_walker anim-float" data-open-room="2">
+            <div class="walker_figure"><img src="assets/iconos/escenario.svg" alt="Escenario y Karaoke"></div>
             <div class="walker_shadow" aria-hidden="true"></div>
             <span class="walker_tag">Escenario · Karaoke</span>
           </button>
 
-          <button type="button" class="parade_walker anim-float" data-voice="flor">
-            <div class="walker_figure"><img data-sticker-img="rey-boo" src="assets/primaria/flor.webp" alt="Rey Boo · Sala blanda y plaza privada"></div>
+          <button type="button" class="parade_walker anim-wiggle" data-open-room="0">
+            <div class="walker_figure"><img src="assets/iconos/salon-adultos.svg" alt="Salón Adultos con arte y cocina propia"></div>
             <div class="walker_shadow" aria-hidden="true"></div>
-            <span class="walker_tag">Sala Blanda · Plaza</span>
+            <span class="walker_tag">Salón Adultos</span>
           </button>
 
-          <button type="button" class="parade_walker anim-wiggle" data-voice="gota">
-            <div class="walker_figure"><img data-sticker-img="bloque-3d" src="assets/primaria/gota.webp" alt="Bloque Sorpresa · Metegol y pichines"></div>
+          <button type="button" class="parade_walker anim-hop" data-open-room="5">
+            <div class="walker_figure"><img src="assets/primaria/control.webp" alt="Salón Fichines y Metegol"></div>
             <div class="walker_shadow" aria-hidden="true"></div>
-            <span class="walker_tag">Metegol · Pichines</span>
+            <span class="walker_tag">Fichines · Metegol</span>
           </button>
 
-          <button type="button" class="parade_walker anim-walk" data-voice="chispa">
-            <div class="walker_figure"><img data-sticker-img="bob-omb" src="assets/primaria/don-chispa.webp" alt="Bob-omb · Merienda incluida para 20 chicos"></div>
+          <button type="button" class="parade_walker anim-float" data-open-room="7">
+            <div class="walker_figure"><img src="assets/iconos/tejo.svg" alt="Sala Tejo modo disco"></div>
             <div class="walker_shadow" aria-hidden="true"></div>
-            <span class="walker_tag">Merienda Incluida</span>
+            <span class="walker_tag">Sala Tejo</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-walk" data-open-room="8">
+            <div class="walker_figure"><img src="assets/iconos/pool.svg" alt="Sala Pool y Arte"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Sala Pool</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-hop" data-open-room="6">
+            <div class="walker_figure"><img src="assets/iconos/escalante.svg" alt="Sala Escalante con piso antigolpes"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Sala Escalante</span>
+          </button>
+
+          <button type="button" class="parade_walker anim-wiggle" data-open-room="9">
+            <div class="walker_figure"><img src="assets/iconos/sala-blanda.svg" alt="Sala Blanda para los más chiquitos"></div>
+            <div class="walker_shadow" aria-hidden="true"></div>
+            <span class="walker_tag">Sala Blanda</span>
           </button>
         </div>
       </div>
@@ -2394,7 +2799,7 @@
     </div>
 
     <!-- ======================================================================
-         3. PINNED SCROLLYTELLING: ESCENARIO, MERIENDA & COMODIDADES
+         3. PINNED SCROLLYTELLING: ESCENARIO, KARAOKE & EL GRAN MOMENTO DE LA TORTA
          ====================================================================== -->
     <section class="section_slide" id="tobogan" aria-labelledby="slide-title">
       <canvas class="web-sticker" data-sticker="estrella-pop" style="top:5.5rem;right:2.5%;transform:rotate(10deg)" aria-hidden="true"></canvas>
@@ -2404,12 +2809,12 @@
 
         <div class="slide_grid">
           <div class="slide_copy" id="slide-copy">
-            <div class="kicker">🎤 Escenario · 🍔 Merienda Incluida</div>
+            <div class="kicker">🎤 Escenario Propio · Karaoke &amp; Shows</div>
             <h2 class="display-title" id="slide-title">
               ¡Tu fiesta también<br><em>tiene escenario!</em>
             </h2>
             <p>
-              Un salón privado y climatizado con escenario para la torta, shows y karaoke (capacidad para 30 chicos) y comedor infantil con panchos, saladitas y bebidas incluidas para 20 chicos.
+              El centro de todas las miradas y los aplausos. Cuenta con karaoke listo para cantar a los gritos con amigos, shows y es el lugar estrella donde se soplará la vela de la torta y se cantará el feliz cumple.
             </p>
             <div style="display:flex;flex-wrap:wrap;gap:0.75rem">
               <button type="button" class="pill is-yellow" id="slide-book-btn">
@@ -2417,18 +2822,22 @@
                 <span class="pill_text">Consultar por turnos</span>
                 <span class="pill_dot"></span>
               </button>
-              <button type="button" class="pill is-ghost" id="monster-roar-btn" data-voice="monstruo">♪ Tocar el inflable</button>
+              <button type="button" class="pill is-ghost" data-open-room="2">📸 Ver fotos del escenario</button>
             </div>
           </div>
 
           <div class="monster_stage">
-            <button type="button" class="monster_card" id="monster-card" data-voice="monstruo" aria-label="Tocar el inflable gigante para hacerlo rebotar">
-              <img src="assets/primaria/boca.webp" alt="Inflable saltarín verde con tobogán amarillo y rojo" width="893" height="900">
+            <button type="button" class="stage-showcase" id="monster-card" data-open-room="2" aria-label="Ver fotos reales del escenario con telón rojo y karaoke">
+              <div class="stage-showcase_frame">
+                <img src="assets/salas/escenario-1.jpg" alt="Escenario real de La Casa Fantástica con telón rojo, luces cálidas y logo oficial" loading="lazy">
+              </div>
+              <div class="stage-showcase_caption">
+                <span>🎤 Escenario Real · Karaoke &amp; Torta</span>
+                <span class="stage-showcase_badge">Ver más +</span>
+              </div>
             </button>
-            <img class="slide_float-item sf-1" src="assets/primaria/flor.webp" alt="" aria-hidden="true">
-            <img class="slide_float-item sf-2" src="assets/primaria/gota.webp" alt="" aria-hidden="true">
-            <img class="slide_float-item sf-3" src="assets/primaria/control.webp" alt="" aria-hidden="true">
-            <img class="slide_float-item sf-4" src="assets/primaria/titere.webp" alt="" aria-hidden="true">
+            <img class="slide_float-item sf-1" src="assets/iconos/escenario.svg" alt="" aria-hidden="true" loading="lazy">
+            <img class="slide_float-item sf-2" src="assets/primaria/titere.webp" alt="" aria-hidden="true" loading="lazy">
           </div>
         </div>
       </div>
@@ -2445,7 +2854,6 @@
          3B. MANIFESTO / BRAND STORY — "¿TE ACORDÁS DE LOS CUMPLEAÑOS DE ANTES?"
          ====================================================================== -->
     <section class="section_story" id="esencia" aria-labelledby="story-title">
-      <canvas class="web-sticker" data-sticker="mario-saludo" style="top:2.2rem;right:2.2%;transform:rotate(6deg)" aria-hidden="true"></canvas>
       <div class="story_wrap">
         <div class="story_copy">
           <div class="kicker is-on-light">✨ Qué Nos Hace Especiales</div>
@@ -2467,7 +2875,7 @@
           <article class="perk-card">
             <div class="perk-icon" aria-hidden="true">🎤</div>
             <div>
-              <h3>Escenario para 30 chicos</h3>
+              <h3>Escenario para 40 chicos</h3>
               <p>Salón completamente equipado y climatizado, con escenario propio para el momento de la torta, shows y karaoke.</p>
             </div>
           </article>
@@ -2476,7 +2884,7 @@
             <div class="perk-icon" aria-hidden="true">🍔</div>
             <div>
               <h3>Merienda por nuestra cuenta</h3>
-              <p>Comedor infantil especialmente preparado, con panchos, saladitas y bebidas incluidas para 20 chicos.</p>
+              <p>Comedor infantil especialmente preparado, con panchitos, saladitos y bebidas incluidas para 25 chicos.</p>
             </div>
           </article>
 
@@ -2511,82 +2919,82 @@
         <div class="wall_columns" id="wall-columns">
           <!-- Column 1 (moves down) -->
           <div class="wall_col" data-dir="1">
-            <article class="show-card" data-open-room="0">
+            <article class="show-card" data-open-room="2">
               <div class="show-card_media" style="--card-tint:#ffe0df">
-                <span class="show-card_pill">Shows &amp; Torta</span>
-                <img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt="Escenario para torta, shows y karaoke" loading="lazy">
+                <span class="show-card_pill">Karaoke &amp; Torta</span>
+                <img src="assets/salas/escenario-1.jpg" alt="Escenario real para torta, shows y karaoke" loading="lazy">
               </div>
               <h3 class="show-card_title">Escenario &amp; Karaoke <span class="plus">+</span></h3>
             </article>
 
-            <article class="show-card" data-open-photo="0">
+            <article class="show-card" data-open-room="9">
               <div class="show-card_media" style="--card-tint:#fff4c2">
-                <span class="show-card_pill">Sala Blanda</span>
-                <img src="assets/primaria/casa-1.jpg" alt="Sala blanda con casita, abejas y frutillas" loading="lazy">
+                <span class="show-card_pill">Más Chiquitos</span>
+                <img src="assets/salas/sala-blanda-1.jpg" alt="Sala blanda con casita, abejas y juegos didácticos" loading="lazy">
               </div>
               <h3 class="show-card_title">Sala Blanda <span class="plus">+</span></h3>
             </article>
 
-            <article class="show-card" data-voice="flor">
+            <article class="show-card" data-open-room="0">
               <div class="show-card_media" style="--card-tint:#ffe6e8">
-                <span class="show-card_pill">Climatizado</span>
-                <img class="is-toy" src="assets/primaria/flor.webp" alt="Espacio cálido y privado" loading="lazy">
+                <span class="show-card_pill">Hasta 30 Adultos</span>
+                <img src="assets/salas/salon-adultos-2.jpg" alt="Salón adultos climatizado con arte" loading="lazy">
               </div>
-              <h3 class="show-card_title">Espacio Privado <span class="plus">♪</span></h3>
+              <h3 class="show-card_title">Salón Adultos <span class="plus">+</span></h3>
             </article>
           </div>
 
           <!-- Column 2 (moves up) -->
           <div class="wall_col" data-dir="-1">
-            <article class="show-card" data-open-room="1">
+            <article class="show-card" data-open-room="5">
               <div class="show-card_media" style="--card-tint:#d9ecff">
-                <span class="show-card_pill">Todas las Edades</span>
-                <img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.39%20PM%20(1).jpeg" alt="Arcade, pool, metegol y tejos" loading="lazy">
+                <span class="show-card_pill">Retro-Gamer</span>
+                <img src="assets/salas/fichines-1.jpg" alt="Salón Fichines y Metegol" loading="lazy">
               </div>
-              <h3 class="show-card_title">Arcade, Pool &amp; Metegol <span class="plus">+</span></h3>
+              <h3 class="show-card_title">Fichines &amp; Metegol <span class="plus">+</span></h3>
             </article>
 
-            <article class="show-card" data-open-photo="1">
+            <article class="show-card" data-open-room="6">
               <div class="show-card_media" style="--card-tint:#ffe3ec">
-                <span class="show-card_pill">Plaza Privada</span>
-                <img src="assets/primaria/casa-2.jpg" alt="Plaza privada y rincón de trepa" loading="lazy">
+                <span class="show-card_pill">Aventura Vertical</span>
+                <img src="assets/salas/escalante-1.jpg" alt="Sala Escalante con muro de trepa" loading="lazy">
               </div>
-              <h3 class="show-card_title">Plaza &amp; Trepa <span class="plus">+</span></h3>
+              <h3 class="show-card_title">Sala Escalante <span class="plus">+</span></h3>
             </article>
 
-            <article class="show-card" data-voice="gota">
+            <article class="show-card" data-open-room="1">
               <div class="show-card_media" style="--card-tint:#fff7cc">
-                <span class="show-card_pill">Para 20 Chicos</span>
-                <img class="is-toy" src="assets/primaria/gota.webp" alt="Comedor infantil con merienda incluida" loading="lazy">
+                <span class="show-card_pill">Para 25 Chicos</span>
+                <img src="assets/salas/comedor-infantil-1.jpg" alt="Comedor infantil con merienda incluida" loading="lazy">
               </div>
-              <h3 class="show-card_title">Merienda Incluida <span class="plus">♪</span></h3>
+              <h3 class="show-card_title">Comedor Infantil <span class="plus">+</span></h3>
             </article>
           </div>
 
           <!-- Column 3 (moves down) -->
           <div class="wall_col" data-dir="1">
-            <article class="show-card" data-open-room="2">
+            <article class="show-card" data-open-room="4">
               <div class="show-card_media" style="--card-tint:#d7f7e6">
                 <span class="show-card_pill">Pura Energía</span>
-                <img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg" alt="Pelotero e inflable saltarín" loading="lazy">
+                <img src="assets/salas/pelotero-1.jpg" alt="Pelotero e inflable" loading="lazy">
               </div>
               <h3 class="show-card_title">Pelotero &amp; Inflable <span class="plus">+</span></h3>
             </article>
 
-            <article class="show-card" data-open-photo="2">
+            <article class="show-card" data-open-room="10">
               <div class="show-card_media" style="--card-tint:#eadbff">
-                <span class="show-card_pill">Detalles</span>
-                <img src="assets/primaria/casa-3.jpg" alt="Vitrina mágica iluminada" loading="lazy">
+                <span class="show-card_pill">Museo Fantástico</span>
+                <img src="assets/salas/vitrinas-1.jpg" alt="Vitrinas mágicas iluminadas" loading="lazy">
               </div>
-              <h3 class="show-card_title">Vitrina Mágica <span class="plus">+</span></h3>
+              <h3 class="show-card_title">Vitrinas Mágicas <span class="plus">+</span></h3>
             </article>
 
-            <article class="show-card" data-voice="titere">
+            <article class="show-card" data-open-room="8">
               <div class="show-card_media" style="--card-tint:#ffe4e1">
-                <span class="show-card_pill">Capacidad 30</span>
-                <img class="is-toy" src="assets/primaria/titere.webp" alt="Shows y animación" loading="lazy">
+                <span class="show-card_pill">Juegos &amp; Arte</span>
+                <img src="assets/salas/pool-1.jpg" alt="Sala Pool con cuadros de arte" loading="lazy">
               </div>
-              <h3 class="show-card_title">Shows &amp; Risas <span class="plus">♪</span></h3>
+              <h3 class="show-card_title">Sala Pool <span class="plus">+</span></h3>
             </article>
           </div>
         </div>
@@ -2615,24 +3023,31 @@
     </div>
 
     <!-- ======================================================================
-         4B. GALERÍA REAL DEL SALÓN (FOTOS REALES DE assets/fotos/)
+         4B. GALERÍA REAL DEL SALÓN (CARRUSEL DESLIZABLE DE TODOS LOS ESPACIOS)
          ====================================================================== -->
     <section class="section_real-gallery" id="fotos-reales" aria-labelledby="real-gallery-title">
-      <canvas class="web-sticker" data-sticker="bloque-3d" style="top:3.8rem;right:12.5%;transform:rotate(8deg)" aria-hidden="true"></canvas>
-      <canvas class="web-sticker" data-sticker="rey-boo" style="top:4.8rem;right:2.5%;transform:rotate(-9deg)" aria-hidden="true"></canvas>
-
       <div class="real-gallery_inner">
         <div class="real-gallery_head">
           <div>
-            <div class="kicker is-on-light">📸 Fotos Reales · Santa Fe</div>
+            <div class="kicker is-on-light">📸 Fotos Reales · Todos los Espacios</div>
             <h2 class="display-title" id="real-gallery-title">
               Conocé el salón<br>por dentro
             </h2>
           </div>
-          <p>Cada rincón listo para jugar, festejar y sacar las mejores fotos del cumple. Tocá cualquier foto para ampliarla.</p>
+          <p>Deslizá por todos los espacios de Planta Baja y Planta Alta. Tocá cualquier foto para ver la galería completa y descripción de cada sala.</p>
         </div>
 
-        <div class="real-gallery_grid" id="real-gallery-grid"></div>
+        <div class="spaces-carousel" role="region" aria-roledescription="carousel" aria-label="Galería de todos los espacios de La Casa Fantástica">
+          <div class="spaces-controls">
+            <button type="button" class="spaces-nav-btn" id="spaces-prev" aria-label="Espacio anterior">←</button>
+            <button type="button" class="spaces-nav-btn" id="spaces-next" aria-label="Siguiente espacio">→</button>
+          </div>
+
+          <div class="spaces-track" id="real-gallery-grid" tabindex="0" role="group" aria-label="Diapositivas de espacios"></div>
+
+          <p class="visually-hidden" id="spaces-status" role="status" aria-live="polite"></p>
+          <nav class="spaces-markers" id="spaces-markers" aria-label="Elegir espacio"></nav>
+        </div>
       </div>
     </section>
 
@@ -2644,67 +3059,81 @@
     </div>
 
     <!-- ======================================================================
-         5. INTERACTIVE DOLLHOUSE — EXPLORÁ LOS AMBIENTES
+         5. INTERACTIVE DOLLHOUSE — EXPLORÁ LOS AMBIENTES (PLANTA BAJA & PLANTA ALTA)
          ====================================================================== -->
     <section class="section_dollhouse" id="pisos" aria-labelledby="pisos-title">
-      <canvas class="web-sticker" data-sticker="bob-omb" style="top:6.5rem;left:2.2%;transform:rotate(-10deg)" aria-hidden="true"></canvas>
-      <canvas class="web-sticker" data-sticker="mario-hongo" style="top:6.5rem;right:2.2%;transform:rotate(7deg)" aria-hidden="true"></canvas>
       <div class="dollhouse_wrap">
         <div class="dollhouse_header">
-          <div class="kicker">Un Salón Especial · Pensado Para Vos</div>
+          <div class="kicker">Planta Baja y Planta Alta · Conocé Cada Sala</div>
           <h2 class="display-title" id="pisos-title">
             Explorá los espacios<span>.</span>
           </h2>
 
-          <div class="floor-tabs" role="group" aria-label="Elegir espacio">
-            <button type="button" class="floor-tab" data-select-floor="0" aria-pressed="true">🎤 Escenario &amp; Karaoke</button>
-            <button type="button" class="floor-tab" data-select-floor="1" aria-pressed="false">🎮 Arcade, Pool &amp; Metegol</button>
-            <button type="button" class="floor-tab" data-select-floor="2" aria-pressed="false">🎈 Pelotero, Inflable &amp; Plaza</button>
+          <p class="floor-group-label">Planta Baja · El Campamento Base</p>
+          <div class="floor-tabs" role="group" aria-label="Salas de Planta Baja">
+            <button type="button" class="floor-tab" data-select-floor="0" aria-pressed="true">🎨 Salón Adultos</button>
+            <button type="button" class="floor-tab" data-select-floor="1" aria-pressed="false">🌭 Comedor Infantil</button>
+            <button type="button" class="floor-tab" data-select-floor="2" aria-pressed="false">🎤 Escenario</button>
+            <button type="button" class="floor-tab" data-select-floor="3" aria-pressed="false">🎁 Juguetería</button>
+          </div>
+
+          <p class="floor-group-label">Planta Alta · La Zona de Aventura y Diversión</p>
+          <div class="floor-tabs" role="group" aria-label="Salas de Planta Alta">
+            <button type="button" class="floor-tab" data-select-floor="4" aria-pressed="false">🎈 Pelotero &amp; Inflable</button>
+            <button type="button" class="floor-tab" data-select-floor="5" aria-pressed="false">🕹️ Fichines &amp; Metegol</button>
+            <button type="button" class="floor-tab" data-select-floor="6" aria-pressed="false">🧗 Sala Escalante</button>
+            <button type="button" class="floor-tab" data-select-floor="7" aria-pressed="false">🪩 Sala Tejo</button>
+            <button type="button" class="floor-tab" data-select-floor="8" aria-pressed="false">🎱 Sala Pool</button>
+            <button type="button" class="floor-tab" data-select-floor="9" aria-pressed="false">🧸 Sala Blanda</button>
+            <button type="button" class="floor-tab" data-select-floor="10" aria-pressed="false">✨ Vitrinas Mágicas</button>
           </div>
         </div>
 
         <div class="dollhouse_grid">
           <div class="house_box">
-            <img class="cutout" src="assets/primaria/casa-abierta.webp" alt="Corte abierto con escenario, juegos arcade y zona de pelotero e inflable">
+            <img class="cutout" src="assets/primaria/casa-abierta.webp" alt="Corte abierto con Planta Baja y Planta Alta de La Casa Fantástica" loading="lazy">
 
             <button type="button" class="house_resident r-titere" data-voice="titere" aria-label="Saludar al títere del escenario">
-              <img src="assets/primaria/titere.webp" alt="">
+              <img src="assets/primaria/titere.webp" alt="" loading="lazy">
             </button>
             <button type="button" class="house_resident r-flor" data-voice="flor" aria-label="Saludar a Flor en el sector de juegos">
-              <img src="assets/primaria/flor.webp" alt="">
+              <img src="assets/primaria/flor.webp" alt="" loading="lazy">
             </button>
             <button type="button" class="house_resident r-gota" data-voice="gota" aria-label="Saludar a Gota en el pelotero">
-              <img src="assets/primaria/gota.webp" alt="">
+              <img src="assets/primaria/gota.webp" alt="" loading="lazy">
             </button>
 
-            <button type="button" class="house_hotspot hs-teatro is-active" data-select-floor="0">🎤 Escenario</button>
-            <button type="button" class="house_hotspot hs-juegos" data-select-floor="1">🎮 Juegos</button>
-            <button type="button" class="house_hotspot hs-saltos" data-select-floor="2">🎈 Pelotero</button>
+            <button type="button" class="house_hotspot hs-teatro is-active" data-select-floor="0">🎨 Salón Adultos</button>
+            <button type="button" class="house_hotspot hs-juegos" data-select-floor="5">🕹️ Fichines</button>
+            <button type="button" class="house_hotspot hs-saltos" data-select-floor="4">🎈 Pelotero &amp; Inflable</button>
           </div>
 
           <div class="guide_panel">
             <div class="guide_top">
               <button type="button" class="guide_avatar" data-voice="chispa" aria-label="Escuchar a Don Chispa">
-                <img src="assets/primaria/don-chispa.webp" alt="Don Chispa">
+                <img src="assets/primaria/don-chispa.webp" alt="Don Chispa" loading="lazy">
               </button>
               <p class="guide_speech" id="chispa-speech" aria-live="polite">
-                ¡Bienvenido a Santa Fe! Tocá cada sector para descubrir todo lo que incluye tu cumpleaños.
+                ¡Bienvenido a Santa Fe! Elegí cualquier sala de Planta Baja o Planta Alta para ver sus fotos reales.
               </p>
             </div>
 
             <div class="guide_preview">
-              <img id="floor-preview-img" src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt="Vista del espacio elegido">
+              <img id="floor-preview-img" src="assets/salas/salon-adultos-1.jpg" alt="Salón Adultos en La Casa Fantástica" loading="lazy">
             </div>
 
+            <div class="guide_thumbs" id="floor-preview-thumbs" aria-label="Fotos de este sector"></div>
+
             <div class="guide_meta">
-              <h3 id="floor-preview-title">Escenario, Shows &amp; Karaoke</h3>
-              <p id="floor-preview-desc">Salón climatizado y equipado con escenario para el gran momento de la torta, shows en vivo y karaoke, con capacidad para 30 chicos.</p>
+              <div class="kicker" id="floor-preview-tag" style="margin-bottom:0.6rem">Planta Baja · Salón Climatizado · Hasta 30 Adultos</div>
+              <h3 id="floor-preview-title">Salón Adultos</h3>
+              <p id="floor-preview-desc">Un salón pensado exclusivamente para adultos donde el entretenimiento y el arte se encuentran. Dispone de un escenario listo para shows o karaoke de acuerdo a cada evento, pantalla gigante, buen sonido y atención personalizada. Paredes vestidas con cuadros de Gabriela Pertovt y Ricardo Calanchini. Además, cuenta con cocina de elaboración propia en la planta baja y la posibilidad de comprar gaseosas, cervezas, café de especialidad y comida al personal, para que te sientas como en casa.</p>
             </div>
 
             <div>
               <button type="button" class="pill is-yellow" id="floor-open-modal-btn" style="width:100%">
                 <span class="pill_dot"></span>
-                <span class="pill_text">Ver qué incluye este sector</span>
+                <span class="pill_text">Ampliar fotos de esta sala</span>
                 <span class="pill_dot"></span>
               </button>
             </div>
@@ -2721,130 +3150,85 @@
     </div>
 
     <!-- ======================================================================
-         6. PAASPOP S-CURVE NOTCHED TICKETS CAROUSEL — QUÉ INCLUYE TU CUMPLE
+         6. SERVICIOS EXTRAS (Reemplaza la sección de Tickets)
          ====================================================================== -->
-    <section class="section_tickets-carousel" id="salas" aria-labelledby="salas-title">
-      <canvas class="web-sticker" data-sticker="mario-estrella" style="top:2.8rem;right:2.5%;transform:rotate(8deg)" aria-hidden="true"></canvas>
-      <div class="areas_header">
-        <div class="kicker is-on-light">Todo en Un Solo Lugar</div>
-        <h2 class="display-title" id="salas-title" style="color:var(--ink)">
-          Tu cumpleaños incluye
-        </h2>
-        <p>Deslizá los tickets para ver cada detalle pensado para que los chicos jueguen y los grandes disfruten tranquilos.</p>
-      </div>
+    <section class="section_extras" id="extras" aria-labelledby="extras-title">
+      <div class="extras_wrap">
+        <div class="areas_header">
+          <div class="kicker is-on-light">✨ Sumá a Tu Festejo</div>
+          <h2 class="display-title" id="extras-title" style="color:var(--ink)">
+            Servicios Extras
+          </h2>
+          <p>Además de todo lo que incluye tu turno, podés sumar opciones gastronómicas, bebidas y propuestas especiales para completar el cumpleaños.</p>
+        </div>
 
-      <div class="areas_viewport" id="areas-viewport" tabindex="0" role="region" aria-label="Carrusel de comodidades incluidas">
-        <div class="areas_track" id="areas-track">
-          <article class="area-ticket" data-tone="red">
-            <div class="area-ticket_surface" aria-hidden="true"></div>
-            <div class="area-ticket_inner">
-              <div class="area-ticket_stub">
-                <span class="area-ticket_code">01</span>
-                <div class="area-ticket_barcode" aria-hidden="true"></div>
-              </div>
-              <div class="area-ticket_info">
-                <div>
-                  <h3>Escenario &amp; Karaoke</h3>
-                  <p>Salón climatizado, completamente equipado, con escenario para la torta, shows y karaoke, con capacidad para 30 chicos.</p>
-                </div>
-                <div class="area-ticket_tags">
-                  <span class="area-ticket_tag">30 Chicos</span>
-                  <span class="area-ticket_tag">Shows</span>
-                  <span class="area-ticket_tag">Karaoke</span>
-                </div>
-                <div>
-                  <button type="button" class="pill is-yellow" data-open-room="0">Ver detalle</button>
-                </div>
-              </div>
-              <div class="area-ticket_media"><img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt="Escenario para torta y shows"></div>
+        <div class="extras_grid">
+          <article class="extra-card">
+            <div class="extra-card_head">
+              <div class="extra-card_icon" aria-hidden="true">🍽️</div>
+              <h3>Combos de comida para adultos</h3>
             </div>
+            <p>Cocina de elaboración propia en planta baja con combos pensados para los grandes, además de máquina de café de especialidad y servicio gastronómico completo.</p>
+            <span class="extra-card_tag">Elaboración Propia</span>
           </article>
 
-          <article class="area-ticket" data-tone="blue">
-            <div class="area-ticket_surface" aria-hidden="true"></div>
-            <div class="area-ticket_inner">
-              <div class="area-ticket_stub">
-                <span class="area-ticket_code">02</span>
-                <div class="area-ticket_barcode" aria-hidden="true"></div>
-              </div>
-              <div class="area-ticket_info">
-                <div>
-                  <h3>Juegos Para Todos</h3>
-                  <p>Arcade, pool, metegol, tejos y pichines para que chicos y grandes compartan partidas inolvidables.</p>
-                </div>
-                <div class="area-ticket_tags">
-                  <span class="area-ticket_tag">Arcade</span>
-                  <span class="area-ticket_tag">Pool &amp; Metegol</span>
-                  <span class="area-ticket_tag">Tejos &amp; Pichines</span>
-                </div>
-                <div>
-                  <button type="button" class="pill is-yellow" data-open-room="1">Ver detalle</button>
-                </div>
-              </div>
-              <div class="area-ticket_media"><img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.39%20PM%20(1).jpeg" alt="Zona arcade y juegos"></div>
+          <article class="extra-card">
+            <div class="extra-card_head">
+              <div class="extra-card_icon" aria-hidden="true">🍺</div>
+              <h3>Venta de gaseosas y cervezas</h3>
             </div>
+            <p>Durante todo el evento los adultos pueden comprar gaseosas bien frías, cervezas y opciones de comida directamente al personal del salón, para sentirse como en casa.</p>
+            <span class="extra-card_tag">Atención en Salón</span>
           </article>
 
-          <article class="area-ticket" data-tone="green">
-            <div class="area-ticket_surface" aria-hidden="true"></div>
-            <div class="area-ticket_inner">
-              <div class="area-ticket_stub">
-                <span class="area-ticket_code">03</span>
-                <div class="area-ticket_barcode" aria-hidden="true"></div>
-              </div>
-              <div class="area-ticket_info">
-                <div>
-                  <h3>Pelotero, Inflable &amp; Plaza</h3>
-                  <p>Pelotero multicolor, inflable saltarín, sala blanda segura para los más peques y plaza privada.</p>
-                </div>
-                <div class="area-ticket_tags">
-                  <span class="area-ticket_tag">Pelotero</span>
-                  <span class="area-ticket_tag">Inflable</span>
-                  <span class="area-ticket_tag">Sala Blanda</span>
-                </div>
-                <div>
-                  <button type="button" class="pill is-yellow" data-open-room="2">Ver detalle</button>
-                </div>
-              </div>
-              <div class="area-ticket_media"><img src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg" alt="Pelotero e inflable saltarín"></div>
+          <article class="extra-card">
+            <div class="extra-card_head">
+              <div class="extra-card_icon" aria-hidden="true">🎁</div>
+              <h3>Juguetería</h3>
             </div>
+            <p>¿Llegaste sin regalo o querés sumar un mimo de último momento? Nuestro rincón de juguetería tiene una selección de juguetes y juegos listos para salvar el día.</p>
+            <span class="extra-card_tag">Planta Baja</span>
           </article>
 
-          <article class="area-ticket" data-tone="navy">
-            <div class="area-ticket_surface" aria-hidden="true"></div>
-            <div class="area-ticket_inner">
-              <div class="area-ticket_stub">
-                <span class="area-ticket_code">04</span>
-                <div class="area-ticket_barcode" aria-hidden="true"></div>
-              </div>
-              <div class="area-ticket_info">
-                <div>
-                  <h3>Merienda Incluida</h3>
-                  <p>¡La merienda va por nuestra cuenta! Comedor infantil especialmente preparado con panchos, saladitas y bebidas para 20 chicos.</p>
-                </div>
-                <div class="area-ticket_tags">
-                  <span class="area-ticket_tag">20 Chicos</span>
-                  <span class="area-ticket_tag">Panchos &amp; Saladitas</span>
-                  <span class="area-ticket_tag">Bebidas</span>
-                </div>
-                <div>
-                  <button type="button" class="pill is-yellow" data-open-photo="0">Ver salón</button>
-                </div>
-              </div>
-              <div class="area-ticket_media"><img src="assets/primaria/casa-1.jpg" alt="Comedor y sala blanda infantil"></div>
+          <article class="extra-card">
+            <div class="extra-card_head">
+              <div class="extra-card_icon" aria-hidden="true">🛍️</div>
+              <h3>Sorpresitas</h3>
             </div>
+            <p>Bolsitas y sorpresitas preparadas para que cada invitado se lleve un recuerdo especial al terminar la fiesta, sin que tengas que ocuparte de armarlas.</p>
+            <span class="extra-card_tag">Para Invitados</span>
+          </article>
+
+          <article class="extra-card">
+            <div class="extra-card_head">
+              <div class="extra-card_icon" aria-hidden="true">🪅</div>
+              <h3>Piñata</h3>
+            </div>
+            <p>Sumá el clásico infaltable de todos los cumpleaños: piñata lista para vivir uno de los momentos más divertidos y esperados por los chicos.</p>
+            <span class="extra-card_tag">Momento Clásico</span>
+          </article>
+
+          <article class="extra-card">
+            <div class="extra-card_head">
+              <div class="extra-card_icon" aria-hidden="true">🎭</div>
+              <h3>Show de disfraces</h3>
+            </div>
+            <p>Animación y show de disfraces para sorprender al cumpleañero y a todos sus amigos en el escenario con música, fotos y risas aseguradas.</p>
+            <span class="extra-card_tag">En Escenario</span>
           </article>
         </div>
-      </div>
 
-      <div class="areas_controls">
-        <button type="button" class="areas_arrow" id="areas-prev" aria-label="Ticket anterior">←</button>
-        <div class="areas_counter" aria-live="polite"><span id="areas-current">1</span> / <span id="areas-total">4</span></div>
-        <button type="button" class="areas_arrow" id="areas-next" aria-label="Siguiente ticket">→</button>
+        <div style="text-align:center;margin-top:2.25rem">
+          <button type="button" class="pill is-yellow" id="extras-book-btn">
+            <span class="pill_dot"></span>
+            <span class="pill_text">Consultar extras y disponibilidad</span>
+            <span class="pill_dot"></span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Transparent Overlay Wave: solid Cream (#FFFDF5) hangs down over top of Shop red/gold gradient -->
+    <!-- Transparent Overlay Wave: solid Cream (#FFFDF5) hangs down over top of Booking red/gold gradient -->
     <div class="wave-divider is-down" aria-hidden="true">
       <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
         <path fill="#FFFDF5" d="M0,56 C280,8 580,96 920,42 C1160,4 1340,66 1440,38 L1440,108 L0,108 Z"></path>
@@ -2852,11 +3236,9 @@
     </div>
 
     <!-- ======================================================================
-         7. LA JUGUETERÍA & RESERVA DE TURNOS
+         7. RESERVA DE TURNOS POR WHATSAPP
          ====================================================================== -->
     <section class="section_shop" id="jugueteria" aria-labelledby="shop-title">
-      <canvas class="web-sticker" data-sticker="honguito" style="top:6.5rem;left:2%;transform:rotate(-8deg)" aria-hidden="true"></canvas>
-      <canvas class="web-sticker" data-sticker="estrella-3d" style="top:6.5rem;right:2.2%;transform:rotate(8deg)" aria-hidden="true"></canvas>
       <div class="shop_container">
         <div class="shop_header">
           <div class="kicker">📩 Tu Próximo Cumpleaños Empieza Acá</div>
@@ -2864,69 +3246,34 @@
             Reservá tu fecha<span>.</span>
           </h2>
           <p style="margin:0;color:rgba(255,255,255,0.92);max-width:48ch">
-            Consultá por nuestros turnos disponibles en Santa Fe o sumá un recuerdo de nuestra juguetería demo.
+            Consultá por nuestros turnos disponibles en Santa Fe y armá tu festejo a medida en La Casa Fantástica.
           </p>
         </div>
 
-        <div class="shop_grid">
-          <article class="toy-card" data-tilt style="background:linear-gradient(165deg,#fff8d6,#ffe37a)">
-            <div>
-              <div class="toy-card_media">
-                <span class="toy-card_badge" style="background:var(--red)">Santa Fe</span>
-                <img class="is-cover" src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.45%20PM.jpeg" alt="Salón privado y climatizado para cumpleaños" loading="lazy">
-              </div>
-              <h3>Turno Completo</h3>
-              <p>Salón privado climatizado para 30 chicos, juegos completos, escenario y merienda incluida para 20.</p>
-              <div class="toy-card_price" style="color:var(--blue)">Consultar Turno</div>
-            </div>
-            <button type="button" class="pill is-blue" id="shop-booking-btn">Reservar por WhatsApp</button>
-          </article>
-
-          <article class="toy-card" data-tilt>
-            <div>
-              <div class="toy-card_media">
-                <span class="toy-card_badge">Juguetería</span>
-                <img src="assets/primaria/flor.webp" alt="Flor inflable roja" loading="lazy">
-              </div>
-              <h3>Flor Inflable</h3>
-              <p>Recuerdo oficial, brillosa y lista para decorar la pieza o regalar.</p>
-              <div class="toy-card_price">$ 18.000</div>
-            </div>
-            <button type="button" class="pill is-yellow" data-add-toy="0">Agregar al carrito</button>
-          </article>
-
-          <article class="toy-card" data-tilt>
-            <div>
-              <div class="toy-card_media">
-                <span class="toy-card_badge">Juguetería</span>
-                <img src="assets/primaria/gota.webp" alt="Gota saltarina amarilla con gorra azul" loading="lazy">
-              </div>
-              <h3>Gota Saltarina</h3>
-              <p>Con gorra azul y energía infinita para llevar la diversión a tu hogar.</p>
-              <div class="toy-card_price">$ 16.500</div>
-            </div>
-            <button type="button" class="pill is-yellow" data-add-toy="1">Agregar al carrito</button>
-          </article>
-
-          <article class="toy-card" data-tilt>
-            <div>
-              <div class="toy-card_media">
-                <span class="toy-card_badge">Juguetería</span>
-                <img src="assets/primaria/titere.webp" alt="Títere de mano rojo con moño azul" loading="lazy">
-              </div>
-              <h3>Títere de Mano</h3>
-              <p>Para inventar voces, armar shows y seguir festejando todos los días.</p>
-              <div class="toy-card_price">$ 12.500</div>
-            </div>
-            <button type="button" class="pill is-yellow" data-add-toy="2">Agregar al carrito</button>
-          </article>
-        </div>
-
-        <p id="shop-status" aria-live="polite"></p>
+        <article class="booking-cta-card">
+          <div class="booking-cta_media">
+            <img src="assets/salas/fachada-1.jpg" alt="Fachada de La Casa Fantástica en Santa Fe" loading="lazy">
+          </div>
+          <div>
+            <div class="kicker is-on-light" style="margin-bottom:0.7rem">🏡 Salón Privado · Santa Fe</div>
+            <h3 style="margin:0;font-family:var(--font-heading);font-size:clamp(1.6rem,3vw,2.15rem);text-transform:uppercase;line-height:1.05">Turno Completo</h3>
+            <ul class="booking-cta_list">
+              <li>✦ Escenario con karaoke y shows para 40 chicos</li>
+              <li>✦ Comedor infantil con panchitos, saladitos y gaseosa para 25 chicos</li>
+              <li>✦ Salón Adultos climatizado hasta 30 adultos con arte y cocina propia</li>
+              <li>✦ Todas las salas de Planta Alta: fichines, metegol, pool, tejo, escalante, pelotero, inflable y sala blanda</li>
+            </ul>
+            <button type="button" class="pill is-blue" id="shop-booking-btn" style="width:100%">
+              <span class="pill_dot"></span>
+              <span class="pill_text">Consultar turno por WhatsApp</span>
+              <span class="pill_dot"></span>
+            </button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Transparent Overlay Wave: overlaps bottom of Shop crimson gradient -> solid Footer Navy (#081A4B) -->
+    <!-- Transparent Overlay Wave: overlaps bottom of Booking crimson gradient -> solid Footer Navy (#081A4B) -->
     <div class="wave-divider is-up" aria-hidden="true">
       <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
         <path fill="#081A4B" d="M0,42 C320,94 640,12 980,56 C1200,84 1340,28 1440,46 L1440,108 L0,108 Z"></path>
@@ -2934,30 +3281,19 @@
     </div>
   </main>
 
-  <!-- CLEAN MINIMAL FOOTER WITH BRAND ISOTIPO -->
+  <!-- CLEAN MINIMAL FOOTER WITH ORIGINAL LOGO -->
   <footer class="footer">
     <div class="footer_inner">
       <div class="footer_brand">
-        <span class="isotipo-badge" aria-hidden="true">
-          <svg viewBox="0 0 100 100" width="42" height="42">
-            <path d="M50 14 L66 28 L66 20 Q66 17 69 17 L76 17 Q79 17 79 20 L79 39 L89 48 Q94 53 89 60 Q85 65 80 63 L80 76 Q80 83 72 83 L28 83 Q20 83 20 76 L20 63 Q15 65 11 60 Q6 53 11 48 Z" fill="none" stroke="#FF1E1E" stroke-width="6.5" stroke-linejoin="round"/>
-            <path d="M50 14 L66 28 L66 20 Q66 17 69 17 L76 17 Q79 17 79 20 L79 39 L89 48" fill="none" stroke="#081A4B" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-            <path d="M50 14 L11 48" fill="none" stroke="#081A4B" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M50 24 L75 47 Q77 49 74 52 L72 53 L72 72 Q72 76 67 76 L33 76 Q28 76 28 72 L28 53 L26 52 Q23 49 25 47 Z" fill="#081A4B"/>
-            <rect x="37" y="46" width="11.5" height="11.5" rx="2.5" fill="#00AEEF"/>
-            <rect x="51.5" y="46" width="11.5" height="11.5" rx="2.5" fill="#FFD200"/>
-            <rect x="37" y="60.5" width="11.5" height="11.5" rx="2.5" fill="#FF1E1E"/>
-            <rect x="51.5" y="60.5" width="11.5" height="11.5" rx="2.5" fill="#00C853"/>
-          </svg>
-        </span>
-        <img src="assets/primaria/logo.webp" alt="Logo La Casa Fantástica" width="84" height="64">
+        <img src="assets/cartel.webp" alt="Logo original La Casa Fantástica" width="110" height="84" loading="lazy">
         <p><strong>Santa Fe · Volvé a festejar como en casa.</strong><br>La misma emoción de siempre. La comodidad de hoy.</p>
       </div>
       <div class="footer_links">
         <a href="#parada">Juegos</a>
+        <a href="#tobogan">Escenario</a>
         <a href="#fotos-reales">Fotos</a>
-        <a href="#esencia">Nuestra Esencia</a>
         <a href="#pisos">Espacios</a>
+        <a href="#extras">Extras</a>
         <a href="#jugueteria">Turnos</a>
         <a href="generadorinstagram.html" style="color:var(--blue)">Studio IG ↗</a>
         <a href="#inicio" style="color:var(--yellow)">Subir ↑</a>
@@ -2965,40 +3301,46 @@
     </div>
   </footer>
 
-  <!-- NATIVE MODAL 1: ROOM / PHOTO INSPECTOR -->
+  <!-- NATIVE MODAL 1: ROOM / PHOTO INSPECTOR (2+ PHOTOS PER ROOM + FULL NAVIGATION) -->
   <dialog id="detail-dialog" closedby="any" aria-labelledby="detail-title">
     <button type="button" class="dialog_close" data-close-dialog aria-label="Cerrar">×</button>
-    <div class="dialog_media"><img id="detail-img" src="assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg" alt=""></div>
+    <div class="dialog_media-grid" id="detail-media-grid">
+      <img id="detail-img-1" src="assets/salas/salon-adultos-1.jpg" alt="">
+      <img id="detail-img-2" src="assets/salas/salon-adultos-2.jpg" alt="">
+    </div>
     <div class="dialog_inner">
-      <div class="kicker is-on-light" id="detail-tag" style="margin-bottom:0.65rem">2.º Piso</div>
-      <h1 class="dialog_title" id="detail-title">El Teatrito</h1>
-      <p id="detail-story" style="margin:0 0 1.25rem;font-size:1.05rem;line-height:1.45"></p>
-      <button type="button" class="pill is-yellow" id="detail-next-btn">Explorar siguiente sala →</button>
+      <div class="kicker is-on-light" id="detail-tag" style="margin-bottom:0.65rem">Planta Baja</div>
+      <h1 class="dialog_title" id="detail-title">Salón Adultos</h1>
+      <p id="detail-story" style="margin:0 0 1.25rem;font-size:1.02rem;line-height:1.48"></p>
+      <div class="dialog_nav-row">
+        <button type="button" class="pill" id="detail-prev-btn">← Sala anterior</button>
+        <span class="dialog_counter" id="detail-counter">1 / 11</span>
+        <button type="button" class="pill is-yellow" id="detail-next-btn">Siguiente sala →</button>
+      </div>
     </div>
   </dialog>
 
-  <!-- NATIVE MODAL 2: SHOPPING CART -->
-  <dialog id="cart-dialog" closedby="any" aria-labelledby="cart-title">
-    <div class="dialog_inner">
-      <button type="button" class="dialog_close" data-close-dialog aria-label="Cerrar carrito">×</button>
-      <h1 class="dialog_title" id="cart-title">Tu Carrito</h1>
-      <div id="cart-lines"></div>
-      <p id="cart-total" style="font-family:var(--font-heading);font-size:1.4rem;margin:1rem 0"></p>
-      <button type="button" class="pill is-yellow" id="cart-checkout-btn" style="width:100%">Finalizar pedido demo</button>
-      <p id="cart-feedback" role="status" style="margin:0.85rem 0 0;font-weight:850;color:var(--blue)"></p>
-    </div>
-  </dialog>
-
-  <!-- NATIVE MODAL 3: DATE BOOKING -->
+  <!-- NATIVE MODAL 2: DATE BOOKING -->
   <dialog id="booking-dialog" closedby="any" aria-labelledby="booking-title">
     <div class="dialog_inner">
       <button type="button" class="dialog_close" data-close-dialog aria-label="Cerrar reserva">×</button>
       <h1 class="dialog_title" id="booking-title">Consultá Tu Turno</h1>
       <p style="margin:0;color:rgba(12,23,56,0.8)">¡No busques más! Tu próximo cumpleaños en Santa Fe empieza acá. Elegí tu fecha y preparamos tu mensaje para WhatsApp.</p>
       <form class="booking-form" id="booking-form">
-        <label>Tu nombre <input type="text" name="nombre" required maxlength="70" autocomplete="given-name" placeholder="Ej. Sofía"></label>
+        <label>Tu nombre <input type="text" name="nombre" required maxlength="70" autocomplete="given-name" placeholder="Ej. Sofía" autofocus></label>
         <label>Fecha del festejo <input type="date" name="fecha" required></label>
-        <label>Cantidad de chicos (hasta 30) <input type="number" name="cantidad" min="1" max="999" required placeholder="Ej. 20"></label>
+        <label>Cantidad de chicos (hasta 40) <input type="number" name="cantidad" min="1" max="999" required placeholder="Ej. 25"></label>
+        <fieldset style="border:0;padding:0;margin:0">
+          <legend style="font-weight:850;font-size:0.86rem;text-transform:uppercase;margin-bottom:0.35rem">Servicios extras de interés (opcional)</legend>
+          <div class="extras-checklist">
+            <label class="extras-check-pill"><input type="checkbox" name="extras" value="Combos de comida para adultos"> Combos adultos</label>
+            <label class="extras-check-pill"><input type="checkbox" name="extras" value="Gaseosas y cervezas"> Gaseosas y cervezas</label>
+            <label class="extras-check-pill"><input type="checkbox" name="extras" value="Juguetería"> Juguetería</label>
+            <label class="extras-check-pill"><input type="checkbox" name="extras" value="Sorpresitas"> Sorpresitas</label>
+            <label class="extras-check-pill"><input type="checkbox" name="extras" value="Piñata"> Piñata</label>
+            <label class="extras-check-pill"><input type="checkbox" name="extras" value="Show de disfraces"> Show de disfraces</label>
+          </div>
+        </fieldset>
         <button type="submit" class="pill is-yellow">Preparar consulta</button>
       </form>
       <div id="booking-result" hidden style="margin-top:1.15rem;padding:1rem;border-radius:1rem;background:rgba(12,23,56,0.08)">
@@ -3017,10 +3359,10 @@
          ====================================================================== */
       const voices = {
         chispa: { notes: [392, 494, 587, 784], wave: "triangle", line: "¡Santa Fe, preparate! Volvemos a festejar como en casa, con toda la comodidad de hoy." },
-        flor: { notes: [523, 698, 659, 784], wave: "sine", line: "¡Arcade, pool, metegol, tejos y pichines para jugar sin parar!" },
-        gota: { notes: [349, 523, 698, 880], wave: "triangle", line: "¡Pelotero, inflable saltarín, sala blanda y plaza privada para saltar a lo grande!" },
-        titere: { notes: [659, 523, 784, 659], wave: "sine", line: "¡Tu fiesta tiene escenario propio para la torta, shows y karaoke hasta 30 chicos!" },
-        monstruo: { notes: [220, 261, 330, 392], wave: "triangle", line: "¡Y la merienda va por nuestra cuenta: panchos, saladitas y bebidas para 20 chicos!" }
+        flor: { notes: [523, 698, 659, 784], wave: "sine", line: "¡Fichines, arcade, pool, metegol y tejo para jugar sin parar!" },
+        gota: { notes: [349, 523, 698, 880], wave: "triangle", line: "¡Pelotero con pileta de pelotas e inflable gigante para saltar sin límites!" },
+        titere: { notes: [659, 523, 784, 659], wave: "sine", line: "¡Tu fiesta tiene escenario con karaoke para soplar la vela y cantar el feliz cumple!" },
+        monstruo: { notes: [220, 261, 330, 392], wave: "triangle", line: "¡Comedor infantil con panchitos, saladitos y gaseosa incluidos para 25 chicos!" }
       };
       let audioCtx;
       let soundOn = true;
@@ -3315,13 +3657,11 @@
         cloneNodes.forEach(node => {
           node.setAttribute("aria-hidden", "true");
           node.tabIndex = -1;
-          // Bind voice/room triggers on clones too
-          if (node.dataset.voice) {
-            node.addEventListener("click", () => playVoice(node.dataset.voice));
-          } else if (node.dataset.openRoom) {
-            node.addEventListener("click", () => openRoomModal(Number(node.dataset.openRoom)));
-          }
           paradeBelt.append(node);
+        });
+        paradeBelt.addEventListener("click", e => {
+          const walker = e.target.closest(".parade_walker[data-open-room]");
+          if (walker) openRoomModal(Number(walker.dataset.openRoom));
         });
 
         if (!window.gsap || !window.ScrollTrigger) {
@@ -3460,134 +3800,199 @@
       });
 
       /* ======================================================================
-         6. INTERACTIVE 3-FLOOR DOLLHOUSE CONTROLLER
+         6. UNIFIED ROOMS DATA (PLANTA BAJA & PLANTA ALTA — 2-3 PHOTOS PER ROOM)
          ====================================================================== */
       const roomsData = [
         {
-          title: "Escenario, Shows & Karaoke",
-          tag: "Salón Climatizado · Hasta 30 Chicos",
-          image: "assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.36%20PM.jpeg",
+          title: "Salón Adultos",
+          tag: "Planta Baja · Salón Climatizado · Hasta 30 Adultos",
+          images: [
+            "assets/salas/salon-adultos-1.jpg",
+            "assets/salas/salon-adultos-2.jpg",
+            "assets/salas/salon-adultos-3.jpg"
+          ],
+          avatar: "assets/primaria/don-chispa.webp",
+          story: "Un salón pensado exclusivamente para adultos donde el entretenimiento y el arte se encuentran. Dispone de un escenario listo para shows o karaoke de acuerdo a cada evento, pantalla gigante, buen sonido y atención personalizada. Paredes vestidas con cuadros de Gabriela Pertovt y Ricardo Calanchini. Además, el salón de adultos cuenta con cocina de elaboración propia en la planta baja y la posibilidad de comprar gaseosas, cervezas, café de especialidad y comida al personal, para que te sientas como en casa.",
+          voice: "chispa"
+        },
+        {
+          title: "Comedor Infantil",
+          tag: "Planta Baja · Merienda Incluida · 25 Chicos",
+          images: [
+            "assets/salas/comedor-infantil-1.jpg",
+            "assets/salas/comedor-infantil-2.jpg",
+            "assets/salas/comedor-infantil-3.jpg"
+          ],
+          avatar: "assets/primaria/gota.webp",
+          story: "Zona estratégica y sectorizada para que los chicos merienden tranquilos y súper cuidados. Según el horario, sale menú clásico (panchitos, saladitos y gaseosa incluidos para 25 chicos) o menú healthy (yogur, frutas y cereales). Además, acá espera el Cofre de los Tesoros, listo para guardar todos los regalos de los invitados.",
+          voice: "monstruo"
+        },
+        {
+          title: "Escenario",
+          tag: "Planta Baja · Karaoke, Shows & Torta · 40 Chicos",
+          images: [
+            "assets/salas/escenario-1.jpg",
+            "assets/salas/escenario-2.jpg",
+            "assets/salas/escenario-3.jpg"
+          ],
           avatar: "assets/primaria/titere.webp",
-          story: "Un salón climatizado, completamente equipado, con escenario propio para el gran momento de la torta, shows y karaoke, con capacidad para 30 chicos.",
+          story: "El centro de todas las miradas y los aplausos. Ideal para armar un karaoke a puro hit, cantar a los gritos con amigos y vivir el momento estrella de la tarde: ¡soplar la vela de la torta y cantar el feliz cumple!",
           voice: "titere"
         },
         {
-          title: "Arcade, Pool, Metegol & Tejos",
-          tag: "Juegos para Todas las Edades",
-          image: "assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.39%20PM%20(1).jpeg",
+          title: "Juguetería del Salón",
+          tag: "Planta Baja · Regalos & Juegos",
+          images: [
+            "assets/salas/jugueteria-1.jpg",
+            "assets/salas/jugueteria-2.jpg"
+          ],
           avatar: "assets/primaria/flor.webp",
-          story: "Diversión por todos lados: máquinas arcade, pool, metegol, tejos y pichines para que chicos y grandes compartan partidas juntos sin preocupaciones.",
+          story: "¿Llegaste sin regalo o querés sumar un mimo de último momento? Este rincón tiene una selección de juguetes y juegos listos para salvar el día y hacer feliz al cumpleañero.",
+          voice: "chispa"
+        },
+        {
+          title: "Pelotero & Inflable",
+          tag: "Planta Alta · A Saltar sin Límites",
+          images: [
+            "assets/salas/inflable-1.jpg",
+            "assets/salas/pelotero-1.jpg",
+            "assets/salas/inflable-2.jpg"
+          ],
+          avatar: "assets/primaria/gota.webp",
+          story: "¡A saltar y jugar sin límites! Contamos con un pelotero con pileta de pelotas y un inflable que ocupa toda la habitación, ofreciendo un espacio amplio y súper divertido para moverse, gastar hasta la última gota de batería y compartir.",
+          voice: "gota"
+        },
+        {
+          title: "Salón Fichines y Metegol",
+          tag: "Planta Alta · Paraíso Retro-Gamer",
+          images: [
+            "assets/salas/fichines-1.jpg",
+            "assets/salas/fichines-2.jpg",
+            "assets/salas/fichines-3.jpg"
+          ],
+          avatar: "assets/primaria/flor.webp",
+          story: "Paraíso retro-gamer para los chicos, los no tan chicos (y los adultos nostálgicos). Cuenta con máquinas arcade cargadas con miles de clásicos y un metegol profesional para definir quién manda en la cancha.",
           voice: "flor"
         },
         {
-          title: "Pelotero, Inflable & Comedor",
-          tag: "Merienda Incluida · 20 Chicos",
-          image: "assets/fotos/WhatsApp%20Image%202026-11-26%20at%206.25.31%20PM%20(1).jpeg",
+          title: "Sala Escalante",
+          tag: "Planta Alta · Obstáculos Verticales & Patio",
+          images: [
+            "assets/salas/escalante-1.jpg",
+            "assets/salas/escalante-2.jpg",
+            "assets/salas/patio-1.jpg"
+          ],
           avatar: "assets/primaria/gota.webp",
-          story: "Pelotero, inflable saltarín, sala blanda y plaza privada, más comedor infantil preparado con panchos, saladitas y bebidas incluidas para 20 chicos.",
+          story: "Una pista de obstáculos vertical para trepar, superar desafíos y sentirse en una película de acción, todo sobre un piso antigolpes diseñado para aterrizajes seguros. Además, salida al patio con tobogán gigante.",
           voice: "gota"
+        },
+        {
+          title: "Sala Tejo",
+          tag: "Planta Alta · Modo Boliche Disco",
+          images: [
+            "assets/salas/tejo-1.jpg",
+            "assets/salas/tejo-2.jpg"
+          ],
+          avatar: "assets/primaria/flor.webp",
+          story: "¡Modo boliche activado! Una pista de tejo de aire ambientada como una verdadera disco con luces y ritmo para duelos a pura velocidad.",
+          voice: "flor"
+        },
+        {
+          title: "Sala Pool",
+          tag: "Planta Alta · Juegos & Arte",
+          images: [
+            "assets/salas/pool-1.jpg",
+            "assets/salas/pool-2.jpg",
+            "assets/salas/pool-3.jpg"
+          ],
+          avatar: "assets/primaria/flor.webp",
+          story: "Un espacio con mucha onda para los más grandes, ideal para tirar unas bolas mientras se disfruta del arte que empapela todas las paredes del lugar.",
+          voice: "flor"
+        },
+        {
+          title: "Sala Blanda",
+          tag: "Planta Alta · Para los Más Chiquitos",
+          images: [
+            "assets/salas/sala-blanda-1.jpg",
+            "assets/salas/sala-blanda-2.jpg",
+            "assets/salas/sala-blanda-3.jpg"
+          ],
+          avatar: "assets/primaria/titere.webp",
+          story: "Un mini-mundo acolchado, dulce y 100% seguro, repleto de juegos didácticos y juguetes diseñados especialmente para los exploradores más chiquitos.",
+          voice: "chispa"
+        },
+        {
+          title: "Vitrinas Mágicas",
+          tag: "Planta Alta · Museo Fantástico",
+          images: [
+            "assets/salas/vitrinas-1.jpg",
+            "assets/salas/vitrinas-2.jpg",
+            "assets/salas/vitrinas-3.jpg"
+          ],
+          avatar: "assets/primaria/don-chispa.webp",
+          story: "Dos exhibidores misteriosos donde la casa guarda sus mayores rarezas, curiosidades y objetos decorativos dignos de un museo fantástico.",
+          voice: "chispa"
         }
       ];
 
-      const photosData = [
-        { title: "Sala Blanda & Comedor", tag: "Merienda Incluida · 20 Chicos", image: "assets/primaria/casa-1.jpg", story: "Un espacio cálido y privado con sala blanda para los más peques y comedor infantil equipado con panchos, saladitas y bebidas incluidas." },
-        { title: "Plaza Privada & Trepa", tag: "Aventura Segura", image: "assets/primaria/casa-2.jpg", story: "Plaza privada y sector de trepa para correr, reír y compartir entre familiares y amigos como en los cumpleaños de antes." },
-        { title: "Detalles que Enamoran", tag: "Espacio Climatizado", image: "assets/primaria/casa-3.jpg", story: "Cada rincón pensado con ilusión para que los chicos vivan una experiencia inolvidable y los grandes disfruten tranquilos." }
-      ];
-
+      /* ======================================================================
+         7. INTERACTIVE DOLLHOUSE CONTROLLER (WITH 2-3 PHOTOS PER SECTOR)
+         ====================================================================== */
       const floorTabs = [...document.querySelectorAll(".floor-tab")];
       const floorHotspots = [...document.querySelectorAll(".house_hotspot")];
       const floorImg = document.getElementById("floor-preview-img");
+      const floorThumbs = document.getElementById("floor-preview-thumbs");
+      const floorTag = document.getElementById("floor-preview-tag");
       const floorTitle = document.getElementById("floor-preview-title");
       const floorDesc = document.getElementById("floor-preview-desc");
       const floorOpenBtn = document.getElementById("floor-open-modal-btn");
       const guideAvatarImg = document.querySelector(".guide_avatar img");
       let activeFloor = 0;
 
+      function renderFloorThumbs(data) {
+        if (!floorThumbs) return;
+        floorThumbs.replaceChildren();
+        data.images.forEach((src, photoIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "guide_thumb";
+          btn.setAttribute("aria-pressed", String(photoIdx === 0));
+          btn.setAttribute("aria-label", `Ver foto ${photoIdx + 1} de ${data.title}`);
+          btn.innerHTML = `<img src="${src}" alt="${data.title} - foto ${photoIdx + 1}">`;
+          btn.addEventListener("click", () => {
+            floorImg.src = src;
+            floorImg.alt = `${data.title} - foto ${photoIdx + 1}`;
+            floorThumbs.querySelectorAll(".guide_thumb").forEach((b, i) => {
+              b.setAttribute("aria-pressed", String(i === photoIdx));
+            });
+          });
+          floorThumbs.append(btn);
+        });
+      }
+
       function selectFloor(idx, speak = true) {
-        activeFloor = idx;
-        const data = roomsData[idx];
-        floorImg.src = data.image;
+        activeFloor = (idx + roomsData.length) % roomsData.length;
+        const data = roomsData[activeFloor];
+        floorImg.src = data.images[0];
         floorImg.alt = data.title;
         if (guideAvatarImg && data.avatar) guideAvatarImg.src = data.avatar;
+        if (floorTag) floorTag.textContent = data.tag;
         floorTitle.textContent = data.title;
         floorDesc.textContent = data.story;
-        floorTabs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
-        floorHotspots.forEach((h, i) => h.classList.toggle("is-active", i === idx));
+        renderFloorThumbs(data);
+        floorTabs.forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.selectFloor) === activeFloor)));
+        floorHotspots.forEach(h => h.classList.toggle("is-active", Number(h.dataset.selectFloor) === activeFloor));
         if (speak) playVoice(data.voice);
       }
 
       document.querySelectorAll("[data-select-floor]").forEach(btn => {
         btn.addEventListener("click", () => selectFloor(Number(btn.dataset.selectFloor), true));
       });
-      floorOpenBtn.addEventListener("click", () => openRoomModal(activeFloor));
+      if (floorOpenBtn) floorOpenBtn.addEventListener("click", () => openRoomModal(activeFloor));
+      selectFloor(0, false);
 
       /* ======================================================================
-         7. S-CURVE NOTCHED TICKET CAROUSEL
-         ====================================================================== */
-      const areasViewport = document.getElementById("areas-viewport");
-      const areasTrack = document.getElementById("areas-track");
-      const tickets = [...areasTrack.querySelectorAll(".area-ticket")];
-      const prevBtn = document.getElementById("areas-prev");
-      const nextBtn = document.getElementById("areas-next");
-      const currentEl = document.getElementById("areas-current");
-      const totalEl = document.getElementById("areas-total");
-      let activeTicket = 0;
-      totalEl.textContent = String(tickets.length);
-
-      function updateCarousel() {
-        const w = tickets[0].offsetWidth;
-        const offset = -activeTicket * (w + 24);
-        areasTrack.style.transition = reducedMotion.matches ? "none" : "transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)";
-        areasTrack.style.transform = `translate3d(${offset}px, 0, 0)`;
-        currentEl.textContent = String(activeTicket + 1);
-
-        tickets.forEach((t, i) => {
-          const d = i - activeTicket;
-          if (reducedMotion.matches) {
-            t.style.transform = "none";
-            t.style.opacity = "1";
-            return;
-          }
-          const rotY = d === 0 ? -2.5 : d * 13;
-          const z = d === 0 ? 0 : -Math.abs(d) * 40;
-          const s = d === 0 ? 1 : 0.93;
-          t.style.transform = `translate3d(0, 0, ${z}px) rotateY(${rotY}deg) scale(${s})`;
-          t.style.opacity = Math.abs(d) > 1 ? "0.45" : "1";
-        });
-      }
-
-      prevBtn.addEventListener("click", () => {
-        activeTicket = (activeTicket - 1 + tickets.length) % tickets.length;
-        updateCarousel();
-      });
-      nextBtn.addEventListener("click", () => {
-        activeTicket = (activeTicket + 1) % tickets.length;
-        updateCarousel();
-      });
-      areasViewport.addEventListener("keydown", e => {
-        if (e.key === "ArrowLeft") { e.preventDefault(); prevBtn.click(); }
-        if (e.key === "ArrowRight") { e.preventDefault(); nextBtn.click(); }
-      });
-
-      let dragX = 0;
-      let dragging = false;
-      areasViewport.addEventListener("pointerdown", e => {
-        if (e.target.closest("button, a")) return;
-        dragging = true;
-        dragX = e.clientX;
-      });
-      window.addEventListener("pointerup", e => {
-        if (!dragging) return;
-        dragging = false;
-        const dx = e.clientX - dragX;
-        if (Math.abs(dx) > 45) (dx < 0 ? nextBtn : prevBtn).click();
-      });
-      window.addEventListener("resize", updateCarousel);
-      setTimeout(updateCarousel, 80);
-
-      /* ======================================================================
-         8. MODALS (closedby="any" + fallback), CART & BOOKING
+         8. MODALS (closedby="any" + fallback) & WHATSAPP BOOKING
          ====================================================================== */
       if (!("closedBy" in HTMLDialogElement.prototype)) {
         const outside = (e, d) => {
@@ -3605,129 +4010,56 @@
       });
 
       const detailDialog = document.getElementById("detail-dialog");
-      const detailImg = document.getElementById("detail-img");
+      const detailMediaGrid = document.getElementById("detail-media-grid");
+      const detailImg1 = document.getElementById("detail-img-1");
+      const detailImg2 = document.getElementById("detail-img-2");
       const detailTag = document.getElementById("detail-tag");
       const detailTitle = document.getElementById("detail-title");
       const detailStory = document.getElementById("detail-story");
+      const detailCounter = document.getElementById("detail-counter");
       let currentModalRoom = 0;
 
       function openRoomModal(idx) {
         currentModalRoom = (idx + roomsData.length) % roomsData.length;
         const r = roomsData[currentModalRoom];
-        detailImg.src = r.image;
-        detailImg.alt = r.title;
+        const photos = r.images.slice(0, 2);
+        if (detailMediaGrid) detailMediaGrid.classList.toggle("is-single", photos.length < 2);
+        if (detailImg1 && photos[0]) {
+          detailImg1.src = photos[0];
+          detailImg1.alt = `${r.title} · Foto 1`;
+        }
+        if (detailImg2) {
+          if (photos[1]) {
+            detailImg2.hidden = false;
+            detailImg2.src = photos[1];
+            detailImg2.alt = `${r.title} · Foto 2`;
+          } else {
+            detailImg2.hidden = true;
+          }
+        }
         detailTag.textContent = r.tag;
         detailTitle.textContent = r.title;
         detailStory.textContent = r.story;
+        if (detailCounter) detailCounter.textContent = `${currentModalRoom + 1} / ${roomsData.length}`;
         if (!detailDialog.open) detailDialog.showModal();
+        detailDialog.scrollTop = 0;
         playVoice(r.voice);
       }
 
-      function openPhotoModal(idx) {
-        const p = photosData[idx % photosData.length];
-        detailImg.src = p.image;
-        detailImg.alt = p.title;
-        detailTag.textContent = p.tag;
-        detailTitle.textContent = p.title;
-        detailStory.textContent = p.story;
-        if (!detailDialog.open) detailDialog.showModal();
-      }
-
       document.querySelectorAll("[data-open-room]").forEach(el => {
+        if (el.closest("#parade-belt")) return;
         el.addEventListener("click", () => openRoomModal(Number(el.dataset.openRoom)));
       });
-      document.querySelectorAll("[data-open-photo]").forEach(el => {
-        el.addEventListener("click", () => openPhotoModal(Number(el.dataset.openPhoto)));
+      document.getElementById("detail-prev-btn")?.addEventListener("click", e => {
+        e.stopPropagation();
+        openRoomModal(currentModalRoom - 1);
       });
-      document.getElementById("detail-next-btn").addEventListener("click", () => openRoomModal(currentModalRoom + 1));
-
-      // Shopping Cart
-      const catalog = [
-        { name: "Flor Inflable", price: 18000 },
-        { name: "Gota Saltarina", price: 16500 },
-        { name: "Títere de Mano", price: 12500 }
-      ];
-      const fmtARS = n => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(n);
-      const storageKey = "lcf-carrito-demo-v1";
-      const cart = [0, 0, 0];
-      try {
-        const saved = JSON.parse(localStorage.getItem(storageKey));
-        if (Array.isArray(saved)) cart.forEach((_, i) => { if (Number.isInteger(saved[i]) && saved[i] >= 0 && saved[i] <= 99) cart[i] = saved[i]; });
-      } catch {}
-
-      const cartDialog = document.getElementById("cart-dialog");
-      const cartLines = document.getElementById("cart-lines");
-      const cartTotal = document.getElementById("cart-total");
-      const cartFeedback = document.getElementById("cart-feedback");
-      const navCartCount = document.getElementById("nav-cart-count");
-      const shopStatus = document.getElementById("shop-status");
-      const checkoutBtn = document.getElementById("cart-checkout-btn");
-
-      function renderCart() {
-        try { localStorage.setItem(storageKey, JSON.stringify(cart)); } catch {}
-        const count = cart.reduce((a, b) => a + b, 0);
-        navCartCount.textContent = String(count);
-        cartLines.replaceChildren();
-        if (!count) {
-          const p = document.createElement("p");
-          p.textContent = "Tu carrito está vacío. ¡Elegí un personaje en La Juguetería!";
-          cartLines.append(p);
-        } else {
-          cart.forEach((qty, i) => {
-            if (!qty) return;
-            const row = document.createElement("div");
-            row.className = "cart-line";
-            const label = document.createElement("span");
-            label.textContent = `${catalog[i].name} · ${fmtARS(catalog[i].price * qty)}`;
-
-            const box = document.createElement("div");
-            box.className = "cart-qty";
-            const minus = document.createElement("button");
-            minus.type = "button"; minus.className = "qty-btn"; minus.textContent = "−";
-            minus.setAttribute("aria-label", `Quitar ${catalog[i].name}`);
-            minus.addEventListener("click", () => { cart[i] = Math.max(0, cart[i] - 1); renderCart(); });
-
-            const num = document.createElement("span");
-            num.textContent = String(qty);
-
-            const plus = document.createElement("button");
-            plus.type = "button"; plus.className = "qty-btn"; plus.textContent = "+";
-            plus.setAttribute("aria-label", `Sumar ${catalog[i].name}`);
-            plus.addEventListener("click", () => { if (cart[i] < 99) cart[i]++; renderCart(); });
-
-            box.append(minus, num, plus);
-            row.append(label, box);
-            cartLines.append(row);
-          });
-        }
-        const sum = cart.reduce((acc, q, i) => acc + q * catalog[i].price, 0);
-        cartTotal.textContent = `Total · ${fmtARS(sum)}`;
-        checkoutBtn.disabled = count === 0;
-      }
-      renderCart();
-
-      document.querySelectorAll("[data-add-toy]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const i = Number(btn.dataset.addToy);
-          if (cart[i] < 99) cart[i]++;
-          renderCart();
-          shopStatus.textContent = `✳ ${catalog[i].name} en tu carrito (${cart[i]} un.)`;
-          playVoice(i === 0 ? "flor" : i === 1 ? "gota" : "titere");
-        });
+      document.getElementById("detail-next-btn")?.addEventListener("click", e => {
+        e.stopPropagation();
+        openRoomModal(currentModalRoom + 1);
       });
 
-      document.getElementById("open-cart-btn").addEventListener("click", () => {
-        cartFeedback.textContent = "";
-        cartDialog.showModal();
-      });
-      checkoutBtn.addEventListener("click", () => {
-        const totalTxt = cartTotal.textContent;
-        cart.fill(0);
-        renderCart();
-        cartFeedback.textContent = `¡Pedido de prueba completado! (${totalTxt}) · Sin cobro ni envío.`;
-      });
-
-      // Date Booking
+      // Date Booking (WhatsApp)
       const bookingDialog = document.getElementById("booking-dialog");
       const bookingForm = document.getElementById("booking-form");
       const bookingResult = document.getElementById("booking-result");
@@ -3741,10 +4073,9 @@
         bookingResult.hidden = true;
         bookingDialog.showModal();
       }
-      document.getElementById("open-booking-btn").addEventListener("click", openBooking);
-      document.getElementById("hero-book-btn").addEventListener("click", openBooking);
-      document.getElementById("slide-book-btn").addEventListener("click", openBooking);
-      document.getElementById("shop-booking-btn").addEventListener("click", openBooking);
+      ["open-booking-btn", "hero-book-btn", "slide-book-btn", "extras-book-btn", "shop-booking-btn"].forEach(id => {
+        document.getElementById(id)?.addEventListener("click", openBooking);
+      });
 
       bookingForm.addEventListener("submit", e => {
         e.preventDefault();
@@ -3752,67 +4083,136 @@
         const nombre = String(data.get("nombre") || "").trim();
         const fecha = String(data.get("fecha") || "").split("-").reverse().join("/");
         const cantidad = String(data.get("cantidad") || "");
-        const msg = `¡Hola! Soy ${nombre}. Quería consultar turnos y disponibilidad en Santa Fe para festejar un cumple el ${fecha} con ${cantidad} chicos.`;
+        const extras = data.getAll("extras").map(String);
+        const extrasTxt = extras.length ? ` También me interesan los extras: ${extras.join(", ")}.` : "";
+        const msg = `¡Hola! Soy ${nombre}. Quería consultar turnos y disponibilidad en La Casa Fantástica (Santa Fe) para festejar un cumple el ${fecha} con ${cantidad} chicos.${extrasTxt}`;
         bookingMsg.textContent = msg;
         bookingWaLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         bookingResult.hidden = false;
       });
 
       /* ======================================================================
-         10. REAL VENUE GALLERY (assets/fotos/) + FLOATING DIE-CUT STICKERS (assets/personajes/)
+         10. FULL SPACES CAROUSEL (#fotos-reales) + NON-MARIO FLOATING STICKERS
          ====================================================================== */
-      const realGalleryGrid = document.getElementById("real-gallery-grid");
-      const REAL_VENUE_HIGHLIGHTS = [
-        { file: "WhatsApp Image 2026-11-26 at 6.25.25 PM.jpeg", title: "Living & Vitrina", tag: "Detalles" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.31 PM (1).jpeg", title: "Pelotero Neón", tag: "Diversión" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.33 PM (2).jpeg", title: "Pool & Fiesta", tag: "Todas Edades" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.36 PM.jpeg", title: "Comedor Infantil", tag: "Merienda" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.39 PM (1).jpeg", title: "Arcade & Metegol", tag: "Gamer" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.34 PM (3).jpeg", title: "Salón Principal", tag: "Climatizado" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.41 PM (2).jpeg", title: "Zona de Juegos", tag: "A Jugar" },
-        { file: "WhatsApp Image 2026-11-26 at 6.25.45 PM.jpeg", title: "Nuestra Fachada", tag: "Santa Fe" }
-      ];
+      const spacesTrack = document.getElementById("real-gallery-grid");
+      const spacesMarkers = document.getElementById("spaces-markers");
+      const spacesStatus = document.getElementById("spaces-status");
+      const spacesPrev = document.getElementById("spaces-prev");
+      const spacesNext = document.getElementById("spaces-next");
 
-      if (realGalleryGrid) {
-        const dDialog = document.getElementById("detail-dialog");
-        const dImg = document.getElementById("detail-img");
-        const dTag = document.getElementById("detail-tag");
-        const dTitle = document.getElementById("detail-title");
-        const dStory = document.getElementById("detail-story");
+      if (spacesTrack) {
+        const galleryItems = roomsData.map((room, roomIdx) => ({
+          roomIdx,
+          src: room.images[0],
+          title: room.title,
+          tag: room.tag.split("·")[0].trim()
+        }));
 
-        REAL_VENUE_HIGHLIGHTS.forEach(item => {
-          const src = `assets/fotos/${encodeURIComponent(item.file)}`;
+        const slides = [];
+        const markers = [];
+
+        galleryItems.forEach((item, idx) => {
+          const slide = document.createElement("div");
+          slide.className = "spaces-slide";
+          slide.setAttribute("role", "group");
+          slide.setAttribute("aria-roledescription", "slide");
+          slide.setAttribute("aria-label", `${idx + 1} de ${galleryItems.length}`);
+
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "real-photo-card";
-          btn.innerHTML = `<img src="${src}" alt="${item.title} en La Casa Fantástica Santa Fe" loading="lazy"><span>${item.title} <em>${item.tag}</em></span>`;
-          btn.addEventListener("click", () => {
-            if (!dDialog) return;
-            dImg.src = src;
-            dImg.alt = item.title;
-            dTag.textContent = `📸 Foto Real · ${item.tag}`;
-            dTitle.textContent = item.title;
-            dStory.textContent = "Así se vive un cumpleaños real en La Casa Fantástica (Santa Fe): un salón cálido, privado y climatizado con juegos para todas las edades, escenario y merienda incluida.";
-            dDialog.showModal();
-          });
-          realGalleryGrid.append(btn);
+          btn.innerHTML = `<img src="${item.src}" alt="${item.title} en La Casa Fantástica Santa Fe" loading="lazy"><span>${item.title} <em>${item.tag}</em></span>`;
+          btn.addEventListener("click", () => openRoomModal(item.roomIdx));
+          slide.append(btn);
+          spacesTrack.append(slide);
+          slides.push(slide);
+
+          if (spacesMarkers) {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "spaces-marker";
+            dot.setAttribute("aria-label", `Ir a ${item.title}`);
+            if (idx === 0) dot.setAttribute("aria-current", "true");
+            dot.addEventListener("click", () => scrollToSlide(idx));
+            spacesMarkers.append(dot);
+            markers.push(dot);
+          }
         });
+
+        let activeSlide = 0;
+        let lastAnnounced = 0;
+        let rafPending = false;
+        let settleTimer = null;
+
+        function getNearestSlideIndex() {
+          const trackCenter = spacesTrack.scrollLeft + spacesTrack.clientWidth / 2;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          slides.forEach((sl, i) => {
+            const slCenter = sl.offsetLeft + sl.offsetWidth / 2;
+            const d = Math.abs(slCenter - trackCenter);
+            if (d < bestDist) { bestDist = d; bestIdx = i; }
+          });
+          return bestIdx;
+        }
+
+        function syncMarkers(idx) {
+          if (idx === activeSlide && markers[idx]?.getAttribute("aria-current") === "true") return;
+          activeSlide = idx;
+          markers.forEach((m, i) => {
+            if (i === idx) m.setAttribute("aria-current", "true");
+            else m.removeAttribute("aria-current");
+          });
+        }
+
+        function scrollToSlide(idx) {
+          const targetIdx = (idx + slides.length) % slides.length;
+          syncMarkers(targetIdx);
+          const sl = slides[targetIdx];
+          const targetLeft = sl.offsetLeft - (spacesTrack.clientWidth - sl.offsetWidth) / 2;
+          spacesTrack.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: reducedMotion.matches ? "auto" : "smooth"
+          });
+        }
+
+        function onScrollSettled() {
+          const settled = getNearestSlideIndex();
+          syncMarkers(settled);
+          if (settled !== lastAnnounced && spacesStatus) {
+            lastAnnounced = settled;
+            spacesStatus.textContent = `Espacio ${settled + 1} de ${slides.length}: ${galleryItems[settled].title}`;
+          }
+        }
+
+        spacesPrev?.addEventListener("click", () => scrollToSlide(activeSlide - 1));
+        spacesNext?.addEventListener("click", () => scrollToSlide(activeSlide + 1));
+
+        spacesTrack.addEventListener("scroll", () => {
+          if (!rafPending) {
+            rafPending = true;
+            requestAnimationFrame(() => {
+              rafPending = false;
+              syncMarkers(getNearestSlideIndex());
+            });
+          }
+          if (!("onscrollend" in window)) {
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(onScrollSettled, 140);
+          }
+        }, { passive: true });
+
+        if ("onscrollend" in window) {
+          spacesTrack.addEventListener("scrollend", onScrollSettled);
+        }
       }
 
-      // BFS cutout engine for ALL 12 floating character stickers from assets/personajes/
+      // BFS cutout engine for non-Mario floating stickers (stars, clouds, arcade blocks)
       const WEB_STICKERS = {
-        "estrella-3d":    { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (1).jpeg", bgMode: "corner", tol: 40 },
-        "mario-salto":    { file: "WhatsApp Image 2026-11-27 at 1.04.15 PM.jpeg",     bgMode: "corner", tol: 38 },
-        "honguito":       { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (3).jpeg", bgMode: "corner", tol: 38 },
-        "bloque-3d":      { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (1).jpeg", bgMode: "corner", tol: 38 },
-        "rey-boo":        { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM.jpeg",     bgMode: "corner", tol: 32 },
-        "bob-omb":        { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM.jpeg",     bgMode: "corner", tol: 38 },
-        "nube":           { file: "WhatsApp Image 2026-11-27 at 1.04.11 PM.jpeg",     bgMode: "corner", tol: 36 },
-        "bloque-plano":   { file: "WhatsApp Image 2026-11-27 at 1.04.11 PM (1).jpeg", bgMode: "corner", tol: 36 },
-        "estrella-pop":   { file: "WhatsApp Image 2026-11-27 at 1.04.12 PM.jpeg",     bgMode: "corner", tol: 38 },
-        "mario-saludo":   { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (2).jpeg", bgMode: "corner", tol: 30, alreadyDieCut: true },
-        "mario-estrella": { file: "WhatsApp Image 2026-11-27 at 1.04.14 PM (3).jpeg", bgMode: "checker", tol: 26 },
-        "mario-hongo":    { file: "WhatsApp Image 2026-11-27 at 1.04.15 PM (1).jpeg", bgMode: "corner", tol: 36 }
+        "estrella-3d":  { file: "WhatsApp Image 2026-11-27 at 1.04.13 PM (1).jpeg", bgMode: "corner", tol: 40 },
+        "nube":         { file: "WhatsApp Image 2026-11-27 at 1.04.11 PM.jpeg",     bgMode: "corner", tol: 36 },
+        "bloque-plano": { file: "WhatsApp Image 2026-11-27 at 1.04.11 PM (1).jpeg", bgMode: "corner", tol: 36 },
+        "estrella-pop": { file: "WhatsApp Image 2026-11-27 at 1.04.12 PM.jpeg",     bgMode: "corner", tol: 38 }
       };
 
       const cutoutCache = new Map();
