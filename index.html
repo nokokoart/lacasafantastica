@@ -1131,11 +1131,12 @@
       display: flex;
       flex-direction: column;
       gap: 1.6rem;
-      will-change: transform;
-      transform: translate3d(0, 115vh, 0);
+      will-change: transform, opacity;
+      transform: translate3d(0, 180vh, 0);
+      opacity: 0;
     }
     .wall_col[data-dir="-1"] {
-      transform: translate3d(0, -115vh, 0);
+      transform: translate3d(0, -180vh, 0);
     }
 
     /* Crisp Carnival Card with 3D Pointer Depth */
@@ -3769,16 +3770,21 @@
             const bgOp = Math.max(0, Math.min(1, (p - 0.55) / 0.23));
             wallBgMorph.style.opacity = bgOp.toFixed(3);
 
-            // Columns enter from below/above at p=0.12, fill the center viewport at p=0.45..0.55, and exit cleanly by p=0.84
+            // Columns stay 100% offscreen & hidden until p=0.14 so the intro title is never overlapped,
+            // then sweep cleanly across center (t=0) and exit completely before p=0.84
+            const vh = window.innerHeight || 800;
             wallCols.forEach((col, i) => {
               const dir = Number(col.dataset.dir || 1);
               const pace = i === 1 ? 0.94 : 1;
-              // Map p in [0.10 .. 0.86] -> t in [-1 .. +1], where t=0 puts the entire 3-card column centered in the viewport!
-              const t = ((p - 0.1) / (0.76 * pace)) * 2 - 1;
-              const clampedT = Math.max(-1.25, Math.min(1.25, t));
-              // Start at +115vh (below) for dir=1 and -115vh (above) for dir=-1, cross center (0) at t=0
-              const travelVH = -dir * clampedT * 115;
-              col.style.transform = `translate3d(0, ${travelVH.toFixed(2)}vh, 0)`;
+              const startP = 0.14;
+              const spanP = 0.70 * pace;
+              const rawT = ((p - startP) / spanP) * 2 - 1;
+              const clampedT = Math.max(-1, Math.min(1, rawT));
+              const offscreenPx = (vh + col.offsetHeight) / 2 + 80;
+              const travelPx = -dir * clampedT * offscreenPx;
+              const colOp = rawT <= -1 || rawT >= 1 ? 0 : Math.min(1, (1 - Math.abs(clampedT)) * 6);
+              col.style.transform = `translate3d(0, ${travelPx.toFixed(1)}px, 0)`;
+              col.style.opacity = colOp.toFixed(3);
             });
 
             // Outro fades in cleanly after cards clear at p=0.80..0.94
