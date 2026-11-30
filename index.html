@@ -2173,12 +2173,28 @@
     }
 
     /* Floating Retro Pixel-Art Pac-Man & Ghosts in the Hero */
+    .section_hero .web-sticker {
+      pointer-events: auto;
+      cursor: pointer;
+      transition: filter 0.25s ease;
+    }
+    .section_hero .web-sticker:hover {
+      filter: drop-shadow(0 0 16px var(--yellow));
+    }
     .hero-pixel-float {
       position: absolute;
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
       z-index: 6;
       filter: drop-shadow(0 12px 18px rgba(6, 14, 48, 0.5));
       will-change: transform;
+      transition: filter 0.25s ease;
+    }
+    .hero-pixel-float:hover {
+      filter: drop-shadow(0 0 16px var(--yellow));
     }
     .hero-pixel-float svg {
       display: block;
@@ -2761,7 +2777,7 @@
             <img src="assets/primaria/don-chispa.webp" alt="Personaje anfitrión de La Casa Fantástica con sombrero de tejado rojo, estrellas y capa amarilla" width="733" height="999" fetchpriority="high">
           </button>
 
-          <button type="button" class="orbit-toy is-flor" data-open-room="4" aria-label="Ver Pelotero e Inflable">
+          <button type="button" class="orbit-toy is-flor" data-voice="inflable" aria-label="Tocar el castillo inflable para hacerlo sonar">
             <img src="assets/primaria/castillo.webp" alt="Castillo inflable" width="240" height="240">
           </button>
           <button type="button" class="orbit-toy is-gota" data-voice="gota" aria-label="Estrella 3D">
@@ -2777,12 +2793,12 @@
         </div>
       </div>
       <!-- Floating Cutout Character Stickers (Hero) -->
-      <canvas class="web-sticker" data-sticker="estrella-3d" style="top:14%;right:2.2%;transform:rotate(10deg)" aria-hidden="true"></canvas>
-      <canvas class="web-sticker" data-sticker="nube" style="bottom:3%;right:2.2%;transform:rotate(-6deg)" aria-hidden="true"></canvas>
+      <canvas class="web-sticker" data-sticker="estrella-3d" data-voice="estrella" role="button" tabindex="0" aria-label="Tocar estrella flotante para hacer sonido" style="top:14%;right:2.2%;transform:rotate(10deg)"></canvas>
+      <canvas class="web-sticker" data-sticker="nube" data-voice="nube" role="button" tabindex="0" aria-label="Tocar nube flotante para hacer sonido" style="bottom:3%;right:2.2%;transform:rotate(-6deg)"></canvas>
 
       <!-- Floating Retro Arcade Pac-Man & Ghosts (Hero) -->
-      <div class="hero-pixel-float is-pacman" aria-hidden="true">
-        <svg viewBox="0 0 19 13" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      <button type="button" class="hero-pixel-float is-pacman" data-voice="pacman" aria-label="Tocar a Pac-Man para hacer sonido arcade">
+        <svg viewBox="0 0 19 13" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g fill="#FFE600">
             <rect x="4" y="0" width="5" height="1"/><rect x="2" y="1" width="9" height="1"/>
             <rect x="1" y="2" width="11" height="1"/><rect x="1" y="3" width="10" height="1"/>
@@ -2795,9 +2811,9 @@
           <rect x="12" y="5.5" width="2" height="2" fill="#FFF3B0"/>
           <rect x="16.5" y="5.5" width="2" height="2" fill="#FFF3B0"/>
         </svg>
-      </div>
-      <div class="hero-pixel-float is-ghost-red" aria-hidden="true">
-        <svg viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      </button>
+      <button type="button" class="hero-pixel-float is-ghost-red" data-voice="fantasma" aria-label="Tocar al fantasmita rojo para hacer sonido arcade">
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g fill="#FF1E2D">
             <rect x="5" y="0" width="4" height="1"/><rect x="3" y="1" width="8" height="1"/>
             <rect x="2" y="2" width="10" height="1"/><rect x="1" y="3" width="12" height="3"/>
@@ -2813,9 +2829,9 @@
             <rect x="4" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/>
           </g>
         </svg>
-      </div>
-      <div class="hero-pixel-float is-ghost-cyan" aria-hidden="true">
-        <svg viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+      </button>
+      <button type="button" class="hero-pixel-float is-ghost-cyan" data-voice="fantasma2" aria-label="Tocar al fantasmita celeste para hacer sonido arcade">
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <g fill="#3BF6FF">
             <rect x="5" y="0" width="4" height="1"/><rect x="3" y="1" width="8" height="1"/>
             <rect x="2" y="2" width="10" height="1"/><rect x="1" y="3" width="12" height="3"/>
@@ -2831,7 +2847,7 @@
             <rect x="2" y="5" width="2" height="2"/><rect x="8" y="5" width="2" height="2"/>
           </g>
         </svg>
-      </div>
+      </button>
     </section>
 
     <!-- Transparent Overlay Wave: overlaps bottom of Hero gradient -> solid Yellow (#FFD200) -->
@@ -3500,7 +3516,13 @@
         flor: { notes: [523, 698, 659, 784], wave: "sine", line: "¡Fichines, arcade, pool, metegol y tejo para jugar sin parar!" },
         gota: { notes: [349, 523, 698, 880], wave: "triangle", line: "¡Pelotero con pileta de pelotas e inflable gigante para saltar sin límites!" },
         titere: { notes: [659, 523, 784, 659], wave: "sine", line: "¡Tu fiesta tiene escenario con karaoke para soplar la vela y cantar el feliz cumple!" },
-        monstruo: { notes: [220, 261, 330, 392], wave: "triangle", line: "¡Comedor infantil con panchitos, saladitos y gaseosa incluidos para 25 chicos!" }
+        monstruo: { notes: [220, 261, 330, 392], wave: "triangle", line: "¡Comedor infantil con panchitos, saladitos y gaseosa incluidos para 25 chicos!" },
+        inflable: { notes: [240, 380, 290, 520], wave: "sine", line: "¡Boing! ¡El inflable gigante te espera para saltar sin parar!" },
+        pacman: { notes: [494, 988, 740, 622, 988, 740], wave: "square", line: "¡Waka waka! ¡Arcade, fichines y diversión retro para todos!" },
+        fantasma: { notes: [622, 587, 554, 523], wave: "triangle", line: "¡Booo! ¡Atrapá a los fantasmitas en la zona de fichines!" },
+        fantasma2: { notes: [784, 698, 659, 880], wave: "triangle", line: "¡Súper poder desbloqueado! ¡A jugar en La Casa Fantástica!" },
+        estrella: { notes: [587, 740, 880, 1175], wave: "sine", line: "¡Brillá en tu cumple como una estrella en nuestro escenario!" },
+        nube: { notes: [440, 554, 659, 880], wave: "sine", line: "¡Un espacio cálido, privado y climatizado como en las nubes!" }
       };
       let audioCtx;
       let soundOn = true;
@@ -3520,7 +3542,7 @@
         const v = voices[key];
         if (!v) return;
         if (chispaSpeech) chispaSpeech.textContent = v.line;
-        if (heroBubble && (key === "chispa" || key === "flor" || key === "gota")) {
+        if (heroBubble && v.line) {
           heroBubble.textContent = "✨ " + v.line;
         }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -3548,14 +3570,27 @@
       }
 
       document.querySelectorAll("[data-voice]").forEach(el => {
-        el.addEventListener("click", () => {
+        const triggerVoice = () => {
           const key = el.dataset.voice;
           playVoice(key);
           if (key === "chispa" && window.triggerMagicBurst) window.triggerMagicBurst();
           if (window.gsap && !reducedMotion.matches) {
-            gsap.fromTo(el, { scale: 0.9, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.55, ease: "elastic.out(1, 0.38)", overwrite: true });
+            if (el.classList.contains("hero-pixel-float") || el.classList.contains("web-sticker")) {
+              gsap.fromTo(el, { scale: 0.82 }, { scale: 1, duration: 0.55, ease: "elastic.out(1, 0.38)", overwrite: "auto" });
+            } else {
+              gsap.fromTo(el, { scale: 0.9, rotation: -6 }, { scale: 1, rotation: 0, duration: 0.55, ease: "elastic.out(1, 0.38)", overwrite: true });
+            }
           }
-        });
+        };
+        el.addEventListener("click", triggerVoice);
+        if (el.tagName !== "BUTTON" && el.tagName !== "A") {
+          el.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              triggerVoice();
+            }
+          });
+        }
       });
 
       /* ======================================================================
