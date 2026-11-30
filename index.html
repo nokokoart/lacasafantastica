@@ -2172,6 +2172,73 @@
       .web-sticker { width: clamp(54px, 14vw, 78px); opacity: 0.92; }
     }
 
+    /* Floating Retro Pixel-Art Pac-Man & Ghosts in the Hero */
+    .hero-pixel-float {
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 12px 18px rgba(6, 14, 48, 0.5));
+      will-change: transform;
+    }
+    .hero-pixel-float svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-pixel-float.is-pacman {
+      top: 19%;
+      left: 2.6%;
+      width: clamp(54px, 5.4vw, 82px);
+      transform: rotate(-10deg);
+    }
+    .hero-pixel-float.is-ghost-red {
+      bottom: 9%;
+      left: 3.2%;
+      width: clamp(48px, 4.8vw, 74px);
+      transform: rotate(8deg);
+    }
+    .hero-pixel-float.is-ghost-cyan {
+      bottom: 13%;
+      left: 44%;
+      width: clamp(42px, 3.8vw, 58px);
+      transform: rotate(-7deg);
+      opacity: 0.92;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-pixel-float.is-pacman {
+        animation: pixelFloatA 3.8s ease-in-out infinite;
+      }
+      .hero-pixel-float.is-ghost-red {
+        animation: pixelFloatB 4.3s ease-in-out infinite;
+      }
+      .hero-pixel-float.is-ghost-cyan {
+        animation: pixelFloatA 4.9s ease-in-out -1.4s infinite;
+      }
+    }
+    @keyframes pixelFloatA {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -15px; }
+    }
+    @keyframes pixelFloatB {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 14px; }
+    }
+    @media (max-width: 880px) {
+      .hero-pixel-float.is-pacman {
+        top: 13%;
+        left: 3%;
+        width: 48px;
+      }
+      .hero-pixel-float.is-ghost-red {
+        bottom: 6%;
+        left: 3%;
+        width: 44px;
+      }
+      .hero-pixel-float.is-ghost-cyan {
+        display: none;
+      }
+    }
+
     /* Visually hidden utility for accessible status announcements */
     .visually-hidden {
       position: absolute;
@@ -2712,6 +2779,59 @@
       <!-- Floating Cutout Character Stickers (Hero) -->
       <canvas class="web-sticker" data-sticker="estrella-3d" style="top:14%;right:2.2%;transform:rotate(10deg)" aria-hidden="true"></canvas>
       <canvas class="web-sticker" data-sticker="nube" style="bottom:3%;right:2.2%;transform:rotate(-6deg)" aria-hidden="true"></canvas>
+
+      <!-- Floating Retro Arcade Pac-Man & Ghosts (Hero) -->
+      <div class="hero-pixel-float is-pacman" aria-hidden="true">
+        <svg viewBox="0 0 19 13" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#FFE600">
+            <rect x="4" y="0" width="5" height="1"/><rect x="2" y="1" width="9" height="1"/>
+            <rect x="1" y="2" width="11" height="1"/><rect x="1" y="3" width="10" height="1"/>
+            <rect x="0" y="4" width="9" height="1"/><rect x="0" y="5" width="7" height="1"/>
+            <rect x="0" y="6" width="5" height="1"/><rect x="0" y="7" width="7" height="1"/>
+            <rect x="0" y="8" width="9" height="1"/><rect x="1" y="9" width="10" height="1"/>
+            <rect x="1" y="10" width="11" height="1"/><rect x="2" y="11" width="9" height="1"/>
+            <rect x="4" y="12" width="5" height="1"/>
+          </g>
+          <rect x="12" y="5.5" width="2" height="2" fill="#FFF3B0"/>
+          <rect x="16.5" y="5.5" width="2" height="2" fill="#FFF3B0"/>
+        </svg>
+      </div>
+      <div class="hero-pixel-float is-ghost-red" aria-hidden="true">
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#FF1E2D">
+            <rect x="5" y="0" width="4" height="1"/><rect x="3" y="1" width="8" height="1"/>
+            <rect x="2" y="2" width="10" height="1"/><rect x="1" y="3" width="12" height="3"/>
+            <rect x="0" y="6" width="14" height="6"/>
+            <rect x="0" y="12" width="4" height="1"/><rect x="5" y="12" width="4" height="1"/><rect x="10" y="12" width="4" height="1"/>
+            <rect x="1" y="13" width="2" height="1"/><rect x="6" y="13" width="2" height="1"/><rect x="11" y="13" width="2" height="1"/>
+          </g>
+          <g fill="#FFFFFF">
+            <rect x="3" y="3" width="2" height="1"/><rect x="2" y="4" width="4" height="3"/><rect x="3" y="7" width="2" height="1"/>
+            <rect x="9" y="3" width="2" height="1"/><rect x="8" y="4" width="4" height="3"/><rect x="9" y="7" width="2" height="1"/>
+          </g>
+          <g fill="#1E3BFF">
+            <rect x="4" y="5" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-pixel-float is-ghost-cyan" aria-hidden="true">
+        <svg viewBox="0 0 14 14" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#3BF6FF">
+            <rect x="5" y="0" width="4" height="1"/><rect x="3" y="1" width="8" height="1"/>
+            <rect x="2" y="2" width="10" height="1"/><rect x="1" y="3" width="12" height="3"/>
+            <rect x="0" y="6" width="14" height="6"/>
+            <rect x="0" y="12" width="4" height="1"/><rect x="5" y="12" width="4" height="1"/><rect x="10" y="12" width="4" height="1"/>
+            <rect x="1" y="13" width="2" height="1"/><rect x="6" y="13" width="2" height="1"/><rect x="11" y="13" width="2" height="1"/>
+          </g>
+          <g fill="#FFFFFF">
+            <rect x="3" y="3" width="2" height="1"/><rect x="2" y="4" width="4" height="3"/><rect x="3" y="7" width="2" height="1"/>
+            <rect x="9" y="3" width="2" height="1"/><rect x="8" y="4" width="4" height="3"/><rect x="9" y="7" width="2" height="1"/>
+          </g>
+          <g fill="#1E3BFF">
+            <rect x="2" y="5" width="2" height="2"/><rect x="8" y="5" width="2" height="2"/>
+          </g>
+        </svg>
+      </div>
     </section>
 
     <!-- Transparent Overlay Wave: overlaps bottom of Hero gradient -> solid Yellow (#FFD200) -->
