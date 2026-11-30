@@ -2196,10 +2196,14 @@
     .hero-pixel-float:hover {
       filter: drop-shadow(0 0 16px var(--yellow));
     }
-    .hero-pixel-float svg {
+    .hero-pixel-float svg,
+    .hero-pixel-float img {
       display: block;
       width: 100%;
       height: auto;
+    }
+    .hero-pixel-float img {
+      image-rendering: pixelated;
     }
     .hero-pixel-float.is-pacman {
       top: 19%;
@@ -2220,6 +2224,12 @@
       transform: rotate(-7deg);
       opacity: 0.92;
     }
+    .hero-pixel-float.is-turtle {
+      top: 44%;
+      right: 2.2%;
+      width: clamp(56px, 5.4vw, 84px);
+      transform: rotate(6deg);
+    }
     @media (prefers-reduced-motion: no-preference) {
       .hero-pixel-float.is-pacman {
         animation: pixelFloatA 3.8s ease-in-out infinite;
@@ -2229,6 +2239,9 @@
       }
       .hero-pixel-float.is-ghost-cyan {
         animation: pixelFloatA 4.9s ease-in-out -1.4s infinite;
+      }
+      .hero-pixel-float.is-turtle {
+        animation: pixelFloatB 4.1s ease-in-out -0.8s infinite;
       }
     }
     @keyframes pixelFloatA {
@@ -2252,6 +2265,11 @@
       }
       .hero-pixel-float.is-ghost-cyan {
         display: none;
+      }
+      .hero-pixel-float.is-turtle {
+        top: 46%;
+        right: 2.5%;
+        width: 52px;
       }
     }
 
@@ -2847,6 +2865,9 @@
             <rect x="2" y="5" width="2" height="2"/><rect x="8" y="5" width="2" height="2"/>
           </g>
         </svg>
+      </button>
+      <button type="button" class="hero-pixel-float is-turtle" data-voice="tortuga" aria-label="Tocar a la tortuga ninja para hacer sonido arcade">
+        <img src="assets/primaria/tortuga-ninja.webp" alt="" width="90" height="180">
       </button>
     </section>
 
@@ -3522,7 +3543,8 @@
         fantasma: { notes: [622, 587, 554, 523], wave: "triangle", line: "¡Booo! ¡Atrapá a los fantasmitas en la zona de fichines!" },
         fantasma2: { notes: [784, 698, 659, 880], wave: "triangle", line: "¡Súper poder desbloqueado! ¡A jugar en La Casa Fantástica!" },
         estrella: { notes: [587, 740, 880, 1175], wave: "sine", line: "¡Brillá en tu cumple como una estrella en nuestro escenario!" },
-        nube: { notes: [440, 554, 659, 880], wave: "sine", line: "¡Un espacio cálido, privado y climatizado como en las nubes!" }
+        nube: { notes: [440, 554, 659, 880], wave: "sine", line: "¡Un espacio cálido, privado y climatizado como en las nubes!" },
+        tortuga: { notes: [392, 523, 659, 784, 1046], wave: "square", line: "¡Cowabunga! ¡A festejar y jugar a puro arcade en La Casa Fantástica!" }
       };
       let audioCtx;
       let soundOn = true;
